@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering notes: learning from real questions</title>
+<meta name="description" content="Engineering notes by Teng Kim Yen: hard mechanical design ideas for precision machines, explained simply, with worked examples and self-tests.">
+<link rel="canonical" href="https://tengkimyen.com/notes/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Site"><a href="https://tengkimyen.com/">← Portfolio</a><a href="index.html" aria-current="page">Engineering notes</a></nav>
+
+<style>
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+.steps li:nth-child(2){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps li::marker{content:none}
+</style>
+<header class="hero">
+<h1>Engineering notes</h1>
+<p class="by">Teng Kim Yen · Mechanical design engineer, semiconductor equipment</p>
+<p class="lede">Hard engineering ideas, told in plain words first, then built up to the expert version. Every example uses made-up numbers.</p>
+<ol class="steps" aria-label="How each page works"><li>1 · Simple version</li><li>2 · Expert version</li><li>3 · Self-test</li></ol>
+</header>
+
+<section aria-labelledby="t">
+<h2 id="t">Topics</h2>
+<div class="grid">
+<a class="card" href="material-selection.html"><span class="tag">Explainer · from a real question</span><h3>Why this material?</h3><p>How to choose and justify a material, with 2 worked examples: a light moving arm and a bracket near heat.</p></a>
+<a class="card" href="systems-engineering.html"><span class="tag">Explainer</span><h3>Systems engineering</h3><p>How many parts become one working machine: requirements, interfaces, budgets and the V-model.</p></a>
+<a class="card" href="tolerance-stack-up.html"><span class="tag">Worked example + calculator</span><h3>Tolerance stack-up</h3><p>Worst case vs RSS on a 4-part stack, which part to fix first, and a calculator to try your own numbers.</p></a>
+</div>
+<h3>Next up</h3>
+<ul class="b">
+<li>Why are parts anodised, plated or coated?</li>
+<li>Error budgeting: how small errors add up</li>
+<li>Thermal expansion, with a calculator</li>
+</ul>
+</section>
+
+<footer>All numbers and designs on these pages are made-up teaching examples. They do not describe any employer's product.<p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to read and link. Please don't copy or republish without permission.</p></footer>
+</div>
+</body>
+</html>

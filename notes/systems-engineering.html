@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is systems engineering, simply?</title>
+<meta name="description" content="How many parts become one working machine: requirements, interfaces, error budgets and the V-model, explained simply.">
+<link rel="canonical" href="https://tengkimyen.com/notes/systems-engineering.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.bx.hot{fill:var(--ink);stroke:var(--ink)}
+.tx{fill:var(--ink);font:12.5px Inter,system-ui,sans-serif}
+.tx.inv{fill:var(--bg);font-weight:600}
+.tx.s{font-size:11.5px;fill:var(--mute)}
+.tx.p{fill:var(--pink);font-weight:600}
+.ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+.ck{stroke:var(--pink);stroke-width:1.6;stroke-dasharray:4 4;fill:none}
+.ln.p{stroke:var(--pink);stroke-width:2.4}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Site"><a href="https://tengkimyen.com/">← Portfolio</a><a href="index.html">Engineering notes</a></nav>
+
+<header class="hero">
+<span class="tag">Explainer</span>
+<h1>Systems engineering, explained simply</h1>
+<p class="lede">How many parts become one machine that actually works. Simple version first, then the expert version.</p>
+</header>
+
+<section class="kid" aria-labelledby="k">
+<h2 id="k">The simple version</h2>
+<ul class="b">
+<li>Four friends build one LEGO car together</li>
+<li>One builds the wheels, one the body, one the motor, one the remote</li>
+<li>Nobody checks the joins, so the wheels don't fit the body</li>
+<li>A systems engineer is the friend who:
+<ul class="b">
+<li>first asks "what must the car do?"</li>
+<li>agrees how the parts join</li>
+<li>tests the whole car, not just each part</li>
+</ul></li>
+</ul>
+<p><strong>Systems engineering = making the whole thing work, not just each part.</strong></p>
+</section>
+
+<section aria-labelledby="five">
+<h2 id="five">The 5 big ideas</h2>
+<ol class="b">
+<li><strong>Requirements:</strong> what it must do, as numbers you can test. Not "fast", but "≥ 10,000 units per hour"</li>
+<li><strong>Architecture:</strong> split the machine into parts, with one owner per part</li>
+<li><strong>Interfaces:</strong> how the parts touch: force, heat, signals, space, timing</li>
+<li><strong>Budgets:</strong> one big number (accuracy, time, heat) shared out across the parts</li>
+<li><strong>Verification and validation:</strong> did we build it right, and did we build the right thing?</li>
+</ol>
+</section>
+
+<section aria-labelledby="v">
+<h2 id="v">The V-model: plan down, check up</h2>
+<ul class="b">
+<li>Left side: break the need into smaller and smaller pieces</li>
+<li>Bottom: build the parts</li>
+<li>Right side: test bigger and bigger pieces</li>
+<li>Each step on the left is checked by the step across from it</li>
+</ul>
+<figure>
+<svg viewBox="0 0 400 310" role="img" aria-label="V-model: customer need, system requirements, architecture and part design go down the left; parts are built at the bottom; part test, integration test, system verification and validation go up the right, each checking the step opposite.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g style="color:var(--ink)">
+<path class="ln" marker-end="url(#ah)" d="M78 54L92 74M92 114L106 134M106 174L120 194M120 234L168 262"/>
+<path class="ln" marker-end="url(#ah)" d="M232 262L280 236M280 196L294 176M294 136L308 116M308 76L322 56"/>
+</g>
+<path class="ck" d="M148 35H252M162 95H238M176 155H224M190 215H210"/>
+<text class="tx s" x="200" y="29" text-anchor="middle">checked by</text>
+<text class="tx s" x="200" y="89" text-anchor="middle">checked by</text>
+<rect class="bx hot" x="8" y="16" width="140" height="38" rx="8"/><text class="tx inv" x="78" y="40" text-anchor="middle">Customer need</text>
+<rect class="bx" x="22" y="76" width="140" height="38" rx="8"/><text class="tx" x="92" y="100" text-anchor="middle">System requirements</text>
+<rect class="bx" x="36" y="136" width="140" height="38" rx="8"/><text class="tx" x="106" y="160" text-anchor="middle">Architecture</text>
+<rect class="bx" x="50" y="196" width="140" height="38" rx="8"/><text class="tx" x="120" y="220" text-anchor="middle">Part design</text>
+<rect class="bx hot" x="252" y="16" width="140" height="38" rx="8"/><text class="tx inv" x="322" y="40" text-anchor="middle">Validation</text>
+<rect class="bx" x="238" y="76" width="140" height="38" rx="8"/><text class="tx" x="308" y="100" text-anchor="middle">System verification</text>
+<rect class="bx" x="224" y="136" width="140" height="38" rx="8"/><text class="tx" x="294" y="160" text-anchor="middle">Integration test</text>
+<rect class="bx" x="210" y="196" width="140" height="38" rx="8"/><text class="tx" x="280" y="220" text-anchor="middle">Part test</text>
+<rect class="bx" x="130" y="262" width="140" height="38" rx="8"/><text class="tx" x="200" y="286" text-anchor="middle">Build the parts</text>
+</svg>
+<figcaption>Verification checks against the spec. Validation checks against what the customer really needed.</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="i">
+<h2 id="i">Interfaces: where machines really break</h2>
+<ul class="b">
+<li>Each owner tests their own part, and it passes</li>
+<li>Then the parts meet, and the problems start</li>
+<li>Example: a heated table sits next to a camera mount. The heat makes the mount grow, so the image shifts</li>
+<li>Fix: list every join in an <strong>interface control document (ICD)</strong>, with one owner for each join</li>
+</ul>
+<figure>
+<svg viewBox="0 0 400 250" role="img" aria-label="Four modules: heated table, bond head, camera mount and machine frame, joined by interfaces labelled force and position, heat, vibration, alignment and cables. The heat link is highlighted.">
+<path class="ln" d="M160 42H240M310 64V180M160 202H240M160 64L240 180"/>
+<path class="ln p" d="M90 64V180"/>
+<rect class="bx hot" x="20" y="20" width="140" height="44" rx="8"/><text class="tx inv" x="90" y="47" text-anchor="middle">Heated table</text>
+<rect class="bx" x="240" y="20" width="140" height="44" rx="8"/><text class="tx" x="310" y="47" text-anchor="middle">Bond head</text>
+<rect class="bx" x="20" y="180" width="140" height="44" rx="8"/><text class="tx" x="90" y="207" text-anchor="middle">Camera mount</text>
+<rect class="bx" x="240" y="180" width="140" height="44" rx="8"/><text class="tx" x="310" y="207" text-anchor="middle">Machine frame</text>
+<text class="tx s" x="200" y="34" text-anchor="middle">force, position</text>
+<text class="tx p" x="100" y="126">heat</text>
+<text class="tx s" x="300" y="126" text-anchor="end">vibration</text>
+<text class="tx s" x="200" y="194" text-anchor="middle">alignment</text>
+<text class="tx s" x="214" y="118" text-anchor="middle">cables</text>
+</svg>
+<figcaption>Made-up example. Each line is a join that needs an owner and a number.</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="bud">
+<h2 id="bud">Budgets: share one number fairly</h2>
+<ul class="b">
+<li>Made-up example: the customer wants the part placed within ±10 µm</li>
+<li>No single part gets all 10 µm. Each part gets a slice</li>
+<li>How you add the slices matters a lot</li>
+</ul>
+<figure>
+<svg viewBox="0 0 400 180" role="img" aria-label="Error budget tree: placement accuracy plus or minus 10 micrometres split into stage motion 4, vision 5, thermal drift 3 and bond head 6 micrometres.">
+<path class="ln" d="M200 56V88M50 88H350M50 88V118M150 88V118M250 88V118M350 88V118"/>
+<rect class="bx hot" x="110" y="10" width="180" height="46" rx="8"/>
+<text class="tx inv" x="200" y="30" text-anchor="middle">Placement accuracy</text><text class="tx inv" x="200" y="47" text-anchor="middle">±10 µm</text>
+<rect class="bx" x="6" y="118" width="88" height="50" rx="8"/><text class="tx" x="50" y="139" text-anchor="middle">Stage</text><text class="tx" x="50" y="157" text-anchor="middle">±4 µm</text>
+<rect class="bx" x="106" y="118" width="88" height="50" rx="8"/><text class="tx" x="150" y="139" text-anchor="middle">Vision</text><text class="tx" x="150" y="157" text-anchor="middle">±5 µm</text>
+<rect class="bx" x="206" y="118" width="88" height="50" rx="8"/><text class="tx" x="250" y="139" text-anchor="middle">Thermal</text><text class="tx" x="250" y="157" text-anchor="middle">±3 µm</text>
+<rect class="bx" x="306" y="118" width="88" height="50" rx="8"/><text class="tx" x="350" y="139" text-anchor="middle">Bond head</text><text class="tx" x="350" y="157" text-anchor="middle">±6 µm</text>
+</svg>
+<figcaption>Made-up numbers.</figcaption>
+</figure>
+<div class="eq">Worst case:  4 + 5 + 3 + 6           = 18 µm  ✗ over 10
+RSS:         √(4² + 5² + 3² + 6²)  = 9.3 µm ✓ under 10</div>
+<ul class="b">
+<li><strong>Worst case</strong> assumes every error is at its limit, in the same direction, at the same time</li>
+<li><strong>RSS</strong> assumes errors are random and partly cancel. It's more realistic, but only if the errors really are independent</li>
+<li>Same maths as a tolerance stack-up. <a href="tolerance-stack-up.html">See the worked example →</a></li>
+</ul>
+</section>
+
+<section aria-labelledby="tr">
+<h2 id="tr">Trade studies: choose with numbers, not feelings</h2>
+<ul class="b">
+<li>Choice: what material for a camera bracket near a hot table?</li>
+<li>Score each option 1 to 5 on what matters, then weight it</li>
+<li>Weights: thermal stability 40%, cost 30%, stiffness 30%</li>
+</ul>
+<div class="bars" aria-label="Weighted scores">
+<div class="bar"><span>Aluminium</span><i style="width:64%"></i><b>3.2</b></div>
+<div class="bar win"><span>Steel</span><i style="width:72%"></i><b>3.6</b></div>
+<div class="bar"><span>Invar</span><i style="width:70%"></i><b>3.5</b></div>
+</div>
+<ul class="b">
+<li>Steel wins, but only just</li>
+<li>Close scores mean you should test the weights. If thermal goes up to 50%, Invar wins (3.75 vs 3.5)</li>
+<li>Write the result down, so the next engineer knows <em>why</em></li>
+</ul>
+<p class="note">Made-up scores for teaching.</p>
+</section>
+
+<section aria-labelledby="ex">
+<h2 id="ex">The expert version</h2>
+<h3>Requirements</h3>
+<ul class="b">
+<li>One idea per requirement, with a number and a pass/fail test</li>
+<li>Each requirement has a verification method: <strong>inspection, analysis, demonstration or test</strong></li>
+<li>Traceability: customer need → system requirement → part requirement → test</li>
+</ul>
+<h3>Tracking</h3>
+<ul class="b">
+<li>Technical performance measures: track key numbers (accuracy, UPH, mass, heat) at every design review</li>
+<li>Margin: keep reserve in every budget, and spend it on purpose</li>
+<li>Change control (ECR/ECO): check the impact on interfaces and budgets before you approve</li>
+</ul>
+<h3>Risk and integration</h3>
+<ul class="b">
+<li>FMEA on the interfaces, not just on the parts</li>
+<li>Integration plan: bring parts up in order, simplest first, and log every issue</li>
+</ul>
+<h3>In semiconductor equipment</h3>
+<ul class="b">
+<li>Key system numbers: throughput (UPH), placement accuracy, uptime (MTBF, MTTR), cost of ownership</li>
+<li>Thermal, vibration and alignment are the usual interface killers</li>
+</ul>
+</section>
+
+<section aria-labelledby="say">
+<h2 id="say">How I'd say it in an interview</h2>
+<p class="say">"Systems engineering is making many parts work as one machine. I start from testable requirements, split them into budgets for each part, control the interfaces, and verify at every level of the V. In my experience the biggest issues show up at the joins (heat, alignment, cable loads), so I track those from day one."</p>
+</section>
+
+<section aria-labelledby="st">
+<h2 id="st">Self-test</h2>
+<details class="q"><summary>Verification vs validation?</summary>Verification: it meets the spec (built it right). Validation: it meets the customer's real need (built the right thing).</details>
+<details class="q"><summary>Name the 4 verification methods.</summary>Inspection, analysis, demonstration, test.</details>
+<details class="q"><summary>Why do problems show up at interfaces?</summary>Each owner tests their part alone. Nobody owns the join unless an ICD gives it an owner and a number.</details>
+<details class="q"><summary>Budget slices of 4, 5, 3 and 6 µm: worst case vs RSS?</summary>Worst case 18 µm. RSS √86 ≈ 9.3 µm.</details>
+<details class="q"><summary>What makes a requirement good?</summary>One idea, a number, a way to test it, and a link back to a customer need.</details>
+</section>
+
+<footer>All numbers and designs here are made-up teaching examples. They do not describe any employer's product. · <a href="index.html">More topics</a><p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to read and link. Please don't copy or republish without permission.</p></footer>
+</div>
+</body>
+</html>

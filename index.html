@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teng Kim Yen — Senior Mechanical Design Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:        #071B2E;
+    --bg-deep:   #05131F;
+    --line-cyan: #5FE1E8;
+    --paper:     #EAF2F8;
+    --dim:       #7C93A8;
+    --dimmer:    rgba(124,147,168,0.55);
+    --hazard:    #FF8A3D;
+    --hairline:  rgba(95,225,232,0.18);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background: var(--bg);
+    color: var(--paper);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section, footer, nav{ position: relative; z-index: 1; }
+
+  /* ---------- Scroll progress bar ---------- */
+  .scroll-progress{
+    position: fixed; top:0; left:0; height:2px;
+    background: var(--line-cyan);
+    box-shadow: 0 0 8px rgba(95,225,232,0.7);
+    width: 0%;
+    z-index: 200;
+    transition: width .08s linear;
+  }
+
+  /* ---------- Nav (Apple-style blur bar) ---------- */
+  nav{
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 16px 5vw;
+    background: rgba(5,19,31,0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: 1.5px;
+    transition: padding .3s ease, background .3s ease;
+  }
+  nav.scrolled{ padding: 10px 5vw; background: rgba(5,19,31,0.92); }
+  nav .logo{ color: var(--paper); font-weight:600; }
+  nav .logo span{ color: var(--line-cyan); }
+  nav .navlinks{ display:flex; gap:26px; }
+  nav .navlinks a{ color: var(--dim); text-decoration:none; transition:color .2s; }
+  nav .navlinks a:hover{ color: var(--line-cyan); }
+  @media(max-width:720px){ nav .navlinks a:not(.nav-notes){ display:none; } }
+
+  /* ---------- Hero load-in ---------- */
+  .load-in{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1);
+  }
+  .load-in.in{ opacity:1; transform:translateY(0); }
+  .hero .load-in:nth-child(1){ transition-delay: .05s; }
+  .hero .load-in:nth-child(2){ transition-delay: .2s; }
+  .hero .load-in:nth-child(3){ transition-delay: .36s; }
+  .stage-wrap.load-in{ transition-delay: .5s; }
+
+  /* ---------- Hero (intro text) ---------- */
+  .hero{
+    padding: 64px 5vw 18px;
+    text-align:center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  /* ---- v9.2 avatar rig: datum-target framing + rotating ring + scan reveal ---- */
+  .avatar-rig{ position:relative; width:230px; height:230px; margin:0 auto 14px; }
+  .avatar-anno{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+  .anno-ring{ transform-origin:center; animation: annoSpin 22s linear infinite; }
+  @keyframes annoSpin{ to{ transform: rotate(360deg); } }
+  .hero-avatar{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width: 158px; height: 158px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid rgba(95,225,232,0.45);
+    box-shadow: 0 0 0 6px rgba(95,225,232,0.06), 0 18px 44px rgba(0,0,0,0.5);
+  }
+  .hero-avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+  @media(max-width:720px){
+    .avatar-rig{ width:210px; height:210px; margin-bottom:12px; }
+    .hero-avatar{ width:146px; height:146px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .anno-ring{ animation:none !important; }
+  }
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 11.5px; letter-spacing: 4px;
+    color: var(--line-cyan);
+    margin-top: 18px;
+    margin-bottom: 30px;
+  }
+  .hero h1{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.8rem, 8vw, 5.6rem);
+    letter-spacing: -1.5px;
+    line-height: 1.0;
+  }
+  .hero h1 span{ color: var(--line-cyan); }
+  .hero-pills{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-pills .pill.cert{
+    color: var(--hazard);
+    border-color: rgba(255,138,61,0.45);
+    background: rgba(255,138,61,0.07);
+  }
+  @media(max-width:720px){
+    .hero-pills{ gap: 6px; margin-top: 22px; }
+    .hero-pills .pill{ font-size: 9.5px; padding: 4px 8px; }
+  }
+
+  /* ---------- Pill + stat stagger (v2.5) ---------- */
+  .hero-pills .pill{
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .hero-pills.in .pill{ opacity: 1; transform: none; }
+  .hero-pills.in .pill:nth-child(1){ transition-delay: .40s; }
+  .hero-pills.in .pill:nth-child(2){ transition-delay: .46s; }
+  .hero-pills.in .pill:nth-child(3){ transition-delay: .52s; }
+  .hero-pills.in .pill:nth-child(4){ transition-delay: .58s; }
+  .hero-pills.in .pill:nth-child(5){ transition-delay: .64s; }
+  .hero-pills.in .pill:nth-child(6){ transition-delay: .70s; }
+
+  .stat{
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s cubic-bezier(.2,.7,.3,1), transform .6s cubic-bezier(.2,.7,.3,1);
+  }
+  .stats.in .stat{ opacity: 1; transform: none; }
+  .stats.in .stat:nth-child(1){ transition-delay: .05s; }
+  .stats.in .stat:nth-child(2){ transition-delay: .15s; }
+  .stats.in .stat:nth-child(3){ transition-delay: .25s; }
+  .stats.in .stat:nth-child(4){ transition-delay: .35s; }
+  @media (prefers-reduced-motion: reduce){
+    .hero-pills .pill, .stat{ opacity:1 !important; transform:none !important; transition:none !important; }
+  }
+
+  /* ---------- Parallax grid (v2.4) ---------- */
+  .parallax-grid{
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1300px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image:
+      linear-gradient(rgba(95,225,232,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(95,225,232,0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), transparent 88%);
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), transparent 88%);
+    will-change: transform;
+  }
+  @media(max-width:720px){ .parallax-grid{ height: 900px; background-size: 32px 32px; } }
+  @media (prefers-reduced-motion: reduce){ .parallax-grid{ display:none; } }
+
+  /* ---------- Equipment stage (the hero visual) — full-bleed, no shrink (v2.9) ---------- */
+  .equipment-scroll{ position: relative; }
+  .equipment-scroll .stage-wrap{
+    position: sticky;
+    top: 58px;
+  }
+  @media(max-width:720px){ .equipment-scroll .stage-wrap{ top: 50px; } }
+  @media (prefers-reduced-motion: reduce){
+    .equipment-scroll{ height: auto !important; }
+    .equipment-scroll .stage-wrap{ position: relative; top: 0; height: calc(100vh - 120px); }
+  }
+  .stage-wrap{
+    position: relative;
+    z-index: 1;
+    max-width: 1150px;
+    margin: 14px auto 0;
+    padding: 0 4vw;
+    scroll-margin-top: 70px;
+    height: calc(100vh - 74px);
+  }
+  @media(max-width:720px){ .stage-wrap{ margin-top: 8px; height: calc(100vh - 64px); } }
+  .stage{
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--hairline);
+    background: linear-gradient(180deg, rgba(95,225,232,0.035), rgba(95,225,232,0.008));
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+  }
+  .stage-head{
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 3;
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--hairline);
+    background: #0a1a26;
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 2px; color: var(--dim);
+  }
+  .stage-head .hint{ color: var(--dimmer); }
+  @media(max-width:560px){ .stage-head .hint{ display:none; } }
+
+  .stage-viewport{
+    flex: 1 1 auto;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .track{
+    height: 100%;
+    display:flex;
+    flex-direction: column;
+    transition: transform .4s cubic-bezier(.33,1,.68,1);
+    will-change: transform;
+  }
+
+  .slide{
+    flex: 0 0 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    padding: 40px 5% 34px;
+    display:grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items:center;
+  }
+  @media(max-width:820px){
+    .slide{ display:flex; flex-direction:column; justify-content:flex-start; gap: 20px; padding: 26px 6% 24px; }
+    .slide-info{ display:block; }
+  }
+
+  .slide-info{ min-height:0; display:flex; flex-direction:column; justify-content:center; }
+  .slide-info .machine-tag{
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 3px;
+    color: var(--hazard);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  @media(max-width:560px){
+    .slide-info .machine-tag{ font-size: 9.5px; letter-spacing: 2px; }
+  }
+  .slide-info h3{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    letter-spacing: -0.5px;
+    margin-bottom: 14px;
+  }
+  .slide-info p{
+    color: var(--dim);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    max-width: 420px;
+  }
+  .chip-row{ margin-top: 20px; display:flex; gap: 8px; flex-wrap:wrap; }
+  .chip{
+    font-family: var(--font-mono);
+    font-size: 10.5px; letter-spacing: 1px;
+    color: var(--line-cyan);
+    border: 1px solid rgba(95,225,232,0.4);
+    padding: 5px 11px;
+  }
+
+  .slide-fig{ min-height: 0; height: 100%; display:flex; align-items:center; justify-content:center; }
+  .slide-fig svg{ width:100%; height:100%; display:block; margin:0 auto; }
+  @media(max-width:820px){
+    .slide-fig{ height: auto; max-height: 38vh; }
+    .slide-fig svg{ height:auto; max-height: 38vh; }
+  }
+
+  /* stage controls — minimalist vertical dots at bottom-right (v5.1) */
+  .dots-vertical{
+    position: absolute;
+    right: 18px;
+    bottom: 20px;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    align-items: center;
+  }
+  @media(max-width:560px){ .dots-vertical{ right: 15px; bottom: 17px; gap: 11px; } }
+  .dot{
+    width: 7px; height: 7px;
+    border-radius: 4px;
+    background: rgba(124,147,168,0.35);
+    border: none; padding: 0; cursor: pointer;
+    transition: background .3s ease, height .3s ease, box-shadow .3s ease;
+  }
+  .dot:hover{ background: rgba(124,147,168,0.65); }
+  .dot.active{
+    background: var(--line-cyan);
+    height: 22px;
+    box-shadow: 0 0 9px rgba(95,225,232,0.6);
+  }
+
+  /* ---------- Stat band (Tesla-style) ---------- */
+  .stats{
+    max-width: 1000px;
+    margin: 90px auto 0;
+    padding: 0 5vw;
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align:center;
+  }
+  @media(max-width:720px){ .stats{ grid-template-columns: repeat(2, 1fr); gap: 34px 12px; } }
+  .stat .num{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 4.5vw, 3rem);
+    color: var(--paper);
+    letter-spacing: -1px;
+  }
+  .stat .num em{ font-style:normal; color: var(--line-cyan); }
+  .stat .lab{
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 10.5px; letter-spacing: 2px;
+    color: var(--dim);
+  }
+
+  /* ---------- Sections ---------- */
+  .section-frame{
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 130px 5vw 0;
+  }
+  .kicker{
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 3px;
+    color: var(--line-cyan);
+    margin-bottom: 16px;
+  }
+  h2.section-title{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.8rem, 4.2vw, 2.8rem);
+    letter-spacing: -0.8px;
+    margin-bottom: 18px;
+  }
+  .lead{
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--dim);
+    max-width: 720px;
+  }
+  .lead strong{ color: var(--paper); font-weight:600; }
+
+  .reveal{
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1);
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- Per-block scroll reveals, Experience → down (v4.3) ---------- */
+  /* the entry itself no longer moves as one slab — each block reveals when IT reaches view */
+  .tl-item{ opacity: 1; transform: none; }
+  .tl-item .tl-dot{ transform: scale(0); transition: transform .55s cubic-bezier(.34,1.56,.64,1); }
+  .tl-item.in .tl-dot{ transform: scale(1); }
+
+  /* each block is observed individually and revealed via its own .in */
+  .tl-rise{
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .5s cubic-bezier(.2,.7,.3,1), transform .5s cubic-bezier(.2,.7,.3,1);
+  }
+  .tl-rise.in{ opacity: 1; transform: none; }
+
+  /* timeline spine draws downward as it enters */
+  .timeline::before{ transform: scaleY(0); transform-origin: top; transition: transform 1s ease; }
+  .timeline.in::before{ transform: scaleY(1); }
+
+  /* generic rise for rows / cards */
+  .rise{
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .6s cubic-bezier(.2,.7,.3,1), transform .6s cubic-bezier(.2,.7,.3,1);
+  }
+  .rise.in{ opacity:1; transform:none; }
+  .bom-row.rise{ transform: translateX(-14px); }
+  .bom-row.rise.in{ transform:none; }
+  .edu-grid .edu-card.rise.in:nth-child(2){ transition-delay:.12s; }
+
+  /* ---------- Summary + statement, merged (rev 1.5) ---------- */
+  .stmt-section{
+    height: 320vh;
+    position: relative;
+    margin-top: 40px;
+  }
+  .stmt-sticky{
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 54px 5vw;
+  }
+  .stmt-eyebrow{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--line-cyan);
+    margin-bottom: 26px;
+  }
+  .stmt-text{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.35rem, 3.3vw, 2.5rem);
+    line-height: 1.34;
+    letter-spacing: -0.6px;
+    max-width: 880px;
+  }
+  .stmt-text .w{
+    color: var(--paper);
+    opacity: 0.1;
+    display: inline-block;
+    margin-right: 0.26em;
+    will-change: opacity;
+  }
+  .stmt-text .w.cy{ color: var(--line-cyan); }
+  .stmt-text .w.am{ color: var(--hazard); }
+  .stmt-text .br{ display:block; height:0; }
+  .stmt-rule{
+    margin-top: 34px;
+    height: 2px;
+    background: rgba(124,147,168,0.16);
+    max-width: 880px;
+    overflow: hidden;
+  }
+  .stmt-rule span{
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--line-cyan);
+  }
+  .stmt-lead{
+    margin-bottom: 34px;
+    max-width: 660px;
+    font-size: 0.95rem;
+    line-height: 1.68;
+    color: var(--dim);
+  }
+  .stmt-lead .w{
+    display: inline-block;
+    margin-right: 0.24em;
+    opacity: 0.06;
+    color: var(--dim);
+    will-change: opacity;
+  }
+  .stmt-lead .w.hi{ color: var(--paper); font-weight: 500; }
+  @media(max-width:720px){
+    .stmt-section{ height: 300vh; }
+    .stmt-sticky{ padding: 50px 5vw; }
+    .stmt-text{ font-size: clamp(1.2rem, 5.2vw, 1.7rem); line-height: 1.4; }
+    .stmt-rule{ margin-top: 24px; }
+    .stmt-lead{ margin-bottom: 24px; font-size: 0.88rem; line-height: 1.6; }
+  }
+
+  .scroll-hint{
+    position: absolute;
+    left: 50%;
+    bottom: 34px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    color: var(--dim);
+    border: 1px solid rgba(124,147,168,0.35);
+    padding: 7px 14px;
+    border-radius: 100px;
+    opacity: 1;
+    transition: opacity .4s ease;
+    pointer-events: none;
+  }
+  .scroll-hint.hidden{ opacity: 0; }
+  .scroll-hint em{
+    font-style: normal;
+    color: var(--line-cyan);
+    animation: hintBounce 1.4s ease-in-out infinite;
+  }
+  @keyframes hintBounce{
+    0%, 100%{ transform: translateY(0); }
+    50%{ transform: translateY(4px); }
+  }
+  @media(max-width:720px){ .scroll-hint{ bottom: 22px; font-size: 9.5px; } }
+  @media (prefers-reduced-motion: reduce){ .scroll-hint em{ animation: none; } }
+
+
+  /* neutralise the old section-level reveal so blocks own the motion */
+  .reveal{ opacity: 1 !important; transform: none !important; transition: none !important; }
+
+  /* ---------- Timeline ---------- */
+  .timeline{ position:relative; margin-top: 48px; padding-left: 32px; }
+  .timeline::before{
+    content:''; position:absolute; left:5.5px; top:6px; bottom:6px; width:1px;
+    background: repeating-linear-gradient(to bottom, var(--line-cyan) 0 6px, transparent 6px 12px);
+    opacity: 0.6;
+  }
+  .tl-item{ position:relative; margin-bottom: 54px; }
+  .tl-item:last-child{ margin-bottom:0; }
+  .tl-dot{
+    position:absolute; left:-32px; top:5px;
+    width:12px; height:12px;
+    border: 2px solid var(--line-cyan);
+    background: var(--bg);
+    border-radius: 50%;
+    z-index: 2;
+    transition: background .3s ease, box-shadow .35s ease, border-color .3s ease;
+  }
+  .tl-item.lit .tl-dot{
+    background: var(--line-cyan);
+    border-color: var(--line-cyan);
+    box-shadow: 0 0 12px 2px rgba(95,225,232,0.6);
+  }
+  .tl-dot::after{
+    content:''; position:absolute; inset:-2px;
+    border:2px solid var(--line-cyan);
+    border-radius: 50%;
+    opacity:0; pointer-events:none;
+  }
+  .tl-item.lit .tl-dot::after{ animation: dockRing .7s ease-out; }
+  @keyframes dockRing{
+    0%{ transform: scale(1); opacity:.7; }
+    100%{ transform: scale(3.2); opacity:0; }
+  }
+
+  /* the travelling die + the trail it leaves down the spine (v3.6) */
+  .tl-trail{
+    position:absolute; left:5px; top:6px; width:2px; height:0;
+    background: linear-gradient(to bottom, rgba(95,225,232,0), var(--line-cyan));
+    box-shadow: 0 0 8px rgba(95,225,232,0.55);
+    border-radius: 2px;
+    z-index: 1; pointer-events:none;
+    will-change: height;
+  }
+  .tl-die{
+    position:absolute; left:1px; top:0; width:10px; height:10px;
+    border-radius: 50%;
+    background: var(--line-cyan);
+    box-shadow: 0 0 10px 3px rgba(95,225,232,0.65);
+    transform: translateY(-5px);
+    z-index: 4; pointer-events:none;
+    will-change: transform;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .tl-die, .tl-trail{ display:none !important; }
+  }
+  .tl-date{ font-family:var(--font-mono); font-size:11.5px; color:var(--line-cyan); letter-spacing:1px; margin-bottom:6px; }
+  .tl-role{ font-family:var(--font-display); font-size:1.28rem; font-weight:600; }
+  .tl-org{ font-size:0.93rem; color:var(--dim); font-style:italic; margin-bottom:16px; }
+  .tl-bullets{ list-style:none; }
+  .tl-bullets li{
+    font-size:0.96rem; line-height:1.65; color:var(--dim);
+    margin-bottom:11px; padding-left:18px; position:relative;
+  }
+  .tl-bullets li::before{ content:'▸'; position:absolute; left:0; color:var(--line-cyan); font-size:0.82em; top:2px; }
+  .tl-bullets li strong{ color:var(--paper); font-weight:600; }
+  .tl-skills{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 18px;
+  }
+  .pill{
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.4px;
+    color: var(--line-cyan);
+    border: 1px solid rgba(95,225,232,0.32);
+    background: rgba(95,225,232,0.05);
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+  .pill.cad{ color: var(--hazard); border-color: rgba(255,138,61,0.4); background: rgba(255,138,61,0.05); }
+
+  /* ---------- Featured work panel ---------- */
+  .project-panel{
+    margin-top: 40px;
+    border: 1px solid var(--hairline);
+    background: rgba(95,225,232,0.03);
+    padding: 34px;
+  }
+  @media(max-width:560px){ .project-panel{ padding: 22px; } }
+  .project-panel-head{
+    display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px;
+    margin-bottom: 22px;
+    font-family: var(--font-mono);
+    font-size: 11px; color: var(--dim); letter-spacing: 1px;
+    border-bottom: 1px solid rgba(124,147,168,0.25);
+    padding-bottom: 13px;
+  }
+  .project-panel-head .dwg-no{ color: var(--line-cyan); }
+  .vision-caption{ margin-top: 18px; font-size:0.94rem; color:var(--dim); line-height:1.7; }
+  .vision-caption strong{ color: var(--paper); }
+
+  /* ---------- BOM list (grid, not <table> — rev 1.8) ---------- */
+  .bom-list{ margin-top: 40px; }
+  .bom-head, .bom-row{
+    display: grid;
+    grid-template-columns: 58px 172px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .bom-head{
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    color: var(--line-cyan);
+    text-transform: uppercase;
+    padding: 10px 4px;
+    border-bottom: 1.5px solid var(--line-cyan);
+  }
+  .bom-row{
+    padding: 13px 4px;
+    border-bottom: 1px solid rgba(124,147,168,0.18);
+    font-size: 0.92rem;
+    transition: background .2s;
+  }
+  .bom-row:hover{ background: rgba(95,225,232,0.04); }
+  /* ---- v4.7 verification pass ---- */
+  .verify-mode .bom-row{ opacity:0; transform: translateY(6px); transition: opacity .3s ease, transform .3s ease; }
+  .verify-mode .bom-row.ok{ opacity:1; transform:none; animation: bomFlash .6s ease; }
+  @keyframes bomFlash{
+    0%{ background: rgba(95,225,232,0); }
+    28%{ background: rgba(95,225,232,0.14); }
+    100%{ background: rgba(95,225,232,0); }
+  }
+  .verify-mode .bom-name{ position: relative; }
+  .verify-mode .bom-check{
+    display:inline-block; margin-left:8px; color: var(--line-cyan);
+    font-family: var(--font-mono); font-weight:700;
+    transform: scale(0); opacity:0;
+  }
+  .verify-mode .bom-row.ok .bom-check{ animation: bomCheck .4s cubic-bezier(.34,1.56,.64,1) .12s forwards; }
+  @keyframes bomCheck{ to{ transform: scale(1); opacity:1; } }
+  @media (prefers-reduced-motion: reduce){
+    .verify-mode .bom-row{ opacity:1 !important; transform:none !important; animation:none !important; }
+    .verify-mode .bom-check{ transform:none !important; opacity:1 !important; animation:none !important; }
+  }
+  .bom-item-no{ font-family: var(--font-mono); color: var(--line-cyan); }
+  .bom-cat{ font-family: var(--font-mono); font-size: 10.5px; color: var(--hazard); padding-top: 3px; }
+  .bom-name{ color: var(--paper); font-weight: 500; line-height: 1.45; }
+  @media(max-width:560px){
+    .bom-head, .bom-row{ grid-template-columns: 46px 1fr; gap: 10px; }
+    .bom-head span:nth-child(2), .bom-cat{ display: none; }
+  }
+
+  /* ---------- Credentials ---------- */
+  .edu-grid{ margin-top:40px; display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+  @media(max-width:720px){ .edu-grid{ grid-template-columns:1fr; } }
+  .edu-card{ position:relative; padding-left:20px; }
+  .edu-card h3{ font-family:var(--font-display); font-size:1.08rem; margin-bottom:6px; }
+  .edu-card p{ color:var(--dim); font-size:0.92rem; line-height:1.6; }
+  /* ---- v5.3 credentials: calibration-gauge reveal ---- */
+  .edu-card::before{
+    content:''; position:absolute; left:0; top:0; bottom:0; width:2px;
+    background: var(--line-cyan);
+    transform: scaleY(0); transform-origin: top;
+    transition: transform .6s cubic-bezier(.2,.7,.3,1);
+  }
+  .edu-card.in::before{ transform: scaleY(1); }
+  .edu-card h3, .edu-card p{
+    opacity:0; transform: translateY(12px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .edu-card.in h3{ opacity:1; transform:none; transition-delay:.20s; }
+  .edu-card.in p{ opacity:1; transform:none; transition-delay:.32s; }
+  .edu-card .badge.done{ transform-origin:left center; opacity:0; }
+  .edu-card.in .badge.done{ animation: badgeStamp .45s cubic-bezier(.34,1.56,.64,1) .48s both; }
+  @keyframes badgeStamp{
+    0%{ opacity:0; transform: scale(1.12); }
+    60%{ opacity:1; }
+    100%{ opacity:1; transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .edu-card::before{ transform: scaleY(1) !important; }
+    .edu-card h3, .edu-card p, .edu-card .badge.done{ opacity:1 !important; transform:none !important; animation:none !important; }
+  }
+  .badge-row{ margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; }
+  .badge{
+    font-family:var(--font-mono); font-size:10px; letter-spacing:0.5px;
+    color:var(--hazard); border:1px solid var(--hazard); padding:4px 9px;
+  }
+  .badge.done{ color:var(--line-cyan); border-color:var(--line-cyan); }
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top: 24px;
+    border-top: 1px solid var(--hairline);
+    padding: 52px 5vw 80px;
+    text-align:center;
+    background: linear-gradient(180deg, transparent, rgba(5,19,31,0.8));
+  }
+  footer .cta{
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.6px;
+    margin-bottom: 24px;
+  }
+  footer .cta span{ color: var(--line-cyan); }
+  footer .contact-line{ font-family:var(--font-mono); font-size:13px; color:var(--dim); letter-spacing:1px; }
+  footer .fine{
+    margin-top: 44px;
+    font-family: var(--font-mono);
+    font-size: 10px; color: var(--dimmer); letter-spacing: 1.5px;
+  }
+
+  .reveal-btn{
+    font-family: var(--font-mono);
+    font-size: 12.5px; letter-spacing: 0.5px;
+    color: var(--line-cyan);
+    background: transparent;
+    border: 1px dashed var(--line-cyan);
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .reveal-btn:hover{ background: rgba(95,225,232,0.1); }
+  .revealed-email{ display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .revealed-email a{ color: var(--line-cyan); }
+  .copy-btn{
+    font-family: var(--font-mono); font-size:10.5px;
+    color: var(--dim); background:none;
+    border: 1px solid rgba(124,147,168,0.4);
+    padding: 2px 8px; cursor: pointer;
+  }
+  .copy-btn:hover{ color: var(--line-cyan); border-color: var(--line-cyan); }
+
+  /* ---------- Featured-work zoom-in (v2.7) ---------- */
+  #project.in
+  @media (prefers-reduced-motion: reduce){
+  }
+
+  ::selection{ background: var(--line-cyan); color: var(--bg-deep); }
+  a:focus-visible, button:focus-visible{ outline: 2px solid var(--line-cyan); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    .reveal{ opacity:1; transform:none; }
+    .tl-item, .rise{ opacity:1 !important; transform:none !important; }
+    .tl-item .tl-dot{ transform: none !important; }
+    .tl-rise{ opacity:1 !important; transform:none !important; }
+    .timeline::before{ transform:none !important; }
+  }
+
+  /* ---- v5.8 Firebird die + sparkles ---- */
+  #fb-die rect{ filter: drop-shadow(0 0 4px rgba(95,225,232,0.8)); }
+  @media (prefers-reduced-motion: reduce){ .fb-spark{ display:none; } }
+
+  /* ---- v6.1 3Ge molding cycle ---- */
+  #lf-token rect{ filter: drop-shadow(0 0 3px rgba(255,255,255,0.45)); }
+  @media (prefers-reduced-motion: reduce){ .mold-spark{ display:none; } }
+
+  /* ---- v6.3 SilverSAM magazine feed ---- */
+  .sam-lf rect{ filter: drop-shadow(0 0 3px rgba(255,255,255,0.4)); }
+  @media (prefers-reduced-motion: reduce){ .sam-spark{ display:none; } }
+
+  /* ---- v7.4 thermode press ---- */
+  @media (prefers-reduced-motion: reduce){ .th-spark{ display:none; } }
+
+  /* ---- v7.5 turret index ---- */
+  @media (prefers-reduced-motion: reduce){ .tur-spark{ display:none; } }
+
+  /* ---- v11.0 technical appendix divider ---- */
+  .appendix-divider{ max-width:1150px; margin:0 auto; padding:64px 5vw 6px; text-align:center; }
+  .appendix-line{ width:100%; height:1px; background:var(--hairline); margin-bottom:22px; }
+  .appendix-label{ font-family:var(--font-mono); letter-spacing:4px; color:var(--line-cyan); font-size:13px; }
+  .appendix-sub{ font-family:var(--font-mono); color:var(--dim); font-size:12px; margin-top:8px; letter-spacing:1px; }
+
+  /* ---- v11.1 featured-work words-only + appendix figure ---- */
+  .appendix-pointer{ font-family:var(--font-mono); font-size:12px; letter-spacing:1px; color:var(--line-cyan); opacity:0.75; margin-top:14px; }
+
+  /* ---- v11.7 featured mind map — descending ball, calm per-platform reveal ---- */
+  .mindmap{ position:relative; padding-left:30px; }
+  .mm-signal{ display:none; }
+  .mm-spine{ position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+    background:repeating-linear-gradient(to bottom, var(--line-cyan) 0 6px, transparent 6px 12px); opacity:.35; }
+  /* filled trail behind the ball */
+  .mm-trail{ position:absolute; left:5px; top:6px; width:2px; height:0;
+    background:var(--line-cyan); box-shadow:0 0 8px rgba(95,225,232,.55); border-radius:2px; opacity:.7; }
+  /* the descending ball */
+  .mm-ball{ position:absolute; left:1px; top:0; width:12px; height:12px; border-radius:50%;
+    background:var(--line-cyan); box-shadow:0 0 12px 3px rgba(95,225,232,.75);
+    opacity:0; will-change:transform,opacity; }
+
+  /* cards: calm rise + fade in once, driven by their own --p (0..1) */
+  .mm-card{ --p:0; position:relative; border:1px solid var(--hairline); border-radius:14px;
+    background:rgba(10,26,38,0.4); padding:16px 18px; margin-bottom:16px; will-change:opacity,transform;
+    opacity:calc(.12 + var(--p)*.88);
+    transform:translateY(calc((1 - var(--p)) * 24px));
+    border-color:rgba(95,225,232, calc(.16 + var(--p)*.26)); }
+  .mm-card::before{ content:''; position:absolute; left:-23px; top:29px; width:15px; height:1px;
+    background:var(--line-cyan); opacity:calc(var(--n,0)*.45); transform:scaleX(var(--n,0)); transform-origin:left; }
+  /* node: hollow, fills + lights right as the ball passes (--n:0..1, sharp) */
+  .mm-card::after{ content:''; position:absolute; left:-29.5px; top:24px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--line-cyan); box-sizing:border-box;
+    transition:background .25s ease, box-shadow .3s ease;
+    /* passed (solid) vs upcoming (hollow) via --n */
+    background-color:color-mix(in srgb, var(--line-cyan) calc(var(--n,0)*100%), var(--bg));
+    box-shadow:0 0 calc(var(--n,0)*12px) calc(var(--n,0)*2px) rgba(95,225,232, calc(var(--n,0)*.65)); }
+
+  .mm-head{ font-family:var(--font-mono); letter-spacing:2px; font-size:13px; color:var(--paper); margin-bottom:12px; }
+  .mm-idx{ color:var(--line-cyan); margin-right:8px; }
+  .mm-node{ display:flex; gap:12px; align-items:flex-start; padding:9px 0; }
+  .mm-node + .mm-node{ border-top:1px solid var(--hairline); }
+  .mm-tag{ flex:0 0 auto; font-family:var(--font-mono); font-size:10.5px; letter-spacing:1px;
+    padding:3px 9px; border-radius:100px; margin-top:2px; }
+  .mm-node.npi .mm-tag{ background:var(--line-cyan); color:var(--bg-deep); font-weight:700; }
+  .mm-node.sus .mm-tag{ background:transparent; border:1px solid var(--line-cyan); color:var(--line-cyan); }
+  .mm-text{ font-size:0.95rem; line-height:1.5; color:var(--dim); }
+  .mm-text strong{ color:var(--paper); font-weight:600; }
+  @media(max-width:560px){ .mm-text{ font-size:0.9rem; } .mm-tag{ font-size:10px; } }
+  @media (prefers-reduced-motion: reduce){
+    .mm-card{ --p:1 !important; }
+    .mm-ball, .mm-trail{ display:none !important; }
+  }
+
+  .mm-list{ margin:4px 0 0; padding:0; list-style:none; }
+  .mm-list li{ position:relative; padding-left:14px; margin:3px 0; font-size:0.92rem; line-height:1.45; color:var(--dim); }
+  .mm-list li::before{ content:'·'; position:absolute; left:2px; top:-1px; color:var(--line-cyan); font-weight:700; }
+  .mm-text strong{ display:inline-block; }
+  @media(max-width:560px){ .mm-list li{ font-size:0.88rem; } }
+
+  /* ---- v12.0 experience point-form ---- */
+  .tl-bullets .tl-sub{ list-style:none; margin:6px 0 0; padding:0; }
+  .tl-bullets .tl-sub li{ position:relative; padding-left:15px; margin:4px 0; color:var(--dim);
+    font-size:0.92rem; line-height:1.45; }
+  .tl-bullets .tl-sub li::before{ content:'·'; position:absolute; left:3px; top:-1px; color:var(--line-cyan); font-weight:700; }
+  @media(max-width:560px){ .tl-bullets .tl-sub li{ font-size:0.88rem; } }
+
+  /* ---- v12.2 node pass-through ripple (matches timeline dockRing) ---- */
+  .mm-ripple{ position:absolute; left:-30.5px; top:23px; width:13px; height:13px; border-radius:50%;
+    border:2px solid var(--line-cyan); opacity:0; pointer-events:none; }
+  .mm-card.crossed .mm-ripple{ animation: mmDock .7s ease-out; }
+  @keyframes mmDock{ 0%{ transform:scale(1); opacity:.7; } 100%{ transform:scale(3.4); opacity:0; } }
+  @media(prefers-reduced-motion:reduce){ .mm-ripple{ display:none; } }
+
+  /* ---- v12.3 technical appendix: proper header + invite cue ---- */
+  .appendix-open{ max-width:1150px; margin:0 auto; padding:60px 5vw 18px; }
+  .appendix-open .lead{ max-width:640px; margin-bottom:0; }
+
+  /* ---- v12.5 early contact CTA ---- */
+  .notes-box{ border:1px solid rgba(95,225,232,0.35); padding:22px 24px; display:flex; flex-wrap:wrap; gap:16px 28px; align-items:center; justify-content:space-between; }
+  .notes-box p{ margin:0; color:var(--dim); max-width:560px; }
+  a.reveal-btn{ text-decoration:none; display:inline-block; }
+  .pre-contact{ max-width:1150px; margin:0 auto; padding:34px 5vw 30px; }
+  .pre-contact-inner{ display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap;
+    border-top:1px solid var(--hairline); padding-top:30px; }
+  .pre-contact-label{ font-family:var(--font-mono); font-size:13px; letter-spacing:1px; color:var(--dim); }
+  @media(max-width:520px){ .pre-contact-inner{ flex-direction:column; gap:14px; text-align:center; } }
+
+  /* ---- v12.7 slide descriptions in point form ---- */
+  .slide-desc .slide-list, .slide-info .slide-list{ list-style:none; margin:10px 0 0; padding:0; }
+  .slide-list li{ position:relative; padding-left:16px; margin:6px 0; line-height:1.5; }
+  .slide-list li::before{ content:'·'; position:absolute; left:3px; top:-1px; color:var(--line-cyan); font-weight:700; }
+
+  .stats-line{ max-width:820px; margin:20px auto 0; padding:16px 6vw 8px; text-align:center;
+    font-family:var(--font-mono); font-size:clamp(13px,3.6vw,15px); letter-spacing:.5px; color:var(--dim); line-height:2; }
+  .stats-line b{ font-family:var(--font-display); color:var(--paper); font-weight:700; font-size:1.15em; }
+  .stats-line span{ white-space:nowrap; }
+
+  /* ================= DESKTOP POLISH (>=1000px) ================= */
+  @media (min-width: 1000px){
+    /* balance content: narrower centred column so sections don't hug the left */
+    .section-frame{ max-width: 820px; padding-top: 104px; }
+    /* compact the carousel slides — remove the big vertical air */
+    .equipment-scroll .stage-wrap{ height: 680px; top: 84px; }
+    .stage-wrap{ max-width: 1000px; }
+    /* hero: a touch more headroom on tall desktop windows */
+    .hero{ padding-top: 84px; }
+    /* summary word-sweep block: keep its text column readable/centred */
+    .stmt-inner, .stmt-section .stmt-lead, .stmt-section .stmt-text{ max-width: 820px; margin-left:auto; margin-right:auto; }
+  }
+</style>
+</head>
+<body>
+
+
+<nav>
+  <div class="logo">TKY<span>.</span></div>
+  <div class="navlinks">
+    <a href="#experience">Experience</a>
+    <a href="#project">Featured Work</a>
+    <a href="#skills">Skills</a>
+    <a href="/notes/" class="nav-notes">Notes</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="parallax-grid" id="parallaxGrid"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="avatar-rig load-in">
+    <div class="hero-avatar"><img src="data:image/jpeg;base64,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" alt="Teng Kim Yen"></div>
+    <svg class="avatar-anno" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <circle cx="110" cy="110" r="72" stroke="#5FE1E8" stroke-width="1" opacity="0.14"/>
+      <circle class="anno-ring" cx="110" cy="110" r="84" stroke="#5FE1E8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="81.8 50.1" opacity="0.6"/>
+    </svg>
+  </div>
+  <h1 class="load-in">TENG KIM YEN<span>.</span></h1>
+  <div class="eyebrow load-in">SENIOR MECHANICAL DESIGN ENGINEER · SINGAPORE</div>
+  <div class="hero-pills load-in">
+    <span class="pill">TCB &amp; Molding</span>
+    <span class="pill">NPI &amp; Module Ownership</span>
+    <span class="pill">DFM / DFA / DFMEA</span>
+    <span class="pill">Precision Alignment</span>
+    <span class="pill">Solid Edge · SolidWorks</span>
+    <span class="pill cert">GD&amp;T &amp; Stacks · ASME Y14.5</span>
+    <span class="pill cert">Lean Six Sigma Black Belt</span>
+  </div>
+</section>
+
+<!-- STAT LINE v2 -->
+<div class="stats-line reveal" id="stats">
+  <span><b><span class="count" data-target="10">0</span>+</b> yrs</span> ·
+  <span><b><span class="count" data-target="3">0</span></b> platforms</span> ·
+  <span><b><span class="count" data-target="7">0</span></b> machines</span> ·
+  <span><b><span class="count" data-target="150">0</span>+</b> ECOs</span>
+</div>
+
+<!-- ================= SUMMARY + STATEMENT (merged, rev 1.5) ================= -->
+<section class="stmt-section" id="about">
+  <div class="stmt-sticky">
+    <p class="stmt-eyebrow">01 / SUMMARY</p>
+    <p class="stmt-lead" id="stmt-lead"></p>
+    <h2 class="stmt-text" id="stmt-text"></h2>
+    <div class="stmt-rule"><span id="stmt-rule-fill"></span></div>
+    <div class="scroll-hint" id="scroll-hint"><span>KEEP SCROLLING</span><em>↓</em></div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience" class="section-frame reveal">
+  <div class="kicker">02 / EXPERIENCE</div>
+  <h2 class="section-title">Where the tolerances were held.</h2>
+
+  <div class="timeline">
+    <div class="tl-trail" aria-hidden="true"></div>
+    <div class="tl-die" aria-hidden="true"></div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">AUG 2016 — PRESENT</div>
+      <div class="tl-role">Senior Mechanical Design Engineer</div>
+      <div class="tl-org">ASMPT Ltd · Singapore</div>
+      <ul class="tl-bullets">
+          <li><strong>New Product Introduction (NPI)</strong>
+            <ul class="tl-sub"><li>Repeated NPI across 3 package platforms</li>
+            <li>Molding (3G → 3Ge) · silver-sintering (power) · TCB bonding</li>
+            <li>Successive machine generations — concept to production release</li></ul></li>
+          <li><strong>Module Ownership</strong>
+            <ul class="tl-sub"><li>Own die-supply modules on a new bonding platform</li>
+            <li>Continuous improvement from customer & internal feedback</li>
+            <li>Earlier: magazine-handling & movable-gantry subsystems</li>
+            <li>Lead design reviews throughout</li></ul></li>
+          <li><strong>Cost Architecture Optimization</strong>
+            <ul class="tl-sub"><li>Redesigned handling architecture across 2 generations</li>
+            <li>Major cost-down while adding capability</li>
+            <li>Same approach now applied on a new platform</li></ul></li>
+          <li><strong>Vision System Integration</strong>
+            <ul class="tl-sub"><li>Own electro-mechanical integration & wiring</li>
+            <li>Camera upgrade: higher resolution, single-shot imaging</li></ul></li>
+          <li><strong>Global Customer Support</strong>
+            <ul class="tl-sub"><li>On-site production-readiness lead for TCB equipment</li>
+            <li>Travel every 1–2 months: qualification, troubleshooting, buy-off</li>
+            <li>Support across SEA, Taiwan, Korea & Europe</li></ul></li>
+          <li><strong>Reliability Engineering</strong>
+            <ul class="tl-sub"><li>Root-cause analysis of alignment & ESD failures</li>
+            <li>Redesigned takeaway pick-and-place module & precision jigs</li>
+            <li>Verified deflection vs precision targets via FEA</li></ul></li>
+          <li><strong>Continuous Improvement</strong>
+            <ul class="tl-sub"><li>150+ ECOs across molding & bonding equipment</li>
+            <li>BOM & change-control governance</li></ul></li>
+          <li><strong>Strategic Procurement</strong>
+            <ul class="tl-sub"><li>Cross-functional sourcing of precision components</li>
+            <li>Cost-down with quality & lead-time balance</li></ul></li>
+        </ul>
+      <div class="tl-skills">
+        <span class="pill cad">Solid Edge</span>
+        <span class="pill">PDM / PLM</span>
+        <span class="pill">NPI Leadership</span>
+        <span class="pill">Module Ownership</span>
+        <span class="pill">DFM / DFA / DFMEA</span>
+        <span class="pill">Precision Alignment</span>
+        <span class="pill">BOM &amp; ECO</span>
+        <span class="pill">Lean Six Sigma</span>
+        <span class="pill">Pneumatics</span>
+        <span class="pill">Vision Integration</span>
+        <span class="pill">ESD Compliance</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">DEC 2015 — JUL 2016</div>
+      <div class="tl-role">Junior Mechanical Design Engineer</div>
+      <div class="tl-org">Trimech Technology Pte Ltd · Singapore</div>
+      <ul class="tl-bullets">
+        <li>Designed thermode tooling and fixture modules for bonding processes.</li>
+        <li>Conducted R&amp;D on new thermode tooling to improve cost and performance.</li>
+      </ul>
+      <div class="tl-skills">
+        <span class="pill cad">SolidWorks</span>
+        <span class="pill">Thermode Tooling</span>
+        <span class="pill">Fixture Design</span>
+        <span class="pill">R&amp;D</span>
+        <span class="pill">Cost Reduction</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">JUL 2013 — NOV 2015</div>
+      <div class="tl-role">Junior Mechanical Design Engineer</div>
+      <div class="tl-org">Visdynamics Holdings Bhd · Malaysia</div>
+      <ul class="tl-bullets">
+        <li>Designed a new quick-change tooling turret machine for back-end processing equipment.</li>
+        <li>Sustained back-end electrical test, visual inspection, and taping equipment.</li>
+        <li>Led customization and continuous improvement projects for existing equipment lines.</li>
+      </ul>
+      <div class="tl-skills">
+        <span class="pill cad">Autodesk Inventor</span>
+        <span class="pill">Concept Design</span>
+        <span class="pill">Turret Mechanism</span>
+        <span class="pill">Test &amp; Inspection</span>
+        <span class="pill">Camera Mounting</span>
+        <span class="pill">Continuous Improvement</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURED PROJECT ================= -->
+<section id="project" class="section-frame reveal">
+  <div class="kicker">03 / FEATURED WORK</div>
+  <h2 class="stmt-line">Build it, then keep it running — across three platforms.</h2>
+  <p class="lead" style="margin-bottom:26px;">
+    Repeated NPI across bonding, molding and sintering — and I sustain the same machines in the field. New design and keep-alive, on every platform.
+  </p>
+
+  <div class="mindmap" id="mindmap">
+    <div class="mm-trail" aria-hidden="true"></div>
+    <div class="mm-ball" aria-hidden="true"></div>
+    <div class="mm-spine"></div>
+
+    <div class="mm-card"><span class="mm-ripple" aria-hidden="true"></span>
+      <div class="mm-head"><span class="mm-idx">01</span> BONDING · TCB</div>
+      <div class="mm-node npi">
+        <span class="mm-tag">NPI</span>
+        <span class="mm-text"><strong>New bonding platform</strong><ul class="mm-list"><li>Die-supply modules</li><li>Vision camera integration</li></ul></span>
+      </div>
+      <div class="mm-node sus">
+        <span class="mm-tag">SUSTAIN</span>
+        <span class="mm-text"><ul class="mm-list"><li>Jigs & fixtures</li><li>ESD compliance</li><li>Precision alignment</li><li>Field support</li></ul></span>
+      </div>
+    </div>
+
+    <div class="mm-card"><span class="mm-ripple" aria-hidden="true"></span>
+      <div class="mm-head"><span class="mm-idx">02</span> MOLDING</div>
+      <div class="mm-node npi">
+        <span class="mm-tag">NPI</span>
+        <span class="mm-text"><ul class="mm-list"><li>I/O magazine-handling modules</li><li><strong>3Ge Power</strong> variant — higher-capacity handling</li><li>Europe safety compliance</li></ul></span>
+      </div>
+      <div class="mm-node sus">
+        <span class="mm-tag">SUSTAIN</span>
+        <span class="mm-text"><ul class="mm-list"><li>2G · 3G · 3Ge platforms</li></ul></span>
+      </div>
+    </div>
+
+    <div class="mm-card"><span class="mm-ripple" aria-hidden="true"></span>
+      <div class="mm-head"><span class="mm-idx">03</span> SINTERING · POWER</div>
+      <div class="mm-node npi">
+        <span class="mm-tag">NPI</span>
+        <span class="mm-text"><strong>SilverSAM → SilverSAM Pro</strong><ul class="mm-list"><li>Lead-frame track</li><li>Magazine handling</li><li>4× top film-assist module</li></ul></span>
+      </div>
+      <div class="mm-node sus">
+        <span class="mm-tag">SUSTAIN</span>
+        <span class="mm-text"><ul class="mm-list"><li>Magazine handling</li><li>Film-assist module</li></ul></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS (BOM) ================= -->
+<section id="skills" class="section-frame reveal">
+  <div class="kicker">04 / BILL OF MATERIALS</div>
+  <h2 class="section-title">The parts list, if a skillset were a machine.</h2>
+
+  <div class="bom-list">
+    <div class="bom-head">
+      <span>Item</span><span>Category</span><span>Description</span>
+    </div>
+    <div id="bom-body"></div>
+  </div>
+</section>
+
+<!-- ================= CREDENTIALS ================= -->
+<section id="education" class="section-frame reveal">
+  <div class="kicker">05 / CREDENTIALS</div>
+  <h2 class="section-title">Foundation &amp; ongoing calibration.</h2>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <h3>Bachelor of Engineering, Mechanical Engineering</h3>
+      <p>Multimedia University, Cyberjaya, Malaysia</p>
+    </div>
+    <div class="edu-card">
+      <h3>Certifications</h3>
+      <p>GD&amp;T Core Concepts — GeoTol, per ASME Y14.5-2018<br>GD&amp;T Applications &amp; Tolerance Stacks — GeoTol, per ASME Y14.5-2018<br>Certified Lean Six Sigma Black Belt (CLSSBB)</p>
+      <div class="badge-row">
+        <span class="badge done">GD&amp;T &amp; STACKS · ASME Y14.5</span>
+        <span class="badge done">BLACK BELT · CLSSBB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENGINEERING NOTES ================= -->
+<section id="notes" class="section-frame reveal">
+  <div class="kicker">06 / ENGINEERING NOTES</div>
+  <h2 class="section-title">How I think, written down.</h2>
+  <div class="notes-box">
+    <p>Real design questions, explained simply first, then the expert version. Worked examples, calculators and self-tests: tolerance stack-up, material selection, systems engineering.</p>
+    <a class="reveal-btn" href="/notes/">READ THE NOTES →</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<!-- ===== early contact (skip the appendix) ===== -->
+<section class="pre-contact reveal">
+  <div class="pre-contact-inner">
+    <span class="pre-contact-label">Seen enough? Reach me directly —</span>
+    <span id="email-pre"><button class="reveal-btn" onclick="revealEmail('email-pre')">✉ REVEAL EMAIL</button></span>
+  </div>
+</section>
+
+<!-- ================= TECHNICAL APPENDIX (proper section, above footer) ================= -->
+<section class="appendix-open reveal">
+  <div class="kicker">07 / TECHNICAL APPENDIX</div>
+  <h2 class="stmt-line">The machines, in motion.</h2>
+  <p class="lead">Seven platforms across three companies — animated schematics of the equipment I've designed and sustained. For the technically curious.</p>
+</section>
+<!-- ================= EQUIPMENT STAGE (hero visual) ================= -->
+<div class="equipment-scroll" id="equipmentScroll">
+<div class="stage-wrap load-in" id="equipment">
+  <div class="stage" id="stage">
+    <div class="stage-head">
+      <span>EQUIPMENT PLATFORMS — 3 COMPANIES, 7 MACHINES</span>
+      <span class="hint">SCROLL ↕</span>
+    </div>
+
+    <div class="stage-viewport">
+    <div class="track" id="track">
+
+      <!-- Slide 1: Firebird -->
+      <div class="slide active-slide">
+        <div class="slide-info">
+          <div class="machine-tag">ASMPT · THERMO-COMPRESSION BONDING</div>
+          <h3>Firebird Series</h3>
+          <p><strong>Fluxless TCB platform.</strong><ul class="slide-list"><li>New platform: own die-supply modules</li><li>Current: transfer and placement arms · precision alignment</li><li>Support: die-supply module sustaining</li></ul></p>
+          <div class="chip-row">
+            <span class="chip">PRECISION ALIGNMENT</span>
+            <span class="chip">ESD COMPLIANT</span>
+            <span class="chip">FIELD SUPPORT</span>
+          </div>
+        </div>
+        <div class="slide-fig">
+          <svg viewBox="0 0 420 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- rail -->
+            <g class="bp"><line x1="30" y1="44" x2="390" y2="44" stroke="#5FE1E8" stroke-width="1.5"/></g>
+
+            <!-- place arm (amber), axis aligned with wafer-table centre (x=95) -->
+            <g class="bp">
+              <line x1="95" y1="44" x2="95" y2="120" stroke="#FF8A3D" stroke-width="1.8"/>
+              <rect x="73" y="120" width="44" height="16" stroke="#FF8A3D" stroke-width="1.8"/>
+            </g>
+
+            <!-- transport arm (amber) -->
+            <g class="bp">
+              <line x1="220" y1="44" x2="220" y2="120" stroke="#FF8A3D" stroke-width="1.8"/>
+              <rect x="196" y="120" width="48" height="16" stroke="#FF8A3D" stroke-width="1.8"/>
+            </g>
+
+            <!-- transfer arrows -->
+            <g class="bp">
+              <path d="M120 128 L188 128" stroke="#EAF2F8" stroke-width="1.3" stroke-dasharray="4 4"/>
+              <path d="M180 122 L190 128 L180 134" stroke="#EAF2F8" stroke-width="1.3"/>
+              <path d="M246 128 L296 128" stroke="#EAF2F8" stroke-width="1.3" stroke-dasharray="4 4"/>
+              <path d="M288 122 L298 128 L288 134" stroke="#EAF2F8" stroke-width="1.3"/>
+            </g>
+
+            <!-- TCH / bond station -->
+            <g class="bp"><rect x="300" y="114" width="78" height="60" stroke="#5FE1E8" stroke-width="1.5"/></g>
+
+            <!-- wafer table (amber), centre axis x=95 -->
+            <g class="bp">
+              <rect x="40" y="182" width="110" height="14" stroke="#FF8A3D" stroke-width="1.8"/>
+              <path d="M34 189 L22 189" stroke="#FF8A3D" stroke-width="1.4"/>
+              <path d="M28 184 L20 189 L28 194" stroke="#FF8A3D" stroke-width="1.2"/>
+              <path d="M156 189 L168 189" stroke="#FF8A3D" stroke-width="1.4"/>
+              <path d="M162 184 L170 189 L162 194" stroke="#FF8A3D" stroke-width="1.2"/>
+            </g>
+
+            <!-- ejector at wafer-table bottom (grey) -->
+            <g class="bp"><rect x="83" y="196" width="24" height="12" stroke="#7C93A8" stroke-width="1.4"/></g>
+
+            <!-- sparkle flashes (camera-capture style) -->
+            <rect class="fb-spark" x="40" y="182" width="110" height="14" fill="#5FE1E8" opacity="0">
+              <animate attributeName="opacity" dur="8s" repeatCount="indefinite" keyTimes="0;0.02;0.06;0.11;1" values="0;0;0.8;0;0"/>
+            </rect>
+            <rect class="fb-spark" x="73" y="120" width="44" height="16" fill="#5FE1E8" opacity="0">
+              <animate attributeName="opacity" dur="8s" repeatCount="indefinite" keyTimes="0;0.26;0.30;0.35;1" values="0;0;0.85;0;0"/>
+            </rect>
+            <rect class="fb-spark" x="196" y="120" width="48" height="16" fill="#5FE1E8" opacity="0">
+              <animate attributeName="opacity" dur="8s" repeatCount="indefinite" keyTimes="0;0.50;0.54;0.59;1" values="0;0;0.85;0;0"/>
+            </rect>
+            <rect class="fb-spark" x="300" y="114" width="78" height="60" fill="#5FE1E8" opacity="0">
+              <animate attributeName="opacity" dur="8s" repeatCount="indefinite" keyTimes="0;0.74;0.78;0.83;1" values="0;0;0.85;0;0"/>
+            </rect>
+
+            <!-- the die: travels UNDER the arm heads -->
+            <g id="fb-die">
+              <rect x="83" y="172" width="24" height="9" fill="rgba(95,225,232,0.18)" stroke="#EAF2F8" stroke-width="1.4"/>
+              <animateTransform attributeName="transform" type="translate" dur="8s" repeatCount="indefinite" calcMode="linear"
+                keyTimes="0;0.12;0.24;0.36;0.48;0.60;0.72;0.84;0.90;1"
+                values="0 0;0 0;0 -33;0 -33;125 -33;125 -33;244 -33;244 -33;0 0;0 0"/>
+              <animate attributeName="opacity" dur="8s" repeatCount="indefinite"
+                keyTimes="0;0.80;0.86;0.94;1" values="1;1;0;0;1"/>
+            </g>
+
+            <text x="95" y="34" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="9">PLACE ARM</text>
+            <text x="220" y="34" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="9">TRANSFER ARM</text>
+            <text x="339" y="108" text-anchor="middle" fill="#5FE1E8" font-family="JetBrains Mono" font-size="9">TCH / BOND</text>
+            <text x="95" y="222" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="9">WAFER TABLE</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Slide 2: 3Ge -->
+      <div class="slide">
+        <div class="slide-info">
+          <div class="machine-tag">ASMPT · TRANSFER MOLDING / ENCAPSULATION</div>
+          <h3>3Ge Molding System</h3>
+          <p><strong>Top-gate transfer molding · UHD 100×300&nbsp;mm · 1–4 presses.</strong><ul class="slide-list"><li>Focus: I/O magazine-handling cost-down</li><li>Customer-driven custom design</li></ul></p>
+          <div class="chip-row">
+            <span class="chip">I/O MAGAZINE</span>
+            <span class="chip">COST-DOWN</span>
+            <span class="chip">CUSTOM DESIGN</span>
+          </div>
+        </div>
+        <div class="slide-fig">
+          <svg viewBox="0 0 420 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- input magazine (amber = scope) -->
+            <g class="bp">
+              <rect x="24" y="96" width="46" height="90" stroke="#FF8A3D" stroke-width="1.8"/>
+              <line x1="24" y1="112" x2="70" y2="112" stroke="#FF8A3D" stroke-width="1"/>
+              <line x1="24" y1="128" x2="70" y2="128" stroke="#FF8A3D" stroke-width="1"/>
+              <line x1="24" y1="144" x2="70" y2="144" stroke="#FF8A3D" stroke-width="1"/>
+              <line x1="24" y1="160" x2="70" y2="160" stroke="#FF8A3D" stroke-width="1"/>
+              <path d="M70 138 L104 138" stroke="#FF8A3D" stroke-width="1.4"/>
+              <path d="M96 132 L106 138 L96 144" stroke="#FF8A3D" stroke-width="1.4"/>
+            </g>
+
+            <!-- press assembly (context = cyan/grey) -->
+            <g class="bp"><rect x="118" y="72" width="184" height="16" stroke="#EAF2F8" stroke-width="1.5"/></g>
+            <g class="bp">
+              <line x1="134" y1="88" x2="134" y2="188" stroke="#7C93A8" stroke-width="1.3"/>
+              <line x1="286" y1="88" x2="286" y2="188" stroke="#7C93A8" stroke-width="1.3"/>
+            </g>
+            <g class="bp" id="mc-top"><rect x="168" y="122" width="84" height="17" stroke="#5FE1E8" stroke-width="1.5"/><animateTransform attributeName="transform" type="translate" dur="9s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.18;0.30;0.42;0.54;0.62;0.70;0.82;0.88;1" values="0 0;0 0;0 -12;0 -12;0 0;0 0;0 -12;0 -12;0 0;0 0"/></g><g class="bp" id="mc-bot"><rect x="168" y="139" width="84" height="17" stroke="#5FE1E8" stroke-width="1.5"/><animateTransform attributeName="transform" type="translate" dur="9s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.18;0.30;0.42;0.54;0.62;0.70;0.82;0.88;1" values="0 0;0 0;0 12;0 12;0 0;0 0;0 12;0 12;0 0;0 0"/></g><rect class="mold-spark" x="168" y="122" width="84" height="34" fill="#FF8A3D" opacity="0"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" keyTimes="0;0.55;0.58;0.61;1" values="0;0;0.75;0;0"/></rect>
+            <g class="bp">
+              <line x1="186" y1="88" x2="186" y2="122" stroke="#5FE1E8" stroke-width="1.2"/>
+              <path d="M181 115 L186 122 L191 115" stroke="#5FE1E8" stroke-width="1.2"/>
+              <line x1="234" y1="88" x2="234" y2="122" stroke="#5FE1E8" stroke-width="1.2"/>
+              <path d="M229 115 L234 122 L239 115" stroke="#5FE1E8" stroke-width="1.2"/>
+            </g>
+            <g class="bp"><rect x="118" y="188" width="184" height="16" stroke="#EAF2F8" stroke-width="1.5"/></g>
+
+            <!-- output magazine (amber = scope) -->
+            <g class="bp">
+              <path d="M302 138 L336 138" stroke="#FF8A3D" stroke-width="1.4"/>
+              <path d="M328 132 L338 138 L328 144" stroke="#FF8A3D" stroke-width="1.4"/>
+              <rect x="344" y="96" width="46" height="90" stroke="#FF8A3D" stroke-width="1.8"/>
+              <line x1="344" y1="112" x2="390" y2="112" stroke="#FF8A3D" stroke-width="1"/>
+              <line x1="344" y1="128" x2="390" y2="128" stroke="#FF8A3D" stroke-width="1"/>
+              <line x1="344" y1="144" x2="390" y2="144" stroke="#FF8A3D" stroke-width="1"/>
+              <line x1="344" y1="160" x2="390" y2="160" stroke="#FF8A3D" stroke-width="1"/>
+            </g>
+
+            <g id="lf-token">
+              <rect x="36" y="133" width="22" height="10" fill="rgba(234,242,248,0.10)" stroke="#EAF2F8" stroke-width="1.4">
+                <animate attributeName="stroke" dur="9s" repeatCount="indefinite" keyTimes="0;0.50;0.54;0.90;0.92;1" values="#EAF2F8;#EAF2F8;#FF8A3D;#FF8A3D;#EAF2F8;#EAF2F8"/>
+                <animate attributeName="fill" dur="9s" repeatCount="indefinite" keyTimes="0;0.50;0.54;0.90;0.92;1" values="rgba(234,242,248,0.10);rgba(234,242,248,0.10);rgba(255,138,61,0.28);rgba(255,138,61,0.28);rgba(234,242,248,0.10);rgba(234,242,248,0.10)"/>
+              </rect>
+              <animateTransform attributeName="transform" type="translate" dur="9s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.06;0.18;0.30;0.42;0.62;0.70;0.82;0.88;0.90;1" values="0 0;0 0;103 0;103 0;163 0;163 0;163 0;320 0;320 0;0 0;0 0"/>
+              <animate attributeName="opacity" dur="9s" repeatCount="indefinite" keyTimes="0;0.86;0.90;0.96;1" values="1;1;0;0;1"/>
+            </g>
+            <text x="47" y="88" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="9">IN MAG</text>
+            <text x="367" y="88" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="9">OUT MAG</text>
+            <text x="210" y="64" text-anchor="middle" fill="#7C93A8" font-family="JetBrains Mono" font-size="9">TOP PLATEN · 1–4 PRESS</text>
+            <text x="210" y="181" text-anchor="middle" fill="#5FE1E8" font-family="JetBrains Mono" font-size="9">MOLD CAVITY</text>
+            <text x="210" y="222" text-anchor="middle" fill="#7C93A8" font-family="JetBrains Mono" font-size="9">BOTTOM PLATEN</text>
+            <text x="210" y="252" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="8">▬ COST-DOWN SCOPE</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Slide 3: SilverSAM -->
+      <div class="slide">
+        <div class="slide-info">
+          <div class="machine-tag">ASMPT · SILVER SINTERING · POWER MODULES</div>
+          <h3>SilverSAM&trade;</h3>
+          <p><strong>Pressure silver-sintering · high-heat power modules.</strong><ul class="slide-list"><li>Redesigned lead-frame input track & magazine handling</li><li>Better design, lower cost</li></ul></p>
+          <div class="chip-row">
+            <span class="chip">LF INPUT TRACK</span>
+            <span class="chip">MAGAZINE HANDLING</span>
+            <span class="chip">COST-DOWN</span>
+          </div>
+        </div>
+        <div class="slide-fig">
+          <svg id="sam-svg" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="sam-mag">
+              <g class="bp">
+                <rect x="30" y="61" width="54" height="90" stroke="#FF8A3D" stroke-width="1.8"/>
+                <line x1="30" y1="79" x2="84" y2="79" stroke="#FF8A3D" stroke-width="1"/>
+                <line x1="30" y1="97" x2="84" y2="97" stroke="#FF8A3D" stroke-width="1"/>
+                <line x1="30" y1="115" x2="84" y2="115" stroke="#FF8A3D" stroke-width="1"/>
+                <line x1="30" y1="133" x2="84" y2="133" stroke="#FF8A3D" stroke-width="1"/>
+              </g>
+                <g class="sam-lf"><rect x="46" y="137" width="22" height="10" fill="rgba(234,242,248,0.10)" stroke="#EAF2F8" stroke-width="1.2"/><animateTransform attributeName="transform" type="translate" dur="14s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.03;0.12;0.92;0.94;1" values="0 0;0 0;263 0;263 0;0 0;0 0"/><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.13;0.16;0.93;0.95;1" values="1;1;0;0;1;1"/></g>
+                <g class="sam-lf"><rect x="46" y="119" width="22" height="10" fill="rgba(234,242,248,0.10)" stroke="#EAF2F8" stroke-width="1.2"/><animateTransform attributeName="transform" type="translate" dur="14s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.21;0.30;0.92;0.94;1" values="0 0;0 0;263 0;263 0;0 0;0 0"/><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.31;0.34;0.93;0.95;1" values="1;1;0;0;1;1"/></g>
+                <g class="sam-lf"><rect x="46" y="101" width="22" height="10" fill="rgba(234,242,248,0.10)" stroke="#EAF2F8" stroke-width="1.2"/><animateTransform attributeName="transform" type="translate" dur="14s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.39;0.48;0.92;0.94;1" values="0 0;0 0;263 0;263 0;0 0;0 0"/><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.49;0.52;0.93;0.95;1" values="1;1;0;0;1;1"/></g>
+                <g class="sam-lf"><rect x="46" y="83" width="22" height="10" fill="rgba(234,242,248,0.10)" stroke="#EAF2F8" stroke-width="1.2"/><animateTransform attributeName="transform" type="translate" dur="14s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.57;0.66;0.92;0.94;1" values="0 0;0 0;263 0;263 0;0 0;0 0"/><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.67;0.70;0.93;0.95;1" values="1;1;0;0;1;1"/></g>
+                <g class="sam-lf"><rect x="46" y="65" width="22" height="10" fill="rgba(234,242,248,0.10)" stroke="#EAF2F8" stroke-width="1.2"/><animateTransform attributeName="transform" type="translate" dur="14s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.75;0.84;0.92;0.94;1" values="0 0;0 0;263 0;263 0;0 0;0 0"/><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.85;0.88;0.93;0.95;1" values="1;1;0;0;1;1"/></g>
+              <animateTransform attributeName="transform" type="translate" dur="14s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.15;0.18;0.33;0.36;0.51;0.54;0.69;0.72;0.87;0.90;0.94;1" values="0 0;0 0;0 18;0 18;0 36;0 36;0 54;0 54;0 72;0 72;0 72;0 0;0 0"/>
+              <animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.88;0.91;0.96;0.99;1" values="1;1;0;0;1;1"/>
+            </g>
+
+            <text x="18" y="142" transform="rotate(-90 18 142)" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="9" letter-spacing="2">MAGAZINE</text>
+            <!-- input track (amber), centre y=142 -->
+            <g class="bp">
+              <line x1="84" y1="134" x2="260" y2="134" stroke="#FF8A3D" stroke-width="1.8"/>
+              <line x1="84" y1="150" x2="260" y2="150" stroke="#FF8A3D" stroke-width="1.8"/>
+            </g>
+
+            <!-- sinter press: internals centred within chamber -->
+            <g class="bp"><rect x="260" y="90" width="120" height="72" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 5"/></g>
+            <g class="bp"><rect x="284" y="104" width="72" height="14" stroke="#5FE1E8" stroke-width="1.6"/></g>
+            <g class="bp">
+              <line x1="300" y1="118" x2="300" y2="136" stroke="#7C93A8" stroke-width="1.2"/>
+              <line x1="340" y1="118" x2="340" y2="136" stroke="#7C93A8" stroke-width="1.2"/>
+            </g>
+            <g class="bp"><rect x="278" y="136" width="84" height="12" stroke="#5FE1E8" stroke-width="1.6"/></g>
+            <rect class="sam-spark" x="278" y="136" width="84" height="12" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.11;0.13;0.16;0.29;0.31;0.34;0.47;0.49;0.52;0.65;0.67;0.70;0.83;0.85;0.88;1" values="0;0;0.8;0;0;0.8;0;0;0.8;0;0;0.8;0;0;0.8;0;0"/></rect>
+
+            <text x="172" y="168" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="9">LF INPUT TRACK</text>
+            <text x="320" y="84" text-anchor="middle" fill="#7C93A8" font-family="JetBrains Mono" font-size="9">N₂ / VACUUM · SINTER PRESS</text>
+            <text x="320" y="176" text-anchor="middle" fill="#7C93A8" font-family="JetBrains Mono" font-size="9">DBC + DIE</text>
+            <text x="150" y="236" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="8">▬ REDESIGN SCOPE</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Slide 4: Custom power molding magazine module -->
+      <div class="slide">
+        <div class="slide-info">
+          <div class="machine-tag">ASMPT · CUSTOM POWER MOLDING</div>
+          <h3>Heavy Magazine Module</h3>
+          <p><strong>Power-molding system.</strong><ul class="slide-list"><li>Designed the magazine-handling module from scratch</li><li>Heavy-load magazine handling</li></ul></p>
+          <div class="chip-row">
+            <span class="chip">HEAVY LOAD</span>
+            <span class="chip">MULTI-MAGAZINE</span>
+            <span class="chip">MODULE DESIGNER</span>
+          </div>
+        </div>
+        <div class="slide-fig">
+          <svg id="hm-svg" viewBox="0 0 420 272" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- TOP VIEW -->
+            <g class="bp">
+              <rect x="60" y="56" width="320" height="70" stroke="#FF8A3D" stroke-width="1.8"/>
+              <line x1="165" y1="56" x2="165" y2="126" stroke="#FF8A3D" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="275" y1="56" x2="275" y2="126" stroke="#FF8A3D" stroke-width="1" stroke-dasharray="4 4"/>
+            </g>
+
+            <g class="bp">
+              <rect x="80" y="126" width="60" height="112" stroke="#5FE1E8" stroke-width="1.5"/>
+              <line x1="95" y1="140" x2="95" y2="230" stroke="#5FE1E8" stroke-width="0.8" stroke-dasharray="5 5"/>
+              <line x1="125" y1="140" x2="125" y2="230" stroke="#5FE1E8" stroke-width="0.8" stroke-dasharray="5 5"/>
+            </g>
+            <g class="bp">
+              <path d="M158 214 L158 172" stroke="#5FE1E8" stroke-width="1.2"/>
+              <path d="M153 180 L158 170 L163 180" stroke="#5FE1E8" stroke-width="1.2"/>
+            </g>
+
+            <g class="bp">
+              <path d="M166 44 L272 44" stroke="#FF8A3D" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <path d="M264 39 L274 44 L264 49" stroke="#FF8A3D" stroke-width="1.2"/>
+            </g>
+
+            <g class="bp">
+              <path d="M368 46 L368 24" stroke="#5FE1E8" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <path d="M363 32 L368 22 L373 32" stroke="#5FE1E8" stroke-width="1.2"/>
+            </g>
+
+            <g class="hm-mag">
+              <rect x="85" y="66" width="50" height="50" fill="rgba(10,26,38,0.92)" stroke="#EAF2F8" stroke-width="1.6"/>
+              <rect x="93" y="74" width="34" height="28" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="110" y="112" text-anchor="middle" fill="#EAF2F8" font-family="JetBrains Mono" font-size="8">MAG 1</text>
+              <animateTransform attributeName="transform" type="translate" dur="22s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.02;0.09;0.15;0.21;0.30;0.36;0.60;0.99;1" values="0 100;0 100;0 0;0 0;110 0;110 0;220 0;220 0;220 0;0 100"/>
+              <animate attributeName="opacity" dur="22s" repeatCount="indefinite" keyTimes="0;0.005;0.02;0.56;0.60;1" values="0;0;1;1;0;0"/>
+            </g>
+            <g class="hm-mag">
+              <rect x="85" y="66" width="50" height="50" fill="rgba(10,26,38,0.92)" stroke="#EAF2F8" stroke-width="1.6"/>
+              <rect x="93" y="74" width="34" height="28" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="110" y="112" text-anchor="middle" fill="#EAF2F8" font-family="JetBrains Mono" font-size="8">MAG 2</text>
+              <animateTransform attributeName="transform" type="translate" dur="22s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.21;0.28;0.30;0.36;0.60;0.66;0.80;0.99;1" values="0 100;0 100;0 0;0 0;110 0;110 0;220 0;220 0;220 0;0 100"/>
+              <animate attributeName="opacity" dur="22s" repeatCount="indefinite" keyTimes="0;0.13;0.15;0.76;0.80;1" values="0;0;1;1;0;0"/>
+            </g>
+            <g class="hm-mag">
+              <rect x="85" y="66" width="50" height="50" fill="rgba(10,26,38,0.92)" stroke="#EAF2F8" stroke-width="1.6"/>
+              <rect x="93" y="74" width="34" height="28" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="110" y="112" text-anchor="middle" fill="#EAF2F8" font-family="JetBrains Mono" font-size="8">MAG 3</text>
+              <animateTransform attributeName="transform" type="translate" dur="22s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.36;0.43;0.60;0.66;0.80;0.86;0.99;1" values="0 100;0 100;0 0;0 0;110 0;110 0;220 0;220 0;0 100"/>
+              <animate attributeName="opacity" dur="22s" repeatCount="indefinite" keyTimes="0;0.28;0.30;0.96;0.99;1" values="0;0;1;1;0;0"/>
+            </g>
+            <g class="hm-tray">
+              <rect x="93" y="74" width="34" height="28" fill="rgba(95,225,232,0.30)" stroke="#5FE1E8" stroke-width="1.6"/>
+              <animateTransform attributeName="transform" type="translate" dur="22s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.46;0.53;1" values="220 0;220 0;220 -64;220 -64"/>
+              <animate attributeName="opacity" dur="22s" repeatCount="indefinite" keyTimes="0;0.455;0.47000000000000003;0.53;0.56;1" values="0;0;1;1;0;0"/>
+            </g>
+            <g class="hm-tray">
+              <rect x="93" y="74" width="34" height="28" fill="rgba(95,225,232,0.30)" stroke="#5FE1E8" stroke-width="1.6"/>
+              <animateTransform attributeName="transform" type="translate" dur="22s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.66;0.73;1" values="220 0;220 0;220 -64;220 -64"/>
+              <animate attributeName="opacity" dur="22s" repeatCount="indefinite" keyTimes="0;0.655;0.67;0.73;0.76;1" values="0;0;1;1;0;0"/>
+            </g>
+            <g class="hm-tray">
+              <rect x="93" y="74" width="34" height="28" fill="rgba(95,225,232,0.30)" stroke="#5FE1E8" stroke-width="1.6"/>
+              <animateTransform attributeName="transform" type="translate" dur="22s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.86;0.93;1" values="220 0;220 0;220 -64;220 -64"/>
+              <animate attributeName="opacity" dur="22s" repeatCount="indefinite" keyTimes="0;0.855;0.87;0.93;0.96;1" values="0;0;1;1;0;0"/>
+            </g>
+
+            <text x="220" y="36" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="8">PLATFORM INDEX</text>
+            <text x="368" y="14" text-anchor="middle" fill="#5FE1E8" font-family="JetBrains Mono" font-size="8">TRAY OUT</text>
+            <text x="284" y="152" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="9">PLATFORM · MAGAZINE BUFFER</text>
+            <text x="110" y="254" text-anchor="middle" fill="#5FE1E8" font-family="JetBrains Mono" font-size="8">BRIDGE · CONVEYOR</text>
+            <text x="290" y="254" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="8">▬ MODULE DESIGN SCOPE</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Slide 5: Trimech thermode -->
+      <div class="slide">
+        <div class="slide-info">
+          <div class="machine-tag">TRIMECH · THERMODE BONDING / LAMINATION</div>
+          <h3>Thermode Tooling</h3>
+          <p><strong>Heated thermode tooling & fixtures for bonding.</strong><ul class="slide-list"><li>R&amp;D on new thermode designs</li><li>Balance thermal uniformity vs cost & cycle time</li></ul></p>
+          <div class="chip-row">
+            <span class="chip">THERMODE R&amp;D</span>
+            <span class="chip">PRE-ATTACH + BOND</span>
+            <span class="chip">FIXTURE DESIGN</span>
+          </div>
+        </div>
+        <div class="slide-fig">
+          <svg id="th-svg" viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- press actuator (fixed) -->
+            <g class="bp"><rect x="150" y="36" width="120" height="26" stroke="#EAF2F8" stroke-width="1.5"/></g>
+
+            <!-- moving head: posts + heated thermode -->
+            <g class="bp">
+              <line x1="180" y1="62" x2="180" y2="100" stroke="#7C93A8" stroke-width="1.5">
+                <animate attributeName="y2" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.20;0.30;0.45;0.55;1" values="100;100;118;118;100;100"/>
+              </line>
+              <line x1="240" y1="62" x2="240" y2="100" stroke="#7C93A8" stroke-width="1.5">
+                <animate attributeName="y2" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.20;0.30;0.45;0.55;1" values="100;100;118;118;100;100"/>
+              </line>
+            </g>
+            <g id="th-head">
+              <g class="bp"><rect x="160" y="100" width="100" height="18" stroke="#FF8A3D" stroke-width="1.8"/></g>
+              <text x="210" y="113" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="9">THERMODE (HEATED)</text>
+              <animateTransform attributeName="transform" type="translate" dur="8s" repeatCount="indefinite" calcMode="linear"
+                keyTimes="0;0.20;0.30;0.45;0.55;1" values="0 0;0 0;0 18;0 18;0 0;0 0"/>
+            </g>
+
+            <!-- stage + fixture base -->
+            <g class="bp"><rect x="150" y="148" width="120" height="12" stroke="#5FE1E8" stroke-width="1.5"/></g>
+            <g class="bp"><rect x="110" y="160" width="200" height="24" stroke="#EAF2F8" stroke-width="1.5"/></g>
+
+            <!-- the sample -->
+            <g id="th-sample">
+              <rect x="185" y="136" width="50" height="12" fill="rgba(234,242,248,0.10)" stroke="#EAF2F8" stroke-width="1.5">
+                <animate attributeName="stroke" dur="8s" repeatCount="indefinite" keyTimes="0;0.44;0.46;0.99;1" values="#EAF2F8;#EAF2F8;#FF8A3D;#FF8A3D;#EAF2F8"/>
+                <animate attributeName="fill" dur="8s" repeatCount="indefinite" keyTimes="0;0.44;0.46;0.99;1" values="rgba(234,242,248,0.10);rgba(234,242,248,0.10);rgba(255,138,61,0.28);rgba(255,138,61,0.28);rgba(234,242,248,0.10)"/>
+              </rect>
+              <animateTransform attributeName="transform" type="translate" dur="8s" repeatCount="indefinite" calcMode="linear"
+                keyTimes="0;0.03;0.15;0.60;0.78;0.99;1" values="-165 0;-165 0;0 0;0 0;165 0;165 0;-165 0"/>
+              <animate attributeName="opacity" dur="8s" repeatCount="indefinite"
+                keyTimes="0;0.01;0.03;0.74;0.80;1" values="0;0;1;1;0;0"/>
+            </g>
+
+            <!-- compression flash -->
+            <rect class="th-spark" x="185" y="136" width="50" height="12" fill="#FF8A3D" opacity="0">
+              <animate attributeName="opacity" dur="8s" repeatCount="indefinite"
+                keyTimes="0;0.30;0.33;0.37;0.40;0.44;1" values="0;0;0.85;0.15;0.7;0;0"/>
+            </rect>
+
+            <text x="210" y="28" text-anchor="middle" fill="#7C93A8" font-family="JetBrains Mono" font-size="10">PRESS ACTUATOR</text>
+            <text x="210" y="204" text-anchor="middle" fill="#7C93A8" font-family="JetBrains Mono" font-size="10">SAMPLE FIXTURE MODULE</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Slide 6: Visdynamics QC turret -->
+      <div class="slide">
+        <div class="slide-info">
+          <div class="machine-tag">VISDYNAMICS · NEW PRODUCT DESIGN</div>
+          <h3>Quick-Change Turret</h3>
+          <p><strong>New machine, designed ground-up.</strong><ul class="slide-list"><li>Indexing turret architecture</li><li>Rapid tool changeover between package types</li></ul></p>
+          <div class="chip-row">
+            <span class="chip">NEW PRODUCT</span>
+            <span class="chip">CONCEPT → DESIGN</span>
+            <span class="chip">QUICK CHANGEOVER</span>
+          </div>
+        </div>
+        <div class="slide-fig">
+          <svg id="tur-svg" viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g class="bp"><rect x="53" y="134" width="64" height="28" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 4"/>
+              <rect x="77" y="142" width="16" height="12" stroke="#5FE1E8" stroke-width="1.2"/>
+            </g>
+            <g class="bp"><rect x="115" y="26" width="64" height="28" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 4"/>
+              <rect x="131" y="31" width="32" height="13" stroke="#5FE1E8" stroke-width="1.3"/>
+              <path d="M139 44 L155 44 L147 51 Z" stroke="#5FE1E8" stroke-width="1"/>
+            </g>
+            <g class="bp"><rect x="240" y="26" width="64" height="28" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 4"/>
+              <rect x="256" y="31" width="32" height="13" stroke="#5FE1E8" stroke-width="1.3"/>
+              <path d="M264 44 L280 44 L272 51 Z" stroke="#5FE1E8" stroke-width="1"/>
+            </g>
+            <g class="bp"><rect x="303" y="134" width="64" height="28" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 4"/>
+              <rect x="313" y="139" width="44" height="9" stroke="#5FE1E8" stroke-width="1.3"/>
+              <line x1="319" y1="148" x2="319" y2="156" stroke="#5FE1E8" stroke-width="1.2"/>
+              <line x1="330" y1="148" x2="330" y2="156" stroke="#5FE1E8" stroke-width="1.2"/>
+              <line x1="341" y1="148" x2="341" y2="156" stroke="#5FE1E8" stroke-width="1.2"/>
+              <line x1="352" y1="148" x2="352" y2="156" stroke="#5FE1E8" stroke-width="1.2"/>
+            </g>
+            <g class="bp"><rect x="240" y="242" width="64" height="28" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 4"/>
+              <rect x="254" y="249" width="16" height="14" stroke="#FF8A3D" stroke-width="1.3"/>
+              <rect x="274" y="249" width="16" height="14" stroke="#FF8A3D" stroke-width="1.3"/>
+            </g>
+            <g class="bp"><rect x="116" y="242" width="64" height="28" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 4"/>
+              <rect x="130" y="249" width="16" height="14" stroke="#5FE1E8" stroke-width="1.3"/>
+              <rect x="150" y="249" width="16" height="14" stroke="#5FE1E8" stroke-width="1.3"/>
+            </g>
+            <g class="bp">
+              <line x1="128" y1="148" x2="112" y2="148" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="169" y1="77" x2="161" y2="63" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="251" y1="77" x2="259" y2="63" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="292" y1="148" x2="308" y2="148" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="251" y1="219" x2="259" y2="233" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="169" y1="219" x2="161" y2="233" stroke="#7C93A8" stroke-width="1" stroke-dasharray="3 3"/>
+            </g>
+
+            <g class="bp"><circle cx="210" cy="148" r="70" stroke="#7C93A8" stroke-width="1.6"/></g>
+            <g class="bp"><circle cx="210" cy="148" r="18" stroke="#7C93A8" stroke-width="1.2"/></g>
+
+            <g id="tur-disc">
+              <g class="bp">
+                <line x1="192" y1="148" x2="149" y2="148" stroke="#7C93A8" stroke-width="1"/>
+                <line x1="201" y1="132" x2="179" y2="95" stroke="#7C93A8" stroke-width="1"/>
+                <line x1="219" y1="132" x2="240" y2="95" stroke="#7C93A8" stroke-width="1"/>
+                <line x1="228" y1="148" x2="271" y2="148" stroke="#7C93A8" stroke-width="1"/>
+                <line x1="219" y1="164" x2="240" y2="201" stroke="#7C93A8" stroke-width="1"/>
+                <line x1="201" y1="164" x2="180" y2="201" stroke="#7C93A8" stroke-width="1"/>
+              </g>
+              <g class="bp">
+                <circle cx="140" cy="148" r="9" stroke="#5FE1E8" stroke-width="1.6"/>
+                <circle cx="175" cy="87" r="9" stroke="#5FE1E8" stroke-width="1.6"/>
+                <circle cx="245" cy="87" r="9" stroke="#5FE1E8" stroke-width="1.6"/>
+                <circle cx="280" cy="148" r="9" stroke="#5FE1E8" stroke-width="1.6"/>
+                <circle cx="245" cy="209" r="9" stroke="#5FE1E8" stroke-width="1.6"/>
+                <circle cx="175" cy="209" r="9" stroke="#5FE1E8" stroke-width="1.6"/>
+              </g>
+              <g class="bp"><line x1="210" y1="148" x2="223" y2="135" stroke="#7C93A8" stroke-width="1.4"/></g>
+              <animateTransform attributeName="transform" type="rotate" dur="24s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.09;0.12;0.16;0.19;0.23;0.26;0.30;0.33;0.36;0.39;0.47;0.50;0.59;0.62;0.66;0.69;0.73;0.76;0.80;0.83;0.92;0.97;1" values="0 210 148;0 210 148;60 210 148;60 210 148;120 210 148;120 210 148;180 210 148;180 210 148;240 210 148;240 210 148;300 210 148;300 210 148;360 210 148;360 210 148;420 210 148;420 210 148;480 210 148;480 210 148;540 210 148;540 210 148;600 210 148;600 210 148;720 210 148;720 210 148"/>
+            </g>
+
+            <circle class="tur-spark" cx="140" cy="148" r="9" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.055;0.062;0.08;1" values="0;0;0.85;0;0"/></circle>
+            <circle class="tur-spark" cx="175" cy="87" r="9" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.125;0.132;0.15;1" values="0;0;0.85;0;0"/></circle>
+            <circle class="tur-spark" cx="245" cy="87" r="9" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.195;0.202;0.22;1" values="0;0;0.85;0;0"/></circle>
+            <circle class="tur-spark" cx="280" cy="148" r="9" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.265;0.272;0.29;1" values="0;0;0.85;0;0"/></circle>
+            <circle class="tur-spark" cx="245" cy="209" r="9" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.335;0.342;0.36;1" values="0;0;0.85;0;0"/></circle>
+            <circle class="tur-spark" cx="175" cy="209" r="9" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.395;0.402;0.42;1" values="0;0;0.85;0;0"/></circle>
+            <circle class="tur-spark" cx="140" cy="148" r="9" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.555;0.562;0.58;1" values="0;0;0.85;0;0"/></circle>
+            <circle class="tur-spark" cx="175" cy="87" r="9" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.625;0.632;0.65;1" values="0;0;0.85;0;0"/></circle>
+            <circle class="tur-spark" cx="245" cy="87" r="9" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.695;0.702;0.72;1" values="0;0;0.85;0;0"/></circle>
+            <circle class="tur-spark" cx="280" cy="148" r="9" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.765;0.772;0.79;1" values="0;0;0.85;0;0"/></circle>
+            <circle class="tur-spark" cx="245" cy="209" r="9" fill="#FF8A3D" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.835;0.842;0.86;1" values="0;0;0.85;0;0"/></circle>
+            <rect class="tur-spark" x="115" y="26" width="64" height="28" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.125;0.132;0.15;0.625;0.632;0.65;1" values="0;0;0.55;0;0;0.55;0;0"/></rect>
+            <rect class="tur-spark" x="240" y="26" width="64" height="28" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.195;0.202;0.22;0.695;0.702;0.72;1" values="0;0;0.55;0;0;0.55;0;0"/></rect>
+            <rect class="tur-spark" x="303" y="134" width="64" height="28" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.265;0.272;0.29;1" values="0;0;0.55;0;0"/></rect>
+            <rect class="tur-spark" x="303" y="134" width="64" height="28" fill="#FF8A3D" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.765;0.772;0.79;1" values="0;0;0.55;0;0"/></rect>
+            <rect class="tur-spark" x="240" y="242" width="64" height="28" fill="#FF8A3D" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.845;0.852;0.87;1" values="0;0;0.55;0;0"/></rect>
+            <rect class="tur-spark" x="116" y="242" width="64" height="28" fill="#5FE1E8" opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.435;0.442;0.46;1" values="0;0;0.55;0;0"/></rect>
+            <g>
+              <g><rect x="131" y="139" width="18" height="18" fill="rgba(95,225,232,0.28)" stroke="#5FE1E8" stroke-width="1.6"/>
+                <animateTransform attributeName="transform" type="rotate" dur="24s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.09;0.12;0.16;0.19;0.23;0.26;0.30;0.33;0.36;0.39;0.47;0.49;1" values="0 210 148;0 210 148;60 210 148;60 210 148;120 210 148;120 210 148;180 210 148;180 210 148;240 210 148;240 210 148;300 210 148;300 210 148;0 210 148;0 210 148"/></g>
+              <animateTransform attributeName="transform" type="translate" dur="24s" repeatCount="indefinite" calcMode="linear"
+                keyTimes="0;0.015;0.05;0.42;0.46;0.49;1" values="-55 0;-55 0;0 0;0 0;-28 47;-28 47;-55 0"/>
+              <animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.005;0.02;0.455;0.475;1" values="0;0;1;1;0;0"/>
+            </g>
+            <g>
+              <g><rect x="131" y="139" width="18" height="18" fill="rgba(95,225,232,0.28)" stroke="#5FE1E8" stroke-width="1.6">
+                  <animate attributeName="stroke" dur="24s" repeatCount="indefinite" keyTimes="0;0.78;0.80;0.99;1" values="#5FE1E8;#5FE1E8;#FF8A3D;#FF8A3D;#5FE1E8"/>
+                  <animate attributeName="fill" dur="24s" repeatCount="indefinite" keyTimes="0;0.78;0.80;0.99;1" values="rgba(95,225,232,0.28);rgba(95,225,232,0.28);rgba(255,138,61,0.32);rgba(255,138,61,0.32);rgba(95,225,232,0.28)"/>
+                </rect>
+                <animateTransform attributeName="transform" type="rotate" dur="24s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.59;0.62;0.66;0.69;0.73;0.76;0.80;0.83;0.90;0.92;1" values="0 210 148;0 210 148;60 210 148;60 210 148;120 210 148;120 210 148;180 210 148;180 210 148;240 210 148;240 210 148;0 210 148;0 210 148"/></g>
+              <animateTransform attributeName="transform" type="translate" dur="24s" repeatCount="indefinite" calcMode="linear"
+                keyTimes="0;0.515;0.55;0.86;0.90;0.92;1" values="-55 0;-55 0;0 0;0 0;28 47;28 47;-55 0"/>
+              <animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.505;0.52;0.895;0.915;1" values="0;0;1;1;0;0"/>
+            </g>
+            <text x="85" y="178" text-anchor="middle" fill="#7C93A8" font-family="JetBrains Mono" font-size="8">LOAD</text>
+            <text x="147" y="18" text-anchor="middle" fill="#5FE1E8" font-family="JetBrains Mono" font-size="8">TOP CAM</text>
+            <text x="272" y="18" text-anchor="middle" fill="#5FE1E8" font-family="JetBrains Mono" font-size="8">BTM CAM</text>
+            <text x="335" y="178" text-anchor="middle" fill="#5FE1E8" font-family="JetBrains Mono" font-size="8">E-TEST</text>
+            <text x="272" y="286" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="8">REJECT</text>
+            <text x="148" y="286" text-anchor="middle" fill="#5FE1E8" font-family="JetBrains Mono" font-size="8">PASS OUT</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Slide 7: Visdynamics tube gravity + camera mounting -->
+      <div class="slide">
+        <div class="slide-info">
+          <div class="machine-tag">VISDYNAMICS · TEST &amp; INSPECTION HANDLING</div>
+          <h3>Tube Gravity Handler</h3>
+          <p><strong>Gravity tube-fed handlers · test · inspection · taping.</strong><ul class="slide-list"><li>Designed the vision-camera mounting</li><li>Same integration problem I solve on TCB today — a decade earlier</li></ul></p>
+          <div class="chip-row">
+            <span class="chip">CAMERA MOUNTING</span>
+            <span class="chip">TEST + VISION</span>
+            <span class="chip">TUBE → TAPE</span>
+          </div>
+        </div>
+        <div class="slide-fig">
+          <svg id="tg-svg" viewBox="0 0 420 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- SIDE VIEW -->
+            <!-- FIXED 45 deg track -->
+            <g class="bp">
+              <line x1="140" y1="80" x2="280" y2="220" stroke="#5FE1E8" stroke-width="1.6"/>
+              <line x1="120" y1="100" x2="260" y2="240" stroke="#5FE1E8" stroke-width="1.6"/>
+            </g>
+
+            <!-- OUTPUT TUBE (same profile as input), aligned to the track -->
+            <g transform="rotate(45 270 230)">
+              <g class="bp">
+                <line x1="270" y1="216" x2="350" y2="216" stroke="#5FE1E8" stroke-width="1.6"/>
+                <line x1="270" y1="244" x2="350" y2="244" stroke="#5FE1E8" stroke-width="1.6"/>
+                <line x1="350" y1="216" x2="350" y2="244" stroke="#5FE1E8" stroke-width="1.6"/>
+                <rect x="350" y="212" width="8" height="36" stroke="#5FE1E8" stroke-width="1.6"/>
+              </g>
+            </g>
+
+            <!-- STATION 1: electrical test -->
+            <g transform="rotate(45 175 135)">
+              <g class="bp">
+                <rect x="153" y="88" width="44" height="14" stroke="#5FE1E8" stroke-width="1.6"/>
+                <line x1="161" y1="102" x2="161" y2="118" stroke="#5FE1E8" stroke-width="1.3"/>
+                <line x1="171" y1="102" x2="171" y2="118" stroke="#5FE1E8" stroke-width="1.3"/>
+                <line x1="181" y1="102" x2="181" y2="118" stroke="#5FE1E8" stroke-width="1.3"/>
+                <line x1="191" y1="102" x2="191" y2="118" stroke="#5FE1E8" stroke-width="1.3"/>
+              </g>
+              <rect x="153" y="88" width="44" height="14" fill="#5FE1E8" opacity="0">
+                <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+                  keyTimes="0;0.16;0.172;0.20;0.44;0.452;0.48;0.72;0.732;0.76;1" values="0;0;0.8;0;0;0.8;0;0;0.8;0;0"/>
+              </rect>
+            </g>
+
+            <!-- STATION 2: vision camera, square to the track (design scope) -->
+            <g transform="rotate(45 231 191)">
+              <g class="bp">
+                <line x1="209" y1="135" x2="253" y2="135" stroke="#FF8A3D" stroke-width="1.6"/>
+                <line x1="231" y1="135" x2="231" y2="139" stroke="#FF8A3D" stroke-width="1.6"/>
+                <rect x="209" y="139" width="44" height="24" stroke="#FF8A3D" stroke-width="1.6"/>
+                <path d="M221 163 L241 163 L231 173 Z" stroke="#FF8A3D" stroke-width="1.3"/>
+              </g>
+              <rect x="209" y="139" width="44" height="24" fill="#FF8A3D" opacity="0">
+                <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+                  keyTimes="0;0.255;0.267;0.295;0.535;0.547;0.575;0.815;0.827;0.855;1" values="0;0;0.8;0;0;0.8;0;0;0.8;0;0"/>
+              </rect>
+            </g>
+
+            <!-- INPUT TUBE: horizontal, tilts to 45 deg -->
+            <g id="tg-tube">
+              <g class="bp">
+                <line x1="50" y1="76" x2="130" y2="76" stroke="#5FE1E8" stroke-width="1.6"/>
+                <line x1="50" y1="104" x2="130" y2="104" stroke="#5FE1E8" stroke-width="1.6"/>
+                <line x1="50" y1="76" x2="50" y2="104" stroke="#5FE1E8" stroke-width="1.6"/>
+                <rect x="42" y="72" width="8" height="36" stroke="#5FE1E8" stroke-width="1.6"/>
+              </g>
+              <animateTransform attributeName="transform" type="rotate" dur="24s" repeatCount="indefinite" calcMode="linear"
+                keyTimes="0;0.02;0.08;0.91;0.96;1" values="0 130 90;0 130 90;45 130 90;45 130 90;0 130 90;0 130 90"/>
+            </g>
+
+            <!-- 3 dies: feed one at a time, then stack up in the output tube -->
+            <g id="tg-dies">
+                <g>
+                  <rect x="55" y="84" width="24" height="13" fill="rgba(95,225,232,0.30)" stroke="#5FE1E8" stroke-width="1.5"/>
+                  <animateTransform attributeName="transform" type="translate" dur="24s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.34;0.38;0.62;0.66;0.715;0.765;0.81;0.86;0.905;0.97;0.99;1" values="0 0;0 0;24 0;24 0;48 0;127 0;127 0;206 0;206 0;275 0;275 0;0 0;0 0"/>
+                  <animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.95;0.97;0.99;1" values="1;1;0;0;1"/>
+                </g>
+                <g>
+                  <rect x="79" y="84" width="24" height="13" fill="rgba(95,225,232,0.30)" stroke="#5FE1E8" stroke-width="1.5"/>
+                  <animateTransform attributeName="transform" type="translate" dur="24s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.34;0.38;0.435;0.485;0.53;0.58;0.625;0.97;0.99;1" values="0 0;0 0;24 0;103 0;103 0;182 0;182 0;277 0;277 0;0 0;0 0"/>
+                  <animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.95;0.97;0.99;1" values="1;1;0;0;1"/>
+                </g>
+                <g>
+                  <rect x="103" y="84" width="24" height="13" fill="rgba(95,225,232,0.30)" stroke="#5FE1E8" stroke-width="1.5"/>
+                  <animateTransform attributeName="transform" type="translate" dur="24s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.10;0.155;0.205;0.25;0.30;0.345;0.97;0.99;1" values="0 0;0 0;79 0;79 0;158 0;158 0;279 0;279 0;0 0;0 0"/>
+                  <animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.95;0.97;0.99;1" values="1;1;0;0;1"/>
+                </g>
+              <animateTransform attributeName="transform" type="rotate" dur="24s" repeatCount="indefinite" calcMode="linear"
+                keyTimes="0;0.02;0.08;0.97;0.99;1" values="0 130 90;0 130 90;45 130 90;45 130 90;0 130 90;0 130 90"/>
+            </g>
+
+            <!-- leaders -->
+            <g class="bp">
+              <path d="M232 100 L214 106" stroke="#7C93A8" stroke-width="0.9" stroke-dasharray="3 3"/>
+              <path d="M288 154 L272 160" stroke="#7C93A8" stroke-width="0.9" stroke-dasharray="3 3"/>
+            </g>
+            <text x="60" y="118" text-anchor="middle" fill="#5FE1E8" font-family="JetBrains Mono" font-size="8">INPUT · TUBE / TRAY</text>
+            <text x="168" y="192" text-anchor="middle" fill="#5FE1E8" font-family="JetBrains Mono" font-size="8">45° TRACK</text>
+            <text x="250" y="98" text-anchor="middle" fill="#5FE1E8" font-family="JetBrains Mono" font-size="9">E-TEST</text>
+            <text x="314" y="152" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="9">VISION CAM</text>
+            <text x="196" y="292" text-anchor="middle" fill="#5FE1E8" font-family="JetBrains Mono" font-size="8">OUTPUT · TUBE / TAPE &amp; REEL</text>
+            <text x="106" y="322" text-anchor="middle" fill="#FF8A3D" font-family="JetBrains Mono" font-size="8">▬ MOUNTING DESIGN SCOPE</text>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+    </div>
+
+    <div class="dots dots-vertical" id="dots">
+      <button class="dot active" aria-label="Machine 1" onclick="scrollToSlide(0)"></button>
+      <button class="dot" aria-label="Machine 2" onclick="scrollToSlide(1)"></button>
+      <button class="dot" aria-label="Machine 3" onclick="scrollToSlide(2)"></button>
+      <button class="dot" aria-label="Machine 4" onclick="scrollToSlide(3)"></button>
+      <button class="dot" aria-label="Machine 5" onclick="scrollToSlide(4)"></button>
+      <button class="dot" aria-label="Machine 6" onclick="scrollToSlide(5)"></button>
+      <button class="dot" aria-label="Machine 7" onclick="scrollToSlide(6)"></button>
+    </div>
+  </div>
+</div>
+</div>
+
+
+
+
+
+<footer id="contact">
+  <div class="cta">Building the next platform<span>.</span></div>
+  <div class="contact-line">
+    <span id="email-footer"><button class="reveal-btn" onclick="revealEmail('email-footer')">✉ REVEAL EMAIL</button></span> &nbsp;·&nbsp; Singapore &nbsp;·&nbsp; <a href="/notes/" style="color:var(--line-cyan)">Engineering notes</a>
+  </div>
+  <div class="fine">DRAWN BY: TENG KIM YEN · SHEET 1 OF 1 · ALL DIMENSIONS APPROXIMATE</div>
+</footer>
+
+<script>
+// ---------------- Email protection ----------------
+const _eu = ['t','e','n','g','k','i','m','y','e','n'].join('');
+const _ed = ['g','m','a','i','l','.','c','o','m'].join('');
+function revealEmail(containerId){
+  const email = _eu + '@' + _ed;
+  const el = document.getElementById(containerId);
+  el.innerHTML = `<span class="revealed-email"><a href="mailto:${email}">${email}</a><button class="copy-btn" onclick="navigator.clipboard.writeText('${email}'); this.textContent='COPIED';">COPY</button></span>`;
+}
+
+// ---------------- BOM data ----------------
+const bomData = [
+  ["001","DESIGN & CAD","Solid Edge (current) · SolidWorks · Autodesk Inventor"],
+  ["002","DESIGN & CAD","GD&T + Stacks (ASME Y14.5)"],
+  ["003","DESIGN & CAD","Precision Alignment & Jig Design"],
+  ["004","DESIGN & CAD","FEA (Solid Edge Simulation)"],
+  ["005","DESIGN & CAD","PDM / PLM"],
+  ["006","PROCESS","NPI Leadership & Module Ownership"],
+  ["007","PROCESS","DFM / DFA / DFMEA"],
+  ["008","PROCESS","BOM & ECO Management"],
+  ["009","PROCESS","Lean Six Sigma"],
+  ["010","DOMAIN","Semiconductor Packaging (Wafer Bonding, Molding)"],
+  ["011","DOMAIN","Pneumatic Systems"],
+  ["012","LEADERSHIP","Cross-Functional & Global Team Leadership"],
+];
+const bomBody = document.getElementById('bom-body');
+bomData.forEach(([no, cat, name], i)=>{
+  const row = document.createElement('div');
+  row.className = 'bom-row';
+  row.innerHTML = `<span class="bom-item-no">${no}</span><span class="bom-cat">${cat}</span><span class="bom-name">${name}</span>`;
+  bomBody.appendChild(row);
+});
+
+// ---- v4.7 verification pass ----
+(function(){
+  const list = document.querySelector('.bom-list');
+  const body = document.getElementById('bom-body');
+  if(!list || !body) return;
+  list.classList.add('verify-mode');
+  // add a check glyph to each row's name
+  body.querySelectorAll('.bom-row .bom-name').forEach(n=>{
+    if(!n.querySelector('.bom-check')){
+      const c = document.createElement('span');
+      c.className = 'bom-check';
+      c.textContent = '\u2713';
+      n.appendChild(c);
+    }
+  });
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rows = ()=>Array.from(body.querySelectorAll('.bom-row'));
+  const STEP = 130;
+  let timers = [];
+  function play(){
+    reset();
+    rows().forEach((r,i)=>{ timers.push(setTimeout(()=>r.classList.add('ok'), i*STEP)); });
+  }
+  function reset(){
+    timers.forEach(clearTimeout); timers=[];
+    rows().forEach(r=>r.classList.remove('ok'));
+  }
+  const obs = new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting) play(); else reset(); });
+  }, { threshold:0.18 });
+  obs.observe(list);
+})();
+
+// ---------------- Equipment carousel (vertical, scroll-driven — v3.1) ----------------
+const track = document.getElementById('track');
+const stage = document.getElementById('stage');
+const dots = document.querySelectorAll('.dot');
+const SLIDES = 7;
+let current = 0;
+
+const slideEls = document.querySelectorAll('.slide');
+function goTo(i){
+  current = Math.max(0, Math.min(SLIDES-1, i));
+  track.style.transform = `translateY(-${current*100}%)`;
+  dots.forEach((d,idx)=>d.classList.toggle('active', idx===current));
+  slideEls.forEach((s,idx)=>s.classList.toggle('active-slide', idx===current));
+  { const s3=document.getElementById('sam-svg'); if(s3 && current===2){ try{ s3.setCurrentTime(0); }catch(e){} } }
+  { const s4=document.getElementById('hm-svg'); if(s4 && current===3){ try{ s4.setCurrentTime(0); }catch(e){} } }
+  { const s5=document.getElementById('th-svg'); if(s5 && current===4){ try{ s5.setCurrentTime(0); }catch(e){} } }
+  { const s6=document.getElementById('tur-svg'); if(s6 && current===5){ try{ s6.setCurrentTime(0); }catch(e){} } }
+  { const s7=document.getElementById('tg-svg'); if(s7 && current===6){ try{ s7.setCurrentTime(0); }catch(e){} } }
+}
+
+// Tapping a dot scrolls the page to that slide's scroll position (keeps scrub in sync).
+function scrollToSlide(i){
+  const equipScroll = document.getElementById('equipmentScroll');
+  const total = equipScroll ? equipScroll.offsetHeight - window.innerHeight : 0;
+  if(!equipScroll || total <= 0){ goTo(i); return; }
+  const base = window.scrollY + equipScroll.getBoundingClientRect().top;
+  const top = base + (i + 0.5) * (total / SLIDES);
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
+// keyboard (up/down)
+window.addEventListener('keydown', e=>{
+  if(e.key === 'ArrowDown') { scrollToSlide(current+1); }
+  if(e.key === 'ArrowUp') { scrollToSlide(current-1); }
+});
+
+// ---------------- Scroll-scrubbed equipment carousel ----------------
+(function(){
+  const equipScroll = document.getElementById('equipmentScroll');
+  if(!equipScroll) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  equipScroll.style.height = (SLIDES * 100) + 'vh';
+  let lastIdx = -1;
+  function onEquipScroll(){
+    const rect = equipScroll.getBoundingClientRect();
+    const total = equipScroll.offsetHeight - window.innerHeight;
+    if(total <= 0) return;
+    const p = Math.max(0, Math.min(1, -rect.top / total));
+    const idx = Math.min(SLIDES-1, Math.floor(p * SLIDES));
+    if(idx !== lastIdx){
+      lastIdx = idx;
+      goTo(idx);
+    }
+  }
+  window.addEventListener('scroll', onEquipScroll, { passive:true });
+  window.addEventListener('resize', onEquipScroll);
+  onEquipScroll();
+})();
+
+// ---------------- Scroll progress bar ----------------
+const progressBar = document.createElement('div');
+progressBar.className = 'scroll-progress';
+document.body.appendChild(progressBar);
+const navEl = document.querySelector('nav');
+function onScroll(){
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progressBar.style.width = pct + '%';
+  navEl.classList.toggle('scrolled', scrollTop > 40);
+}
+window.addEventListener('scroll', onScroll, { passive:true });
+onScroll();
+
+// ---------------- Hero load-in (fires on page load, not scroll) ----------------
+window.addEventListener('load', ()=>{
+  document.querySelectorAll('.load-in').forEach((el, i)=>{
+    setTimeout(()=>el.classList.add('in'), 30);
+  });
+});
+
+// ---------------- Count-up numbers ----------------
+function animateCount(el){
+  const target = parseFloat(el.dataset.target);
+  const duration = 1100;
+  const start = performance.now();
+  function tick(now){
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased);
+    if(p < 1) requestAnimationFrame(tick);
+    else el.textContent = target;
+  }
+  requestAnimationFrame(tick);
+}
+
+// ---------------- Scroll reveal (with staggered children) ----------------
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    const el = entry.target;
+    if(entry.isIntersecting){
+      el.classList.add('in');
+      const counts = el.querySelectorAll('.count');
+      counts.forEach(c=>{ if(!c.dataset.done){ c.dataset.done = '1'; animateCount(c); } });
+    } else if(el.classList.contains('tl-item') || el.classList.contains('rise') || el.classList.contains('tl-rise') || el.classList.contains('edu-card')){
+      // reset so the reveal replays next time it enters — scrolling up or down
+      el.classList.remove('in');
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el=>revealObserver.observe(el));
+document.querySelectorAll('.tl-item, .timeline, .rise, .edu-card').forEach(el=>revealObserver.observe(el));
+
+// Break each experience entry into individually-observed blocks so long entries
+// reveal progressively (each block animates when it reaches view) — v4.3
+document.querySelectorAll('.tl-item').forEach(item=>{
+  const blocks = [];
+  ['.tl-date', '.tl-role', '.tl-org'].forEach(sel=>{
+    const el = item.querySelector(sel); if(el) blocks.push(el);
+  });
+  item.querySelectorAll('.tl-bullets li').forEach(li=>blocks.push(li));
+  const skills = item.querySelector('.tl-skills'); if(skills) blocks.push(skills);
+  blocks.forEach((b, i)=>{
+    b.classList.add('tl-rise');
+    // small stagger keeps a cascade when several blocks enter together,
+    // but stays tiny so individually-entering blocks don't visibly lag
+    b.style.transitionDelay = Math.min(i * 0.04, 0.16) + 's';
+    revealObserver.observe(b);
+  });
+});
+
+// ---------------- Keyframe: die travelling down the Experience spine (v3.6) ----------------
+(function(){
+  const timeline = document.querySelector('.timeline');
+  if(!timeline) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const die = timeline.querySelector('.tl-die');
+  const trail = timeline.querySelector('.tl-trail');
+  const items = Array.from(timeline.querySelectorAll('.tl-item'));
+  if(!die || !trail) return;
+
+  let ticking = false;
+  function update(){
+    ticking = false;
+    const rect = timeline.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if(rect.height <= 0) return;
+    // measure each station centre relative to the timeline top
+    const centres = items.map(it=>{
+      const dot = it.querySelector('.tl-dot');
+      const dr = dot.getBoundingClientRect();
+      return (dr.top + dr.height / 2) - rect.top;
+    });
+    const firstC = centres[0];
+    const lastC = centres[centres.length - 1];
+    // die rides the reader's position: pinned to screen-centre along the spine,
+    // clamped between the first and last station so it never drifts off-screen
+    const y = Math.max(firstC, Math.min(rect.height - 6, (vh * 0.5) - rect.top));
+    die.style.transform = `translateY(${y - 5}px)`;
+    trail.style.height = Math.max(0, y - 6) + 'px';
+    items.forEach((it, i)=>{
+      it.classList.toggle('lit', y >= centres[i] - 1);
+    });
+  }
+  function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+
+
+// ---------------- Summary: one continuous word sweep (rev 1.7) ----------------
+(function(){
+  const section = document.getElementById('about');
+  const stmtHolder = document.getElementById('stmt-text');
+  const leadHolder = document.getElementById('stmt-lead');
+  const ruleFill = document.getElementById('stmt-rule-fill');
+  const scrollHint = document.getElementById('scroll-hint');
+  if(!section || !stmtHolder || !leadHolder) return;
+
+  // ---- lead copy: plain words, a few pulled to full white ----
+  const LEAD_TEXT = 'Senior Mechanical Design Engineer, 10+ years across semiconductor wafer bonding (TCB), transfer molding, and power-module sintering equipment. Repeated NPI and module ownership through successive machine generations \u2014 design reviews, ECO governance, customer buy-off. Building toward a management-track role driving equipment platform strategy.';
+  const LEAD_HI = ['10+','years','NPI','module','ownership','management-track'];
+
+  const leadEls = [];
+  LEAD_TEXT.split(/\s+/).forEach(word=>{
+    const sp = document.createElement('span');
+    sp.className = 'w' + (LEAD_HI.includes(word.replace(/[.,]/g,'')) ? ' hi' : '');
+    sp.textContent = word;
+    leadHolder.appendChild(sp);
+    leadEls.push(sp);
+  });
+
+  // ---- statement copy ----
+  const TOKENS = [
+    ['A',''],['die',''],['is',''],['placed',''],['within',''],['ten','cy'],['microns.','cy'],
+    ['|',''],
+    ['A',''],['magazine',''],['carries',''],['twenty','cy'],['kilograms.','cy'],
+    ['|',''],
+    ['A',''],['redesign',''],['takes',''],['thirty','cy'],['percent','cy'],['of',''],['the',''],['cost',''],['out',''],
+    ['\u2014','am'],['without','am'],['losing','am'],['a','am'],['feature.','am'],
+    ['|',''],
+    ['Precision',''],['at',''],['this',''],['scale',''],['isn\u2019t',''],['luck.',''],
+    ['It\u2019s',''],['the',''],['job.','cy']
+  ];
+
+  const stmtEls = [];
+  TOKENS.forEach(([txt, style])=>{
+    if(txt === '|'){
+      const br = document.createElement('span');
+      br.className = 'br';
+      stmtHolder.appendChild(br);
+      return;
+    }
+    const sp = document.createElement('span');
+    sp.className = 'w' + (style ? ' ' + style : '');
+    sp.textContent = txt;
+    stmtHolder.appendChild(sp);
+    stmtEls.push(sp);
+  });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion){
+    leadEls.forEach(w=>w.style.opacity = 1);
+    stmtEls.forEach(w=>w.style.opacity = 1);
+    if(ruleFill) ruleFill.style.width = '100%';
+    if(scrollHint) scrollHint.classList.add('hidden');
+    return;
+  }
+
+  // ---- one sweep engine, two passes ----
+  function sweep(els, p, start, span, width){
+    const N = els.length;
+    for(let i=0; i<N; i++){
+      const s = start + (i / N) * span;
+      const t = (p - s) / width;
+      const o = 0.06 + 0.94 * (t < 0 ? 0 : (t > 1 ? 1 : t));
+      els[i].style.opacity = o.toFixed(3);
+    }
+  }
+
+  // lead sweeps first, quick and tight; statement picks the light up and carries it
+  const LEAD_START = 0.02, LEAD_SPAN = 0.20, LEAD_WIDTH = 0.09;
+  const STMT_START = 0.30, STMT_SPAN = 0.52, STMT_WIDTH = 0.14;
+
+  let targetP = 0, currentP = 0;
+
+  function render(p){
+    sweep(leadEls, p, LEAD_START, LEAD_SPAN, LEAD_WIDTH);
+    sweep(stmtEls, p, STMT_START, STMT_SPAN, STMT_WIDTH);
+    if(ruleFill){
+      const rp = (p - STMT_START) / (STMT_SPAN + STMT_WIDTH);
+      ruleFill.style.width = (Math.max(0, Math.min(1, rp)) * 100).toFixed(2) + '%';
+    }
+    if(scrollHint) scrollHint.classList.toggle('hidden', p > 0.035);
+  }
+
+  function readScroll(){
+    const rect = section.getBoundingClientRect();
+    const total = section.offsetHeight - window.innerHeight;
+    targetP = total > 0 ? Math.max(0, Math.min(1, -rect.top / total)) : 0;
+  }
+
+  function loop(){
+    currentP += (targetP - currentP) * 0.12;
+    if(Math.abs(targetP - currentP) < 0.0002) currentP = targetP;
+    render(currentP);
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('scroll', readScroll, { passive:true });
+  window.addEventListener('resize', readScroll);
+  readScroll();
+  currentP = targetP;
+  loop();
+})();
+
+// ---------------- Blueprint draw-in for all .bp shapes ----------------
+function setupBlueprintDraw(root){
+  let drawn = false;
+  function draw(){
+    if(drawn) return;
+    drawn = true;
+    const groups = root.querySelectorAll('.bp');
+    groups.forEach((g, i)=>{
+      const shapes = g.tagName.toLowerCase()==='g' ? g.querySelectorAll('rect, path, line, circle') : [g];
+      shapes.forEach(shape=>{
+        try{
+          const len = shape.getTotalLength ? shape.getTotalLength() : 100;
+          shape.style.strokeDasharray = len;
+          shape.style.strokeDashoffset = len;
+          shape.style.transition = `stroke-dashoffset 1s ease ${i*0.1}s`;
+          requestAnimationFrame(()=>{ shape.style.strokeDashoffset = 0; });
+        }catch(e){}
+      });
+    });
+  }
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{ if(entry.isIntersecting) draw(); });
+  }, { threshold: 0.25 });
+  obs.observe(root);
+}
+setupBlueprintDraw(document.getElementById('stage'));
+const projEl = document.getElementById('project');
+if(projEl) setupBlueprintDraw(projEl);
+
+// Respect reduced-motion: freeze the inspection loop to a static die (v4.4)
+(function(){
+  const svg = document.getElementById('vision-svg');
+  if(!svg) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const md = svg.querySelector('#moving-die');
+    if(md){
+      md.querySelectorAll('animate, animateTransform').forEach(a=>a.remove());
+      md.setAttribute('transform', 'translate(400,0)');
+      md.setAttribute('opacity', '1');
+    }
+    svg.querySelectorAll('.cam-flash').forEach(f=>f.remove());
+  }
+})();
+
+// ---------------- Hero parallax grid (v2.4) ----------------
+(function(){
+  const grid = document.getElementById('parallaxGrid');
+  if(!grid) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function onParallaxScroll(){
+    const y = window.scrollY;
+    if(y > grid.offsetHeight + 200) return;
+    grid.style.transform = `translateY(${y * 0.32}px)`;
+  }
+  window.addEventListener('scroll', onParallaxScroll, { passive:true });
+  onParallaxScroll();
+})();
+
+// ---------------- Featured mind-map: descending ball reveals each platform ----------------
+(function(){
+  const mm=document.getElementById('mindmap');
+  if(!mm) return;
+  const ball=mm.querySelector('.mm-ball');
+  const trail=mm.querySelector('.mm-trail');
+  const cards=[...mm.querySelectorAll('.mm-card')];
+  if(!ball||!cards.length) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ cards.forEach(c=>c.style.setProperty('--p','1')); return; }
+  let ticking=false;
+  function update(){
+    ticking=false;
+    const mr=mm.getBoundingClientRect();
+    const vh=window.innerHeight;
+    const H=mm.offsetHeight;
+    let y=Math.max(6, Math.min(H-6, (vh*0.5) - mr.top));
+    const ballAbs=mr.top+y;
+    ball.style.transform='translateY('+(y-6)+'px)';
+    const visible=(mr.top < vh && mr.bottom > 0);
+    ball.style.opacity = visible ? '1' : '0';
+    trail.style.height=Math.max(0, y-6)+'px';
+    trail.style.opacity = visible ? '.7' : '0';
+    cards.forEach(c=>{
+      const cr=c.getBoundingClientRect();
+      const nodeY=cr.top+27;                  // node centre (matches ::after top:22 + ~5)
+      // reveal card as ball approaches its node
+      let p=(ballAbs - (nodeY-64))/64; p=Math.max(0,Math.min(1,p));
+      c.style.setProperty('--p', p.toFixed(3));
+      // node at card head: hollow ring upcoming -> solid once ball passes it.
+      const rel = ballAbs - (cr.top + 29);    // <0 above node, >0 below
+      let n;
+      if(rel < 6){ n = 0; }                   // upcoming or ball overlapping: hollow ring
+      else{ n = Math.min(1, (rel-6)/14); }    // passed: fill solid
+      c.style.setProperty('--n', n.toFixed(3));
+      // pass-through ripple: fire once when the ball crosses (replays on each downward cross)
+      if(rel > 6){ c.classList.add('crossed'); } else { c.classList.remove('crossed'); }
+    });
+  }
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+
+</script>
+
+</body>
+</html>
