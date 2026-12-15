@@ -22,6 +22,7 @@ nav.top a:first-child{margin-right:auto}
 .close svg{max-width:520px}
 header.hero{padding:26px 0 24px}
 .sub{font-size:20px;font-weight:600;color:var(--pink);margin:0 0 10px}
+h1 .sub{display:block;line-height:1.6;margin:.6em 0 0}
 .by{color:var(--mute);font-size:16px;margin:0 0 14px}
 .lede{font-size:19px;color:var(--mute)}
 section{padding:34px 0;border-top:1px solid var(--line)}
