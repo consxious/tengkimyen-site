@@ -7,14 +7,16 @@
 <meta name="description" content="How many parts become one working machine: requirements, interfaces, error budgets and the V-model, explained simply.">
 <link rel="canonical" href="https://tengkimyen.com/notes/systems-engineering.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('notes-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 .bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
 .bx.hot{fill:var(--ink);stroke:var(--ink)}
-.tx{fill:var(--ink);font:12.5px Inter,system-ui,sans-serif}
+.tx{fill:var(--ink);font:500 13.5px Barlow,system-ui,sans-serif}
 .tx.inv{fill:var(--bg);font-weight:600}
-.tx.s{font-size:11.5px;fill:var(--mute)}
+.tx.s{font-size:12.5px;fill:var(--mute)}
 .tx.p{fill:var(--pink);font-weight:600}
 .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
 .ck{stroke:var(--pink);stroke-width:1.6;stroke-dasharray:4 4;fill:none}
@@ -23,18 +25,22 @@
 </head>
 <body>
 <div class="wrap">
-<nav class="top" aria-label="Site"><a href="https://tengkimyen.com/">← Portfolio</a><a href="index.html">Engineering notes</a></nav>
+<nav class="top" aria-label="Site"><a href="index.html">All puzzles</a><a href="https://tengkimyen.com/">Portfolio</a><button type="button" class="mode" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4A7 7 0 0 0 20 14.500Z"/></svg></button></nav>
 
 <header class="hero">
-<span class="tag">Explainer</span>
-<h1>Systems engineering, explained simply</h1>
+<h1>Every module is good. Why is the picture shaky?</h1>
+<p class="sub">Systems engineering, explained simply</p>
+<div class="puzzle" data-puzzle="shake"><noscript>This puzzle needs JavaScript.</noscript></div>
+<p class="note">Simplified, and movement is drawn much bigger than real. Here the stage measures its position from the camera's frame. In many real machines the camera side sits on the soft springs, and the stage pushes against a separate frame on the floor.</p>
 <p class="lede">How many parts become one machine that actually works. Simple version first, then the expert version.</p>
 </header>
 
 <section class="kid" aria-labelledby="k">
 <h2 id="k">The simple version</h2>
 <ul class="b">
-<li>Four friends build one LEGO car together</li>
+<li>In the puzzle, the stage is good and the camera is good. But they share one frame, so the moving stage shakes the camera</li>
+<li>Each part is fine. The way they join is the problem</li>
+<li>Now four friends build one LEGO car together</li>
 <li>One builds the wheels, one the body, one the motor, one the remote</li>
 <li>Nobody checks the joins, so the wheels don't fit the body</li>
 <li>A systems engineer is the friend who:
@@ -47,10 +53,20 @@
 <p><strong>Systems engineering = making the whole thing work, not just each part.</strong></p>
 </section>
 
+<section aria-labelledby="pm">
+<h2 id="pm">Why it matters in a clean, precise machine</h2>
+<ul class="b">
+<li>Clean air, heat, motion, optics and control all share one small space</li>
+<li>A fan that cools one part can blow dust onto another</li>
+<li>A motor that moves one part can shake the camera beside it</li>
+<li>The controller (often a PLC) must know when each part is safe to move</li>
+</ul>
+</section>
+
 <section aria-labelledby="five">
 <h2 id="five">The 5 big ideas</h2>
 <ol class="b">
-<li><strong>Requirements:</strong> what it must do, as numbers you can test. Not "fast", but "≥ 10,000 units per hour"</li>
+<li><strong>Requirements:</strong> what it must do, as numbers you can test. Not "fast", but "≥ 100 wafers per hour" (made-up number)</li>
 <li><strong>Architecture:</strong> split the machine into parts, with one owner per part</li>
 <li><strong>Interfaces:</strong> how the parts touch: force, heat, signals, space, timing</li>
 <li><strong>Budgets:</strong> one big number (accuracy, time, heat) shared out across the parts</li>
@@ -67,7 +83,7 @@
 <li>Each step on the left is checked by the step across from it</li>
 </ul>
 <figure>
-<svg viewBox="0 0 400 310" role="img" aria-label="V-model: customer need, system requirements, architecture and part design go down the left; parts are built at the bottom; part test, integration test, system verification and validation go up the right, each checking the step opposite.">
+<svg viewBox="0 0 400 324" role="img" aria-label="V-model: customer need, system requirements, architecture and part design go down the left; parts are built at the bottom; part test, integration test, system verification and validation go up the right, each checking the step opposite.">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <g style="color:var(--ink)">
 <path class="ln" marker-end="url(#ah)" d="M78 54L92 74M92 114L106 134M106 174L120 194M120 234L168 262"/>
@@ -85,7 +101,7 @@
 <rect class="bx" x="224" y="136" width="140" height="38" rx="8"/><text class="tx" x="294" y="160" text-anchor="middle">Integration test</text>
 <rect class="bx" x="210" y="196" width="140" height="38" rx="8"/><text class="tx" x="280" y="220" text-anchor="middle">Part test</text>
 <rect class="bx" x="130" y="262" width="140" height="38" rx="8"/><text class="tx" x="200" y="286" text-anchor="middle">Build the parts</text>
-</svg>
+<text class="mark" x="398" y="319" text-anchor="end">tengkimyen.com</text></svg>
 <figcaption>Verification checks against the spec. Validation checks against what the customer really needed.</figcaption>
 </figure>
 </section>
@@ -95,23 +111,23 @@
 <ul class="b">
 <li>Each owner tests their own part, and it passes</li>
 <li>Then the parts meet, and the problems start</li>
-<li>Example: a heated table sits next to a camera mount. The heat makes the mount grow, so the image shifts</li>
+<li>Example: a stage motor runs warm near a camera bridge. The bridge grows, so the image shifts</li>
 <li>Fix: list every join in an <strong>interface control document (ICD)</strong>, with one owner for each join</li>
 </ul>
 <figure>
-<svg viewBox="0 0 400 250" role="img" aria-label="Four modules: heated table, bond head, camera mount and machine frame, joined by interfaces labelled force and position, heat, vibration, alignment and cables. The heat link is highlighted.">
+<svg viewBox="0 0 400 264" role="img" aria-label="Four modules: wafer stage, wafer robot, camera bridge and machine frame, joined by interfaces labelled handover, heat, vibration, alignment and cables. The heat link is highlighted.">
 <path class="ln" d="M160 42H240M310 64V180M160 202H240M160 64L240 180"/>
 <path class="ln p" d="M90 64V180"/>
-<rect class="bx hot" x="20" y="20" width="140" height="44" rx="8"/><text class="tx inv" x="90" y="47" text-anchor="middle">Heated table</text>
-<rect class="bx" x="240" y="20" width="140" height="44" rx="8"/><text class="tx" x="310" y="47" text-anchor="middle">Bond head</text>
-<rect class="bx" x="20" y="180" width="140" height="44" rx="8"/><text class="tx" x="90" y="207" text-anchor="middle">Camera mount</text>
+<rect class="bx hot" x="20" y="20" width="140" height="44" rx="8"/><text class="tx inv" x="90" y="47" text-anchor="middle">Wafer stage</text>
+<rect class="bx" x="240" y="20" width="140" height="44" rx="8"/><text class="tx" x="310" y="47" text-anchor="middle">Wafer robot</text>
+<rect class="bx" x="20" y="180" width="140" height="44" rx="8"/><text class="tx" x="90" y="207" text-anchor="middle">Camera bridge</text>
 <rect class="bx" x="240" y="180" width="140" height="44" rx="8"/><text class="tx" x="310" y="207" text-anchor="middle">Machine frame</text>
-<text class="tx s" x="200" y="34" text-anchor="middle">force, position</text>
+<text class="tx s" x="200" y="34" text-anchor="middle">handover</text>
 <text class="tx p" x="100" y="126">heat</text>
 <text class="tx s" x="300" y="126" text-anchor="end">vibration</text>
 <text class="tx s" x="200" y="194" text-anchor="middle">alignment</text>
 <text class="tx s" x="214" y="118" text-anchor="middle">cables</text>
-</svg>
+<text class="mark" x="398" y="259" text-anchor="end">tengkimyen.com</text></svg>
 <figcaption>Made-up example. Each line is a join that needs an owner and a number.</figcaption>
 </figure>
 </section>
@@ -119,20 +135,20 @@
 <section aria-labelledby="bud">
 <h2 id="bud">Budgets: share one number fairly</h2>
 <ul class="b">
-<li>Made-up example: the customer wants the part placed within ±10 µm</li>
+<li>Made-up example: the customer wants each spot on the wafer found within ±10 µm</li>
 <li>No single part gets all 10 µm. Each part gets a slice</li>
 <li>How you add the slices matters a lot</li>
 </ul>
 <figure>
-<svg viewBox="0 0 400 180" role="img" aria-label="Error budget tree: placement accuracy plus or minus 10 micrometres split into stage motion 4, vision 5, thermal drift 3 and bond head 6 micrometres.">
+<svg viewBox="0 0 400 194" role="img" aria-label="Error budget tree: position accuracy plus or minus 10 micrometres split into stage motion 4, camera 5, thermal drift 3 and vibration 6 micrometres.">
 <path class="ln" d="M200 56V88M50 88H350M50 88V118M150 88V118M250 88V118M350 88V118"/>
 <rect class="bx hot" x="110" y="10" width="180" height="46" rx="8"/>
-<text class="tx inv" x="200" y="30" text-anchor="middle">Placement accuracy</text><text class="tx inv" x="200" y="47" text-anchor="middle">±10 µm</text>
+<text class="tx inv" x="200" y="30" text-anchor="middle">Position accuracy</text><text class="tx inv" x="200" y="47" text-anchor="middle">±10 µm</text>
 <rect class="bx" x="6" y="118" width="88" height="50" rx="8"/><text class="tx" x="50" y="139" text-anchor="middle">Stage</text><text class="tx" x="50" y="157" text-anchor="middle">±4 µm</text>
-<rect class="bx" x="106" y="118" width="88" height="50" rx="8"/><text class="tx" x="150" y="139" text-anchor="middle">Vision</text><text class="tx" x="150" y="157" text-anchor="middle">±5 µm</text>
+<rect class="bx" x="106" y="118" width="88" height="50" rx="8"/><text class="tx" x="150" y="139" text-anchor="middle">Camera</text><text class="tx" x="150" y="157" text-anchor="middle">±5 µm</text>
 <rect class="bx" x="206" y="118" width="88" height="50" rx="8"/><text class="tx" x="250" y="139" text-anchor="middle">Thermal</text><text class="tx" x="250" y="157" text-anchor="middle">±3 µm</text>
-<rect class="bx" x="306" y="118" width="88" height="50" rx="8"/><text class="tx" x="350" y="139" text-anchor="middle">Bond head</text><text class="tx" x="350" y="157" text-anchor="middle">±6 µm</text>
-</svg>
+<rect class="bx" x="306" y="118" width="88" height="50" rx="8"/><text class="tx" x="350" y="139" text-anchor="middle">Vibration</text><text class="tx" x="350" y="157" text-anchor="middle">±6 µm</text>
+<text class="mark" x="398" y="189" text-anchor="end">tengkimyen.com</text></svg>
 <figcaption>Made-up numbers.</figcaption>
 </figure>
 <div class="eq">Worst case:  4 + 5 + 3 + 6           = 18 µm  ✗ over 10
@@ -147,9 +163,10 @@ RSS:         √(4² + 5² + 3² + 6²)  = 9.3 µm ✓ under 10</div>
 <section aria-labelledby="tr">
 <h2 id="tr">Trade studies: choose with numbers, not feelings</h2>
 <ul class="b">
-<li>Choice: what material for a camera bracket near a hot table?</li>
+<li>Choice: what material for a camera bracket near a heater?</li>
 <li>Score each option 1 to 5 on what matters, then weight it</li>
 <li>Weights: thermal stability 40%, cost 30%, stiffness 30%</li>
+<li>Scores in that order: aluminium 2, 5, 3. Steel 3, 3, 5. Invar 5, 1, 4</li>
 </ul>
 <div class="bars" aria-label="Weighted scores">
 <div class="bar"><span>Aluminium</span><i style="width:64%"></i><b>3.2</b></div>
@@ -158,7 +175,8 @@ RSS:         √(4² + 5² + 3² + 6²)  = 9.3 µm ✓ under 10</div>
 </div>
 <ul class="b">
 <li>Steel wins, but only just</li>
-<li>Close scores mean you should test the weights. If thermal goes up to 50%, Invar wins (3.75 vs 3.5)</li>
+<li>Close scores mean you should test the weights. If thermal goes up to 50% (cost and stiffness 25% each), Invar wins (3.75 vs 3.5)</li>
+<li>The bracket example on the materials page looks at heat only, so it picks differently. Here cost and stiffness count too</li>
 <li>Write the result down, so the next engineer knows <em>why</em></li>
 </ul>
 <p class="note">Made-up scores for teaching.</p>
@@ -174,7 +192,7 @@ RSS:         √(4² + 5² + 3² + 6²)  = 9.3 µm ✓ under 10</div>
 </ul>
 <h3>Tracking</h3>
 <ul class="b">
-<li>Technical performance measures: track key numbers (accuracy, UPH, mass, heat) at every design review</li>
+<li>Technical performance measures: track key numbers (accuracy, throughput, mass, heat) at every design review</li>
 <li>Margin: keep reserve in every budget, and spend it on purpose</li>
 <li>Change control (ECR/ECO): check the impact on interfaces and budgets before you approve</li>
 </ul>
@@ -185,7 +203,7 @@ RSS:         √(4² + 5² + 3² + 6²)  = 9.3 µm ✓ under 10</div>
 </ul>
 <h3>In semiconductor equipment</h3>
 <ul class="b">
-<li>Key system numbers: throughput (UPH), placement accuracy, uptime (MTBF, MTTR), cost of ownership</li>
+<li>Key system numbers: throughput (wafers per hour), measurement accuracy, uptime (MTBF, MTTR), cost of ownership</li>
 <li>Thermal, vibration and alignment are the usual interface killers</li>
 </ul>
 </section>
@@ -204,7 +222,23 @@ RSS:         √(4² + 5² + 3² + 6²)  = 9.3 µm ✓ under 10</div>
 <details class="q"><summary>What makes a requirement good?</summary>One idea, a number, a way to test it, and a link back to a customer need.</details>
 </section>
 
+<div class="band close">
+<h2>The whole idea in one picture</h2>
+<svg viewBox="0 0 390 452" role="img" aria-label="Summary. Start with what the machine must do. Split it into parts. Build the parts. Join and test them. Check that it does the job. The joins between parts are where problems hide.">
+<path d="M92 76V112M112 168L150 226M240 226L278 168M298 112V76" fill="none" stroke="var(--ink)" stroke-width="2.200"/><path d="M86 104L92 113L98 104M141 220L151 227L150 215M268 172L279 167L280 179M292 84L298 75L304 84" fill="none" stroke="var(--ink)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168 48H222M168 140H222" fill="none" stroke="var(--acc)" stroke-width="2.400" stroke-dasharray="5 5"/><text x="195" y="38" font-size="15" font-weight="600" text-anchor="middle" fill="var(--acc)">check</text><text x="195" y="130" font-size="15" font-weight="600" text-anchor="middle" fill="var(--acc)">check</text>
+<rect x="16" y="20" width="152" height="56" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="92.0" y="44.5" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">What must</text><text x="92.0" y="63.5" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">it do?</text><rect x="16" y="112" width="152" height="56" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="92.0" y="136.4" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Split it</text><text x="92.0" y="155.4" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">into parts</text><rect x="119" y="226" width="152" height="50" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.8"/><text x="195.0" y="256.9" text-anchor="middle" font-size="17" font-weight="600" fill="var(--bg)">Build the parts</text><rect x="222" y="112" width="152" height="56" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="298.0" y="136.4" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Join them</text><text x="298.0" y="155.4" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">and test</text><rect x="222" y="20" width="152" height="56" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="298.0" y="44.5" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Does it do</text><text x="298.0" y="63.5" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">the job?</text>
+<g font-size="16" font-weight="600" fill="var(--ink)" text-anchor="middle"><path d="M30 304H124V350H30ZM148 304H242V350H148ZM266 304H360V350H266Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.800"/><text x="77" y="333">Good part</text><text x="195" y="333">Good part</text><text x="313" y="333">Good part</text></g>
+<g fill="var(--acc)"><circle cx="136" cy="327" r="14"/><circle cx="254" cy="327" r="14"/></g><g font-size="19" font-weight="700" fill="var(--onacc)" text-anchor="middle"><text x="136" y="334">?</text><text x="254" y="334">?</text></g>
+<path d="M24 378H366V420H24Z" fill="var(--acc)"/><text x="195" y="405" text-anchor="middle" font-size="18" font-weight="700" fill="var(--onacc)">Check the joins, not just the parts</text><text class="mark" x="366" y="440" text-anchor="end">tengkimyen.com</text></svg>
+<p class="note">Plan down the left, check up the right, and watch the joins.</p>
+</div>
+
+<a class="next" href="tolerance-stack-up.html"><span>Next puzzle</span><b>Every part passed. Why does the wafer touch?</b></a>
+
 <footer>All numbers and designs here are made-up teaching examples. They do not describe any employer's product. · <a href="index.html">More topics</a><p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to read and link. Please don't copy or republish without permission.</p></footer>
 </div>
+<script src="notes.js"></script>
+<script src="puzzles.js"></script>
 </body>
 </html>
