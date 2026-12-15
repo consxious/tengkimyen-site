@@ -39,16 +39,18 @@
 <nav class="top" aria-label="Site"><a href="index.html">All puzzles</a><a href="#calc">Calculator</a><a href="https://tengkimyen.com/">Portfolio</a><button type="button" class="mode" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4A7 7 0 0 0 20 14.500Z"/></svg></button></nav>
 
 <header class="hero">
-<h1>Same loaf. Why does one slice get stuck?</h1>
+<h1>Every part passed. Why does the wafer touch?</h1>
 <p class="sub">Tolerance stack-up: worst case vs RSS</p>
-<div class="puzzle" data-puzzle="bread"><noscript>This puzzle needs JavaScript.</noscript></div>
+<div class="puzzle" data-puzzle="wafer"><noscript>This puzzle needs JavaScript.</noscript></div>
+<p class="note">Made-up numbers. Not to scale.</p>
 <p class="lede">Will the parts fit every time? Simple version first, then a full worked example, then a calculator for your own numbers.</p>
 </header>
 
 <section class="kid" aria-labelledby="k">
 <h2 id="k">The simple version</h2>
 <ul class="b">
-<li>In the puzzle, the slot stays the same, but no two slices are the same thickness</li>
+<li>In the puzzle, 4 parts are each a tiny bit off. If they are all off the same way, the small errors add up and the wafer can touch the shelf</li>
+<li>A wafer is the thin, fragile disc that chips are made on</li>
 <li>Now stack 4 books. Each one is "about 2 cm" but really 1.9 to 2.1 cm</li>
 <li>If every book is thick at the same time, the stack is 0.4 cm too tall. That's <strong>worst case</strong></li>
 <li>In real life, some books are thick and some are thin, so they partly cancel out</li>
@@ -60,10 +62,10 @@
 <section aria-labelledby="pm">
 <h2 id="pm">Why it matters in a clean, precise machine</h2>
 <ul class="b">
-<li>A robot slides a thin, fragile disc into a narrow slot. It must never touch the sides</li>
-<li>Touching scratches it, and scratches make dust</li>
-<li>Robot, guide, frame and slot each add a small error</li>
-<li>Same sum as the 4 parts below, just in µm</li>
+<li>In a standard 300 mm wafer box, the slots are only 10 mm apart. The robot, the wafer and the safe gaps must all fit in that</li>
+<li>If the wafer touches, it gets scratched, and scratches make dust</li>
+<li>Frame, guide, robot and blade each add a small error</li>
+<li>Same sum as the 4 parts below, just with different parts</li>
 </ul>
 </section>
 
@@ -207,7 +209,7 @@ Gap range: 0.354 to 0.646 mm ✓ min above 0.30</div>
 <p class="note">Each part passed, but the small errors add up. Re-centring is often free, so try it before you tighten anything.</p>
 </div>
 
-<a class="next" href="material-selection.html"><span>Next puzzle</span><b>Same heat. Which metal would you pick?</b></a>
+<a class="next" href="material-selection.html"><span>Next puzzle</span><b>Same heat. Which arm stays on target?</b></a>
 
 <footer>All numbers and designs here are made-up teaching examples. They do not describe any employer's product. · <a href="index.html">More topics</a><p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to read and link. Please don't copy or republish without permission.</p></footer>
 </div>

@@ -28,17 +28,18 @@
 <nav class="top" aria-label="Site"><a href="index.html">All puzzles</a><a href="https://tengkimyen.com/">Portfolio</a><button type="button" class="mode" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4A7 7 0 0 0 20 14.500Z"/></svg></button></nav>
 
 <header class="hero">
-<h1>Every gear is perfect. Why won't they turn?</h1>
+<h1>Every module is good. Why is the picture shaky?</h1>
 <p class="sub">Systems engineering, explained simply</p>
-<div class="puzzle" data-puzzle="gears"><noscript>This puzzle needs JavaScript.</noscript></div>
+<div class="puzzle" data-puzzle="shake"><noscript>This puzzle needs JavaScript.</noscript></div>
+<p class="note">Simplified, and movement is drawn much bigger than real. Here the stage measures its position from the camera's frame. In many real machines the camera side sits on the soft springs, and the stage pushes against a separate frame on the floor.</p>
 <p class="lede">How many parts become one machine that actually works. Simple version first, then the expert version.</p>
 </header>
 
 <section class="kid" aria-labelledby="k">
 <h2 id="k">The simple version</h2>
 <ul class="b">
-<li>Turn the gears above: two that touch must turn opposite ways. With three in a ring, that is impossible, so they lock</li>
-<li>Each gear is fine. The way they join is the problem</li>
+<li>In the puzzle, the stage is good and the camera is good. But they share one frame, so the moving stage shakes the camera</li>
+<li>Each part is fine. The way they join is the problem</li>
 <li>Now four friends build one LEGO car together</li>
 <li>One builds the wheels, one the body, one the motor, one the remote</li>
 <li>Nobody checks the joins, so the wheels don't fit the body</li>
@@ -65,7 +66,7 @@
 <section aria-labelledby="five">
 <h2 id="five">The 5 big ideas</h2>
 <ol class="b">
-<li><strong>Requirements:</strong> what it must do, as numbers you can test. Not "fast", but "≥ 4 slices per minute"</li>
+<li><strong>Requirements:</strong> what it must do, as numbers you can test. Not "fast", but "≥ 100 wafers per hour" (made-up number)</li>
 <li><strong>Architecture:</strong> split the machine into parts, with one owner per part</li>
 <li><strong>Interfaces:</strong> how the parts touch: force, heat, signals, space, timing</li>
 <li><strong>Budgets:</strong> one big number (accuracy, time, heat) shared out across the parts</li>
@@ -110,18 +111,18 @@
 <ul class="b">
 <li>Each owner tests their own part, and it passes</li>
 <li>Then the parts meet, and the problems start</li>
-<li>Example: a hot plate sits next to a camera mount. The heat makes the mount grow, so the image shifts</li>
+<li>Example: a stage motor runs warm near a camera bridge. The bridge grows, so the image shifts</li>
 <li>Fix: list every join in an <strong>interface control document (ICD)</strong>, with one owner for each join</li>
 </ul>
 <figure>
-<svg viewBox="0 0 400 264" role="img" aria-label="Four modules: hot plate, pick-up head, camera mount and machine frame, joined by interfaces labelled force and position, heat, vibration, alignment and cables. The heat link is highlighted.">
+<svg viewBox="0 0 400 264" role="img" aria-label="Four modules: wafer stage, wafer robot, camera bridge and machine frame, joined by interfaces labelled handover, heat, vibration, alignment and cables. The heat link is highlighted.">
 <path class="ln" d="M160 42H240M310 64V180M160 202H240M160 64L240 180"/>
 <path class="ln p" d="M90 64V180"/>
-<rect class="bx hot" x="20" y="20" width="140" height="44" rx="8"/><text class="tx inv" x="90" y="47" text-anchor="middle">Hot plate</text>
-<rect class="bx" x="240" y="20" width="140" height="44" rx="8"/><text class="tx" x="310" y="47" text-anchor="middle">Pick-up head</text>
-<rect class="bx" x="20" y="180" width="140" height="44" rx="8"/><text class="tx" x="90" y="207" text-anchor="middle">Camera mount</text>
+<rect class="bx hot" x="20" y="20" width="140" height="44" rx="8"/><text class="tx inv" x="90" y="47" text-anchor="middle">Wafer stage</text>
+<rect class="bx" x="240" y="20" width="140" height="44" rx="8"/><text class="tx" x="310" y="47" text-anchor="middle">Wafer robot</text>
+<rect class="bx" x="20" y="180" width="140" height="44" rx="8"/><text class="tx" x="90" y="207" text-anchor="middle">Camera bridge</text>
 <rect class="bx" x="240" y="180" width="140" height="44" rx="8"/><text class="tx" x="310" y="207" text-anchor="middle">Machine frame</text>
-<text class="tx s" x="200" y="34" text-anchor="middle">force, position</text>
+<text class="tx s" x="200" y="34" text-anchor="middle">handover</text>
 <text class="tx p" x="100" y="126">heat</text>
 <text class="tx s" x="300" y="126" text-anchor="end">vibration</text>
 <text class="tx s" x="200" y="194" text-anchor="middle">alignment</text>
@@ -134,19 +135,19 @@
 <section aria-labelledby="bud">
 <h2 id="bud">Budgets: share one number fairly</h2>
 <ul class="b">
-<li>Made-up example: the customer wants the part placed within ±10 µm</li>
+<li>Made-up example: the customer wants each spot on the wafer found within ±10 µm</li>
 <li>No single part gets all 10 µm. Each part gets a slice</li>
 <li>How you add the slices matters a lot</li>
 </ul>
 <figure>
-<svg viewBox="0 0 400 194" role="img" aria-label="Error budget tree: placement accuracy plus or minus 10 micrometres split into stage motion 4, vision 5, thermal drift 3 and pick-up head 6 micrometres.">
+<svg viewBox="0 0 400 194" role="img" aria-label="Error budget tree: position accuracy plus or minus 10 micrometres split into stage motion 4, camera 5, thermal drift 3 and vibration 6 micrometres.">
 <path class="ln" d="M200 56V88M50 88H350M50 88V118M150 88V118M250 88V118M350 88V118"/>
 <rect class="bx hot" x="110" y="10" width="180" height="46" rx="8"/>
-<text class="tx inv" x="200" y="30" text-anchor="middle">Placement accuracy</text><text class="tx inv" x="200" y="47" text-anchor="middle">±10 µm</text>
+<text class="tx inv" x="200" y="30" text-anchor="middle">Position accuracy</text><text class="tx inv" x="200" y="47" text-anchor="middle">±10 µm</text>
 <rect class="bx" x="6" y="118" width="88" height="50" rx="8"/><text class="tx" x="50" y="139" text-anchor="middle">Stage</text><text class="tx" x="50" y="157" text-anchor="middle">±4 µm</text>
-<rect class="bx" x="106" y="118" width="88" height="50" rx="8"/><text class="tx" x="150" y="139" text-anchor="middle">Vision</text><text class="tx" x="150" y="157" text-anchor="middle">±5 µm</text>
+<rect class="bx" x="106" y="118" width="88" height="50" rx="8"/><text class="tx" x="150" y="139" text-anchor="middle">Camera</text><text class="tx" x="150" y="157" text-anchor="middle">±5 µm</text>
 <rect class="bx" x="206" y="118" width="88" height="50" rx="8"/><text class="tx" x="250" y="139" text-anchor="middle">Thermal</text><text class="tx" x="250" y="157" text-anchor="middle">±3 µm</text>
-<rect class="bx" x="306" y="118" width="88" height="50" rx="8"/><text class="tx" x="350" y="139" text-anchor="middle">Pick-up head</text><text class="tx" x="350" y="157" text-anchor="middle">±6 µm</text>
+<rect class="bx" x="306" y="118" width="88" height="50" rx="8"/><text class="tx" x="350" y="139" text-anchor="middle">Vibration</text><text class="tx" x="350" y="157" text-anchor="middle">±6 µm</text>
 <text class="mark" x="398" y="189" text-anchor="end">tengkimyen.com</text></svg>
 <figcaption>Made-up numbers.</figcaption>
 </figure>
@@ -191,7 +192,7 @@ RSS:         √(4² + 5² + 3² + 6²)  = 9.3 µm ✓ under 10</div>
 </ul>
 <h3>Tracking</h3>
 <ul class="b">
-<li>Technical performance measures: track key numbers (accuracy, UPH, mass, heat) at every design review</li>
+<li>Technical performance measures: track key numbers (accuracy, throughput, mass, heat) at every design review</li>
 <li>Margin: keep reserve in every budget, and spend it on purpose</li>
 <li>Change control (ECR/ECO): check the impact on interfaces and budgets before you approve</li>
 </ul>
@@ -202,7 +203,7 @@ RSS:         √(4² + 5² + 3² + 6²)  = 9.3 µm ✓ under 10</div>
 </ul>
 <h3>In semiconductor equipment</h3>
 <ul class="b">
-<li>Key system numbers: throughput (UPH), placement accuracy, uptime (MTBF, MTTR), cost of ownership</li>
+<li>Key system numbers: throughput (wafers per hour), measurement accuracy, uptime (MTBF, MTTR), cost of ownership</li>
 <li>Thermal, vibration and alignment are the usual interface killers</li>
 </ul>
 </section>
@@ -233,7 +234,7 @@ RSS:         √(4² + 5² + 3² + 6²)  = 9.3 µm ✓ under 10</div>
 <p class="note">Plan down the left, check up the right, and watch the joins.</p>
 </div>
 
-<a class="next" href="tolerance-stack-up.html"><span>Next puzzle</span><b>Same loaf. Why does one slice get stuck?</b></a>
+<a class="next" href="tolerance-stack-up.html"><span>Next puzzle</span><b>Every part passed. Why does the wafer touch?</b></a>
 
 <footer>All numbers and designs here are made-up teaching examples. They do not describe any employer's product. · <a href="index.html">More topics</a><p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to read and link. Please don't copy or republish without permission.</p></footer>
 </div>
