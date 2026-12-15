@@ -7,19 +7,21 @@
 <meta name="description" content="Worst case adds every tolerance; RSS adds them statistically. A 4-part worked example, which part to fix first, and a calculator.">
 <link rel="canonical" href="https://tengkimyen.com/notes/tolerance-stack-up.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('notes-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 .bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
 .hs{fill:var(--ink)}
 .gp{fill:var(--pink);opacity:.28}
-.tx{fill:var(--ink);font:12.5px Inter,system-ui,sans-serif}
+.tx{fill:var(--ink);font:500 13.5px Barlow,system-ui,sans-serif}
 .tx.p{fill:var(--pink);font-weight:600}
 .tx.inv{fill:var(--bg)}
 .ln{stroke:var(--ink);stroke-width:1.4;fill:none}
 .dl{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3;fill:none}
-.range{position:relative;height:150px;margin:14px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:16px}
-.range .r{position:absolute;height:22px;border-radius:11px;display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:600;white-space:nowrap}
+.range{position:relative;height:150px;margin:14px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:5px}
+.range .r{position:absolute;height:22px;border-radius:5px;display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:600;white-space:nowrap}
 .range .wc{top:22px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .range .rs{top:62px;background:var(--ink);color:var(--bg)}
 .range .lim{position:absolute;top:10px;bottom:28px;border-left:3px solid var(--pink)}
@@ -27,25 +29,34 @@
 .range .nm{position:absolute;top:10px;bottom:40px;border-left:2px dotted var(--mute)}
 .axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding:0 2px}
 .fix{display:grid;gap:10px;margin:12px 0}
-.fix div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fix div{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:12px 14px}
 .fix div.ok{border-color:var(--pink)}
 .fix strong{display:block}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav class="top" aria-label="Site"><a href="https://tengkimyen.com/">← Portfolio</a><a href="index.html">Engineering notes</a><a href="#calc">Calculator</a></nav>
+<nav class="top" aria-label="Site"><a href="index.html">All puzzles</a><a href="#calc">Calculator</a><a href="https://tengkimyen.com/">Portfolio</a><button type="button" class="mode" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4A7 7 0 0 0 20 14.500Z"/></svg></button></nav>
+<div class="band"><button type="button" class="open" aria-label="Play the picture again"><svg viewBox="0 0 390 310" role="img" aria-label="Two slices of bread above a toaster with two slots. The left slice slides in. The right slice is too thick and sits stuck on top." style="display: block; width: 100%; height: auto"><defs><pattern id="nh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="var(--ink)" stroke-width="1.400"/></pattern></defs>
+<path d="M0 208H66V310H0ZM142 208H238V310H142ZM314 208H390V310H314Z" fill="var(--paper)"/>
+<path d="M0 208H66V228H0ZM142 208H238V228H142ZM314 208H390V228H314Z" fill="url(#nh)" stroke="var(--ink)" stroke-width="2"/>
+<path d="M66 228V310M142 228V310M238 228V310M314 228V310" stroke="var(--ink)" stroke-width="2"/>
+<g class="s1"><path d="M77 330V132Q77 112 97 112H111Q131 112 131 132V330Z" fill="#dcae72" stroke="#3a2410" stroke-width="2.200" stroke-linejoin="round"/><path d="M86 321V134Q86 121 101 121H107Q122 121 122 134V321Z" fill="#fbf0da" stroke="#3a2410" stroke-width=".800"/><g fill="none" stroke="#b98d55" stroke-width="1.300"><circle cx="98.6" cy="160" r="4"/><circle cx="109.4" cy="200" r="3"/><circle cx="99.68" cy="236" r="4"/></g></g><g class="s2"><path d="M231 207V56Q231 36 251 36H301Q321 36 321 56V207Z" fill="#dcae72" stroke="#3a2410" stroke-width="2.200" stroke-linejoin="round"/><path d="M240 198V58Q240 45 255 45H297Q312 45 312 58V198Z" fill="#fbf0da" stroke="#3a2410" stroke-width=".800"/><g fill="none" stroke="#b98d55" stroke-width="1.300"><circle cx="267.0" cy="84" r="4"/><circle cx="285.0" cy="124" r="3"/><circle cx="268.8" cy="160" r="4"/></g></g>
+<g fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M104 48V90M93 79L104 91L115 79"/></g>
+<g class="sp" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"><path d="M217 196L205 184M213 206H197M335 196L347 184M339 206H355"/></g>
+<text class="mark" style="font-size:9px" x="387" y="303" text-anchor="end">tengkimyen.com</text></svg></button></div>
 
 <header class="hero">
-<span class="tag">Worked example + calculator</span>
-<h1>Tolerance stack-up: worst case vs RSS</h1>
+<h1>Same loaf. Why does one slice get stuck?</h1>
+<p class="sub">Tolerance stack-up: worst case vs RSS</p>
 <p class="lede">Will the parts fit every time? Simple version first, then a full worked example, then a calculator for your own numbers.</p>
 </header>
 
 <section class="kid" aria-labelledby="k">
 <h2 id="k">The simple version</h2>
 <ul class="b">
-<li>Stack 4 books. Each one is "about 2 cm" but really 1.9 to 2.1 cm</li>
+<li>In the picture, the slot stays the same, but no two slices are the same thickness</li>
+<li>Now stack 4 books. Each one is "about 2 cm" but really 1.9 to 2.1 cm</li>
 <li>If every book is thick at the same time, the stack is 0.4 cm too tall. That's <strong>worst case</strong></li>
 <li>In real life, some books are thick and some are thin, so they partly cancel out</li>
 <li>Planning for that cancelling is <strong>RSS</strong>: more realistic, but a small gamble</li>
@@ -53,14 +64,24 @@
 <p><strong>Stack-up = adding up small size errors to see if the parts still fit.</strong></p>
 </section>
 
+<section aria-labelledby="pm">
+<h2 id="pm">Why it matters in a clean, precise machine</h2>
+<ul class="b">
+<li>A robot slides a thin, fragile disc into a narrow slot. It must never touch the sides</li>
+<li>Touching scratches it, and scratches make dust</li>
+<li>Robot, guide, frame and slot each add a small error</li>
+<li>Same sum as the 4 parts below, just in µm</li>
+</ul>
+</section>
+
 <section aria-labelledby="p">
 <h2 id="p">The problem</h2>
 <ul class="b">
 <li>Three parts sit inside a housing pocket</li>
-<li>The gap at the top must be <strong>at least 0.30 mm</strong>, or the cover won't close</li>
+<li>The cover has a lip. It needs a gap of <strong>at least 0.30 mm</strong>, or it won't close</li>
 </ul>
 <figure>
-<svg viewBox="0 0 400 230" role="img" aria-label="Housing pocket of depth A with spacer B, bearing C and shaft shoulder D stacked inside, leaving a gap at the top. Gap equals A minus B minus C minus D.">
+<svg viewBox="0 0 400 244" role="img" aria-label="Housing pocket of depth A with spacer B, bearing C and shaft shoulder D stacked inside, leaving a gap at the top. Gap equals A minus B minus C minus D.">
 <text class="tx p" x="200" y="16" text-anchor="middle">Gap = A − B − C − D  (needs ≥ 0.30)</text>
 <path class="hs" d="M60 30V212H340V30H300V190H100V30Z"/>
 <rect class="gp" x="110" y="30" width="180" height="22"/>
@@ -71,7 +92,7 @@
 <path class="dl" d="M30 30H60M30 190H100"/>
 <path class="ln" d="M38 30V190M33 30H43M33 190H43"/>
 <text class="tx" x="26" y="110" text-anchor="middle" transform="rotate(-90 26 110)">A depth 50.00 ±0.10</text>
-</svg>
+<text class="mark" x="398" y="239" text-anchor="end">tengkimyen.com</text></svg>
 <figcaption>Made-up part sizes in mm. Not to scale.</figcaption>
 </figure>
 </section>
@@ -102,7 +123,7 @@ Gap range: 0.354 to 0.646 mm ✓ min above 0.30</div>
 <div class="bar"><span>B spacer</span><i style="width:11.7%"></i><b>12%</b></div>
 <div class="bar"><span>C bearing</span><i style="width:11.7%"></i><b>12%</b></div>
 </div>
-<ul class="b"><li>Fix the biggest share first. Tightening B or C barely helps</li></ul>
+<ul class="b"><li>If you must tighten, start with the biggest share. Tightening B or C barely helps</li></ul>
 <h3>6 · Three ways to fix it</h3>
 <div class="fix">
 <div><strong>Tighten A to ±0.05</strong>Worst case ±0.23, so the min is 0.27. Still fails, and machining costs more</div>
@@ -114,22 +135,20 @@ Gap range: 0.354 to 0.646 mm ✓ min above 0.30</div>
 <section id="calc" aria-labelledby="c">
 <style>
 #rows{display:grid;gap:8px;margin:10px 0}
-.crow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.9fr) 44px;gap:6px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
-.crow label{display:grid;gap:2px;font-size:12px;color:var(--mute)}
-.crow input,.crow select,.lims input{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:6px 8px;width:100%}
-.crow button,.cbtn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.crow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.9fr) 44px;gap:6px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:8px}
+.crow label{display:grid;gap:2px;font-size:14px;color:var(--mute)}
+.crow input,.crow select,.lims input{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);padding:6px 8px;width:100%}
+.crow button,.cbtn{min-height:44px;border-radius:5px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
 .cbtn{padding:0 14px;background:var(--card)}
-@media(max-width:560px){.crow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.crow .nmf{grid-column:1/3}.crow .rm{grid-row:1;grid-column:3}}
+@media(max-width:560px){.crow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.95fr)}.crow .rm{justify-self:end;width:44px}.crow .nmf{grid-column:1/3}.crow .rm{grid-row:1;grid-column:3}}
 .lims{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 .lims label{display:grid;gap:2px;font-size:13px;color:var(--mute);flex:1 1 140px}
-#out{background:var(--ink);color:var(--bg);border-radius:18px;padding:16px 18px;margin-top:14px}
+#out{background:var(--sheet);color:var(--ink);border-radius:6px;padding:16px 18px;margin-top:14px}
 #out .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
 #out .big div span{display:block;font-size:13px;opacity:.75}
-#out .big div b{font:500 22px/1.2 "Space Grotesk",system-ui,sans-serif}
+#out .big div b{font:600 22px/1.2 Barlow,system-ui,sans-serif}
 #out .v{font-weight:600}
 #out .v.bad{color:var(--pink)}
-#cbars .bar i{background:var(--bg)}
-#cbars .bar.win i{background:var(--pink)}
 </style>
 <h2 id="c">Calculator: try your own stack</h2>
 <ul class="b">
@@ -149,7 +168,7 @@ Gap range: 0.354 to 0.646 mm ✓ min above 0.30</div>
 <div><span>Worst case</span><b id="owc"></b><div class="v" id="vwc"></div></div>
 <div><span>RSS</span><b id="orss"></b><div class="v" id="vrss"></div></div>
 </div>
-<h3 style="color:var(--bg)">Share of variation</h3>
+<h3>Share of variation</h3>
 <div class="bars" id="cbars"></div>
 </div>
 </section>
@@ -158,8 +177,8 @@ Gap range: 0.354 to 0.646 mm ✓ min above 0.30</div>
 <h2 id="ex">The expert version</h2>
 <ul class="b">
 <li>RSS assumes the parts are <strong>independent, normally distributed, centred</strong>, and the tolerance = ±3σ</li>
-<li>Few parts (2 or 3): RSS saves little. Many parts: RSS saves a lot</li>
-<li>Real processes drift off centre, so many teams inflate RSS (×1.5) or run a Monte Carlo</li>
+<li>Few parts (2 or 3): RSS is riskier to trust. Many parts: RSS saves a lot</li>
+<li>Real processes drift off centre, so many teams inflate RSS (×1.5) or run a Monte Carlo. Here ×1.5 gives a min of 0.28, so it fails</li>
 <li>Use worst case for safety, for clashes that break things, and for low volume</li>
 <li>3D stacks: each term gets a sensitivity (how much the gap moves per mm of that part). Angles and GD&amp;T (position, flatness) add terms</li>
 <li>Precision machines use the same maths for error budgets in µm. <a href="systems-engineering.html#bud">See budgets →</a></li>
@@ -168,7 +187,7 @@ Gap range: 0.354 to 0.646 mm ✓ min above 0.30</div>
 
 <section aria-labelledby="say">
 <h2 id="say">How I'd say it in an interview</h2>
-<p class="say">"I draw the loop first, then run worst case. If it fails, I find the biggest contributor before tightening anything, because re-centring a nominal is often free. I only lean on RSS when volume and supplier Cpk data back it up."</p>
+<p class="say">"I draw the loop first, then run worst case. If it fails, I try re-centring a nominal first, because that is often free. Then I tighten the biggest contributor. I only lean on RSS when volume and supplier Cpk data back it up."</p>
 </section>
 
 <section aria-labelledby="st">
@@ -178,6 +197,24 @@ Gap range: 0.354 to 0.646 mm ✓ min above 0.30</div>
 <details class="q"><summary>Worst case fails by 0.02 mm. What do you check first?</summary>Whether re-centring a nominal fixes it for free, then the biggest contributor.</details>
 <details class="q"><summary>When must you use worst case?</summary>Safety, clashes that break things, low volume, or when there's no process data.</details>
 </section>
+
+<div class="band close">
+<h2>The whole idea in one picture</h2>
+<svg viewBox="0 0 390 464" role="img" aria-label="Summary. Four small errors: housing 0.10, shoulder 0.08, spacer 0.05, bearing 0.05. Worst case adds them all: the gap runs from 0.22 to 0.78 mm and crosses the 0.30 limit. RSS lets them partly cancel: the gap runs from 0.354 to 0.646 mm and stays clear. Re-centre first, then tighten the biggest error: the housing." style="display: block; width: 100%; height: auto; font-family: Barlow, sans-serif">
+<g><rect x="18" y="42" width="72" height="34" fill="var(--paper)" stroke="var(--acc)" stroke-width="2.6"/><text x="54" y="65" text-anchor="middle" font-size="17" font-weight="600" fill="var(--acc)">±0.10</text><text x="54" y="32" text-anchor="middle" font-size="15" fill="var(--ink)">Housing</text></g><g><rect x="112" y="42" width="72" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="148" y="65" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">±0.08</text><text x="148" y="32" text-anchor="middle" font-size="15" fill="var(--ink)">Shoulder</text></g><g><rect x="206" y="42" width="72" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="242" y="65" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">±0.05</text><text x="242" y="32" text-anchor="middle" font-size="15" fill="var(--ink)">Spacer</text></g><g><rect x="300" y="42" width="72" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="336" y="65" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">±0.05</text><text x="336" y="32" text-anchor="middle" font-size="15" fill="var(--ink)">Bearing</text></g>
+<g fill="none" stroke="var(--ink)" stroke-width="1.600"><path d="M54 76V94H336V76M148 76V94M242 76V94M195 94V118M189 110L195 119L201 110"/></g>
+<rect x="24" y="126" width="85.5" height="222" fill="var(--acc)" opacity=".140"/><path d="M109.5 126V356" stroke="var(--acc)" stroke-width="3"/>
+<text x="28" y="150" font-size="17" font-weight="600" fill="var(--acc)">Too tight</text><text x="119.5" y="150" font-size="17" font-weight="600" fill="var(--ink)">Fits</text>
+<text x="119.5" y="184" font-size="17" font-weight="600" fill="var(--ink)">Worst case: add them all</text>
+<rect x="75.3" y="194" width="239.4" height="30" fill="var(--ink)"/><rect x="75.3" y="194" width="34.2" height="30" fill="var(--acc)"/><text x="195.0" y="215" text-anchor="middle" font-size="17" font-weight="600" fill="var(--bg)">0.22 to 0.78</text>
+<text x="119.5" y="268" font-size="17" font-weight="600" fill="var(--ink)">RSS: some errors cancel</text>
+<rect x="132.6" y="278" width="124.8" height="30" fill="var(--ink)"/><text x="195.0" y="299" text-anchor="middle" font-size="17" font-weight="600" fill="var(--bg)">0.354 to 0.646</text>
+<path d="M24 348H366" stroke="var(--ink)" stroke-width="1.600"/><g font-size="15" fill="var(--ink)" text-anchor="middle"><text x="109.5" y="374" font-weight="700">0.30</text><text x="195.0" y="374">0.50</text><text x="280.5" y="374">0.70</text><text x="348" y="374">mm</text></g>
+<path d="M24 400H366V440H24Z" fill="var(--acc)"/><text x="195" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="var(--onacc)">Re-centre first, then fix the biggest</text><text class="mark" x="366" y="458" text-anchor="end">tengkimyen.com</text></svg>
+<p class="note">Each part passed, but the small errors add up. Re-centring is often free, so try it before you tighten anything.</p>
+</div>
+
+<a class="next" href="material-selection.html"><span>Next puzzle</span><b>Which metal would you pick?</b></a>
 
 <footer>All numbers and designs here are made-up teaching examples. They do not describe any employer's product. · <a href="index.html">More topics</a><p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to read and link. Please don't copy or republish without permission.</p></footer>
 </div>
@@ -234,5 +271,6 @@ $("#reset").addEventListener("click",()=>{st={rows:EX.map(r=>[...r]),min:"0.30",
 build();
 }
 </script>
+<script src="notes.js"></script>
 </body>
 </html>

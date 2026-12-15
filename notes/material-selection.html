@@ -7,40 +7,43 @@
 <meta name="description" content="Pick a material by what the part must do: stiffness, weight, heat and cost. Two worked examples, explained simply.">
 <link rel="canonical" href="https://tengkimyen.com/notes/material-selection.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('notes-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 .bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
 .bx.hot{fill:var(--ink);stroke:var(--ink)}
 .bx.pk{fill:var(--pink);stroke:var(--pink)}
-.tx{fill:var(--ink);font:12.5px Inter,system-ui,sans-serif}
+.tx{fill:var(--ink);font:500 13.5px Barlow,system-ui,sans-serif}
 .tx.inv{fill:var(--bg);font-weight:600}
-.tx.w{fill:#fff;font-weight:600}
-.tx.s{font-size:11.5px;fill:var(--mute)}
+.tx.w{fill:var(--onacc);font-weight:600}
+.tx.s{font-size:12.5px;fill:var(--mute)}
 .tx.p{fill:var(--pink);font-weight:600}
 .ln{stroke:var(--ink);stroke-width:1.4;fill:none}
 .ax{stroke:var(--mute);stroke-width:1;fill:none}
 .gl{stroke:var(--pink);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
 .dt{fill:var(--ink)}
 .dt.p{fill:var(--pink)}
-.q1{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:0;padding:14px 16px;font-size:19px;font-family:"Space Grotesk",system-ui,sans-serif;margin:0 0 6px}
+.q1{background:var(--card);border:1px solid var(--line);border:0;border-radius:6px;background:var(--sheet);padding:16px;font-size:19px;font-family:Barlow,system-ui,sans-serif;margin:0 0 6px}
 .basics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:12px 0}
-.basics div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.basics b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;font-size:18px}
+.basics div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
+.basics b{display:block;font-family:Barlow,system-ui,sans-serif;font-weight:600;font-size:18px}
 .basics span{display:block;color:var(--mute);font-size:15px}
 .mat{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
-.mat li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.mat li{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
 .mat b{display:block}
 .mat small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav class="top" aria-label="Site"><a href="https://tengkimyen.com/">← Portfolio</a><a href="index.html">Engineering notes</a></nav>
+<nav class="top" aria-label="Site"><a href="index.html">All puzzles</a><a href="https://tengkimyen.com/">Portfolio</a><button type="button" class="mode" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4A7 7 0 0 0 20 14.500Z"/></svg></button></nav>
+<div class="band"><button type="button" class="open" aria-label="Play the picture again"><svg viewBox="0 0 180 130" role="img" aria-label="Three metal bars near the same flames. One stays straight, one bends, one droops and drips."><path d="M14 10H30V120H14Z" fill="var(--ink)"/><path d="M30 24H152V34H30Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 58H80Q124 58 140 78L132 85Q118 68 80 68H30Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><animate attributeName="d" begin="indefinite" dur="3s" keyTimes="0;.06;.18;.62;1" values="M30 58H80Q124 58 140 78L132 85Q118 68 80 68H30Z;M30 58H80Q115 58 152 58L152 68Q115 68 80 68H30Z;M30 58H80Q115 58 152 58L152 68Q115 68 80 68H30Z;M30 58H80Q124 58 140 78L132 85Q118 68 80 68H30Z;M30 58H80Q124 58 140 78L132 85Q118 68 80 68H30Z"/></path><path d="M30 94H84Q104 94 106 108Q107 114 101 114Q97 114 96 109Q94 104 84 104H30Z" fill="var(--acc)" stroke="var(--ink)" stroke-width="2"><animate attributeName="d" begin="indefinite" dur="3s" keyTimes="0;.06;.18;.62;1" values="M30 94H84Q104 94 106 108Q107 114 101 114Q97 114 96 109Q94 104 84 104H30Z;M30 94H84Q110 94 152 94Q152 96 152 99Q152 101 152 104Q110 104 84 104H30Z;M30 94H84Q110 94 152 94Q152 96 152 99Q152 101 152 104Q110 104 84 104H30Z;M30 94H84Q104 94 106 108Q107 114 101 114Q97 114 96 109Q94 104 84 104H30Z;M30 94H84Q104 94 106 108Q107 114 101 114Q97 114 96 109Q94 104 84 104H30Z"/></path><path class="dr" d="M101 119Q106 125 101 127Q96 125 101 119Z" fill="var(--acc)"/><g transform="translate(160 60) scale(0.7)"><path class="fl" d="M0 0C-12 -3 -13 -16 -4 -24C-4 -17 1 -17 0 -32C12 -23 14 -4 0 0Z" fill="var(--acc)"/></g><g transform="translate(160 94) scale(0.7)"><path class="fl" d="M0 0C-12 -3 -13 -16 -4 -24C-4 -17 1 -17 0 -32C12 -23 14 -4 0 0Z" fill="var(--acc)"/></g><g transform="translate(160 127) scale(0.7)"><path class="fl" d="M0 0C-12 -3 -13 -16 -4 -24C-4 -17 1 -17 0 -32C12 -23 14 -4 0 0Z" fill="var(--acc)"/></g><text class="mark" style="font-size:4.600px" x="34" y="127">tengkimyen.com</text></svg></button></div>
 
 <header class="hero">
-<span class="tag">Explainer · learning from a real question</span>
-<h1>Why this material? How to choose and justify it</h1>
+<h1>Same fire. Which metal would you pick?</h1>
+<p class="sub">How to choose and justify a material</p>
 <p class="q1">"There are thousands of materials. Why aluminium here and steel there? Most of us just copy the last module."</p>
 <p class="note">The question that started this page.</p>
 </header>
@@ -56,6 +59,16 @@
 <li>Step 3: pick the best of what's left that you can afford and make</li>
 </ul>
 <p><strong>Material choice = pick the job first, then the material that does that job best.</strong></p>
+</section>
+
+<section aria-labelledby="pm">
+<h2 id="pm">Why it matters in a clean, precise machine</h2>
+<ul class="b">
+<li><strong>Clean:</strong> the surface must not rust, flake or shed dust</li>
+<li><strong>Vacuum:</strong> the material must not let out gas (outgassing)</li>
+<li><strong>Precise:</strong> it must barely grow or bend when the machine warms up</li>
+<li><strong>Fast:</strong> a lighter moving part settles sooner</li>
+</ul>
 </section>
 
 <section aria-labelledby="bas">
@@ -87,13 +100,13 @@
 <li><strong>Reality check:</strong> cost, machining, lead time, coating, what your suppliers know</li>
 </ol>
 <figure>
-<svg viewBox="0 0 400 270" role="img" aria-label="Funnel: all materials, then pass hard limits, then best by merit number, then reality check, ending in the chosen material.">
+<svg viewBox="0 0 400 284" role="img" aria-label="Funnel: all materials, then pass hard limits, then best by merit number, then reality check, ending in the chosen material.">
 <rect class="bx" x="20" y="10" width="360" height="40" rx="8"/><text class="tx" x="200" y="35" text-anchor="middle">All materials (thousands)</text>
 <rect class="bx" x="55" y="62" width="290" height="40" rx="8"/><text class="tx" x="200" y="87" text-anchor="middle">Pass the hard limits</text>
 <rect class="bx" x="90" y="114" width="220" height="40" rx="8"/><text class="tx" x="200" y="139" text-anchor="middle">Best by merit number</text>
 <rect class="bx hot" x="120" y="166" width="160" height="40" rx="8"/><text class="tx inv" x="200" y="191" text-anchor="middle">Reality check</text>
 <rect class="bx pk" x="130" y="220" width="140" height="40" rx="20"/><text class="tx w" x="200" y="245" text-anchor="middle">Chosen material</text>
-</svg>
+<text class="mark" x="398" y="279" text-anchor="end">tengkimyen.com</text></svg>
 <figcaption>Each step makes the list shorter. Write down why each one was removed. That's your justification.</figcaption>
 </figure>
 </section>
@@ -115,7 +128,7 @@
 </div>
 <ul class="b"><li>So why use aluminium for moving arms? Because of the shape it allows</li></ul>
 <figure>
-<svg viewBox="0 0 400 150" role="img" aria-label="Two bars with the same weight and width: a thin steel bar and an aluminium bar 2.9 times thicker, which is about 8 times stiffer in bending.">
+<svg viewBox="0 0 400 164" role="img" aria-label="Two bars with the same weight and width: a thin steel bar and an aluminium bar 2.9 times thicker, which is about 8 times stiffer in bending.">
 <text class="tx" x="100" y="40" text-anchor="middle">Steel</text>
 <rect class="bx hot" x="20" y="60" width="160" height="10" rx="2"/>
 <text class="tx s" x="100" y="96" text-anchor="middle">thin, bends more</text>
@@ -123,7 +136,7 @@
 <rect class="bx pk" x="220" y="46" width="160" height="29" rx="2"/>
 <text class="tx p" x="300" y="96" text-anchor="middle">2.9× thicker, ~8× stiffer</text>
 <text class="tx s" x="200" y="132" text-anchor="middle">Same weight, same width</text>
-</svg>
+<text class="mark" x="398" y="159" text-anchor="end">tengkimyen.com</text></svg>
 <figcaption>Aluminium is 2.9× lighter, so the same weight buys 2.9× the thickness. Bending stiffness grows with thickness cubed: 69 × 2.9³ ÷ 205 ≈ 8.</figcaption>
 </figure>
 <ul class="b">
@@ -163,10 +176,11 @@
 <div class="bar"><span>Steel</span><i style="width:56%"></i><b>4.3</b></div>
 <div class="bar"><span>Alumina</span><i style="width:52%"></i><b>4.0</b></div>
 <div class="bar"><span>Stainless</span><i style="width:12%"></i><b>0.9</b></div>
+<div class="bar"><span>Granite</span><i style="width:5.6%"></i><b>0.4</b></div>
 </div>
 <ul class="b">
 <li>Surprise: aluminium is almost as good as Invar here, at a fraction of the cost</li>
-<li>Stainless is the worst. It traps heat on one side</li>
+<li>Stainless is the worst of the metals here. It traps heat on one side. Granite scores even lower</li>
 <li><strong>Lesson:</strong> know your heat case before you pick</li>
 </ul>
 </section>
@@ -174,12 +188,12 @@
 <section aria-labelledby="g">
 <h2 id="g">Quick guide: common machine materials</h2>
 <ul class="mat">
-<li><b>Aluminium (6061, 7075)</b>Light, easy to machine, spreads heat well. Grows a lot when warm; soft surface, so anodise it.<small>E 69 GPa · ρ 2.7 · α 23.6 · λ 167</small></li>
+<li><b>Aluminium (6061)</b>Light, easy to machine, spreads heat well. Grows a lot when warm; soft surface, so anodise it.<small>E 69 GPa · ρ 2.7 · α 23.6 · λ 167</small></li>
 <li><b>Carbon steel</b>Stiff, cheap, heavy. Rusts, so plate or paint it.<small>E 205 GPa · ρ 7.85 · α 11.7 · λ 50</small></li>
-<li><b>Stainless steel (303, 304, 316)</b>Clean, no rust, good for shafts and cleanrooms. Poor heat flow; 300 series is hard to machine well.<small>E 193 GPa · ρ 8.0 · α 17.3 · λ 16</small></li>
+<li><b>Stainless steel (303, 304, 316)</b>Resists rust. Poor heat flow. 304 and 316 suit cleanrooms but are hard to machine well; 303 machines easily but resists rust less.<small>E 193 GPa · ρ 8.0 · α 17.3 · λ 16</small></li>
 <li><b>Invar 36</b>Barely grows with heat. Costly, heavy, slow to machine.<small>E 141 GPa · ρ 8.05 · α 1.3 · λ 10</small></li>
 <li><b>Alumina ceramic</b>Very stiff and light, insulates electricity. Brittle, costly, long lead time.<small>E ~370 GPa · ρ 3.9 · α ~7.5 · λ ~30</small></li>
-<li><b>Granite</b>Stable machine bases, absorbs vibration. Very heavy, slow to heat or cool.<small>E ~50 GPa · ρ 2.65 · α ~7 · λ ~3</small></li>
+<li><b>Granite</b>Stable machine bases, absorbs vibration. Bases are big, so they end up very heavy. Slow to heat or cool.<small>E ~50 GPa · ρ 2.65 · α ~7 · λ ~3</small></li>
 <li><b>Plastics (POM, PEEK)</b>Low friction, light, insulating. Floppy, grow a lot when warm; PEEK takes heat.<small>POM: E ~3 GPa · ρ 1.41 · α ~110</small></li>
 </ul>
 <p class="note">Typical handbook values for teaching. Check your grade's datasheet before you design.</p>
@@ -217,7 +231,7 @@
 </ul>
 <h3>The Ashby chart</h3>
 <figure>
-<svg viewBox="0 0 400 300" role="img" aria-label="Log-log chart of stiffness against density. Ceramics sit high and light, steels and Invar high and heavy, aluminium and granite in the middle, plastic low. A dashed line of equal stiffness per weight passes through both aluminium and steel.">
+<svg viewBox="0 0 400 314" role="img" aria-label="Log-log chart of stiffness against density. Ceramics sit high and light, steels and Invar high and heavy, aluminium and granite in the middle, plastic low. A dashed line of equal stiffness per weight passes through both aluminium and steel.">
 <text class="tx s" x="44" y="14">Stiffness E, GPa (stiffer ↑)</text>
 <path class="ax" d="M40 20V260H380"/>
 <path class="ax" d="M36 202.5H40M36 145H40M36 87.5H40M36 30H40M103.9 260V264M167.8 260V264M252.2 260V264M316.1 260V264"/>
@@ -232,7 +246,7 @@
 <circle class="dt p" cx="293.8" cy="69.6" r="5"/><circle class="dt" cx="295.5" cy="71.1" r="5"/><circle class="dt" cx="296.1" cy="78.9" r="5"/>
 <text class="tx" x="304" y="94">Steels, Invar</text>
 <circle class="dt" cx="135.5" cy="175.1" r="5"/><text class="tx" x="144" y="179">Plastic (POM)</text>
-</svg>
+<text class="mark" x="398" y="309" text-anchor="end">tengkimyen.com</text></svg>
 <figcaption>Log scales. The dashed line is equal stiffness per weight (E ÷ ρ). Aluminium and steel both sit on it, which is why Example 1 surprised us. Anything above the line beats them.</figcaption>
 </figure>
 <h3>Other checks</h3>
@@ -267,7 +281,19 @@
 </ul>
 </section>
 
+<div class="band close">
+<h2>The whole idea in one picture</h2>
+<svg viewBox="0 0 390 456" role="img" aria-label="Summary. Must be light and stiff: aluminium, because it can be thicker. No space to be thick: steel. Warms up evenly and must not grow: Invar. Heat from one side: Invar or aluminium. There is no best metal, only the best one for the job.">
+<text x="24" y="28" font-size="17" font-weight="500" fill="var(--ink)">What must the part do?</text>
+<g transform="translate(24 40)"><rect width="342" height="76" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.800"/><g transform="translate(10 8)"><path d="M4 6V54" stroke="var(--ink)" stroke-width="6"/><path d="M7 20H60V40H7Z" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 14V4M45 8L50 3L55 8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><text x="86" y="31" font-size="16.500" font-weight="500" fill="var(--ink)">Be light, and stiff</text><text x="86" y="57" font-size="19" font-weight="700" fill="var(--acc)">Aluminium, made thicker</text></g><g transform="translate(24 124)"><rect width="342" height="76" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.800"/><g transform="translate(10 8)"><path d="M2 10H62M2 50H62" stroke="var(--ink)" stroke-width="6"/><path d="M8 26H56V34H8Z" fill="var(--ink)"/></g><text x="86" y="31" font-size="16.500" font-weight="500" fill="var(--ink)">Be stiff in a thin space</text><text x="86" y="57" font-size="19" font-weight="700" fill="var(--acc)">Steel</text></g><g transform="translate(24 208)"><rect width="342" height="76" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.800"/><g transform="translate(10 8)"><path d="M6 12H58V24H6Z" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(14 56) scale(0.75)"><path d="M0 0C-12 -3 -13 -16 -4 -24C-4 -17 1 -17 0 -32C12 -23 14 -4 0 0Z" fill="var(--acc)"/></g><g transform="translate(32 56) scale(0.75)"><path d="M0 0C-12 -3 -13 -16 -4 -24C-4 -17 1 -17 0 -32C12 -23 14 -4 0 0Z" fill="var(--acc)"/></g><g transform="translate(50 56) scale(0.75)"><path d="M0 0C-12 -3 -13 -16 -4 -24C-4 -17 1 -17 0 -32C12 -23 14 -4 0 0Z" fill="var(--acc)"/></g></g><text x="86" y="31" font-size="16.500" font-weight="500" fill="var(--ink)">Not grow when it all warms</text><text x="86" y="57" font-size="19" font-weight="700" fill="var(--acc)">Invar</text></g><g transform="translate(24 292)"><rect width="342" height="76" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.800"/><g transform="translate(10 8)"><path d="M28 4H40V56H28Z" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(12 42) scale(0.8)"><path d="M0 0C-12 -3 -13 -16 -4 -24C-4 -17 1 -17 0 -32C12 -23 14 -4 0 0Z" fill="var(--acc)"/></g><path d="M46 30H62M56 24L62 30L56 36" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><text x="86" y="31" font-size="16.500" font-weight="500" fill="var(--ink)">Not bend, heat on one side</text><text x="86" y="57" font-size="19" font-weight="700" fill="var(--acc)">Invar or aluminium</text></g>
+<path d="M24 384H366V426H24Z" fill="var(--acc)"/><text x="195" y="411" text-anchor="middle" font-size="18" font-weight="700" fill="var(--onacc)">No best metal. Only best for the job.</text><text class="mark" x="366" y="444" text-anchor="end">tengkimyen.com</text></svg>
+<p class="note">Start from the job. The metal comes last.</p>
+</div>
+
+<a class="next" href="systems-engineering.html"><span>Next puzzle</span><b>Every gear is perfect. Why won't they turn?</b></a>
+
 <footer>All numbers and designs here are made-up teaching examples or public handbook values. They do not describe any employer's product. · <a href="index.html">More topics</a><p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to read and link. Please don't copy or republish without permission.</p></footer>
 </div>
+<script src="notes.js"></script>
 </body>
 </html>
