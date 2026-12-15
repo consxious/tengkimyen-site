@@ -59,3 +59,4 @@ export const config = {
   path: "/*",
   excludedPath: ["/robots.txt", "/sitemap.xml"],
 };
+// Private-repo build test, 2026-12-15.
