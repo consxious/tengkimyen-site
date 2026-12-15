@@ -55,45 +55,4 @@ footer{padding:26px 0 44px;color:var(--mute);font-size:15px;border-top:1px solid
 .next b{font-size:24px;font-weight:600;line-height:1.2}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-/* puzzle pictures: one plays at a time (notes.js adds .go) */
-svg [class]{transform-box:view-box}
-.go [class]{animation-duration:3s;animation-timing-function:ease-in-out;animation-fill-mode:backwards}
-.go .s1{animation-name:s1}@keyframes s1{10%{transform:translateY(-62px)}45%,100%{transform:none}}
-.go .s2{animation-name:s2}@keyframes s2{10%{transform:translateY(-34px)}40%{transform:none}48%{transform:translateY(-9px)}56%{transform:none}63%{transform:translateY(-4px)}70%,100%{transform:none}}
-.go .sp,.go .gp,.go .lt{animation-name:sp}@keyframes sp{0%,38%{opacity:0}44%,54%{opacity:1}58%{opacity:.2}64%,100%{opacity:1}}
-.go .lt{animation-name:lt}@keyframes lt{0%,66%{opacity:0}76%,100%{opacity:1}}
-.go .dr{animation-name:dr}@keyframes dr{0%,60%{opacity:0;transform:none}64%{opacity:1;transform:none}84%{opacity:0;transform:translateY(12px)}86%{opacity:0;transform:none}100%{opacity:1}}
-.fl,.pu,.tw,.q1,.q2,.sc{transform-box:fill-box!important;transform-origin:50% 100%}.pu,.tw{transform-origin:50% 50%}
-.go .fl{animation:fl .5s 6 alternate}@keyframes fl{to{transform:scale(.86,1.2)}}
-.go .g1,.go .g2,.go .g3{animation-name:ga}.go .g2{animation-name:gb}.go .g3{animation-name:gc}
-@keyframes ga{0%,30%,60%,90%,100%{transform:none}8%,38%,68%{transform:rotate(5deg)}12%,42%,72%{transform:rotate(4deg)}}
-@keyframes gb{0%,30%,60%,90%,100%{transform:none}8%,38%,68%{transform:rotate(-5deg)}12%,42%,72%{transform:rotate(-4deg)}}
-@keyframes gc{0%,30%,60%,90%,100%{transform:none}9%,39%,69%{transform:rotate(1.5deg)}13%,43%,73%{transform:rotate(-1.5deg)}}
-.go .gp{animation-name:gp}@keyframes gp{0%,30%,60%,90%,100%{opacity:.35}10%,40%,70%{opacity:1}}
-.go .ru{animation-name:ru}@keyframes ru{0%,12%{opacity:0}80%,100%{opacity:1}}
-.go .tw{animation-name:tw}@keyframes tw{0%,30%{transform:scale(0)}50%{transform:scale(1.25) rotate(45deg)}70%,100%{transform:none}}
-.go .tb{animation-name:tb;animation-duration:.4s}@keyframes tb{0%{opacity:0;transform:translateY(-20px)}100%{opacity:1}}
-.go .pu{animation-name:pu}@keyframes pu{20%{transform:scale(.8)}60%{transform:scale(1.25)}}
-.go .st{animation-name:st}@keyframes st{0%,50%{opacity:0;transform:translateY(10px)}25%,75%{opacity:.6;transform:none}49%,99%{opacity:0;transform:translateY(-8px)}}
-.go .q1{animation-name:qa}.go .q2{animation-name:qb}@keyframes qa{15%,55%{transform:scale(1.5)}30%,70%{transform:none}}@keyframes qb{30%,70%{transform:scale(1.5)}15%,45%,85%{transform:none}}
-.go .we{animation-name:we;animation-timing-function:linear}@keyframes we{6%,18%{transform:translateY(-22px)}62%,100%{transform:none}}
-.tr,.sw{transform-origin:90px 36px}.go .tr{animation-name:tr}@keyframes tr{8%{transform:translateX(-52px)}30%,100%{transform:none}}
-.go .sw{animation-name:sw}@keyframes sw{8%{transform:rotate(36deg)}22%{transform:rotate(66deg)}42%{transform:none}62%{transform:rotate(60deg)}82%{transform:rotate(6deg)}100%{transform:none}}
-.go .gh{animation-name:lt}
-.be{transform-origin:49px 18px}.go .be{animation-name:be}@keyframes be{0%,30%,60%,90%,100%{transform:none}15%,45%,75%{transform:rotate(2.5deg)}}
-.go .pr{animation-name:pr}@keyframes pr{0%,30%,60%,90%,100%{transform:translateY(-10px)}15%,45%,75%{transform:translateY(5px)}}
-.th{transform-origin:42px 98px}.go .th{animation-name:th}@keyframes th{8%,16%{transform:scaleY(.25)}66%,100%{transform:none}}
-.go .cm{animation-name:cm}@keyframes cm{8%,16%{transform:translate(-18px,8px)}66%,100%{transform:none}}
-.sc{transform-origin:50% 50%}.go .sc{animation-name:sc;animation-duration:.5s}@keyframes sc{0%{opacity:0;transform:rotate(-200deg) scale(1.5)}100%{opacity:1}}
-.go .sn{animation-name:sn}@keyframes sn{0%,50%{transform:translateY(-26px)}62%{transform:translateY(4px)}70%,100%{transform:none}}
-.go .ar{animation-name:ar;animation-duration:.25s}@keyframes ar{0%{opacity:0}100%{opacity:1}}
-.go .bk{animation-name:bk}@keyframes bk{8%{transform:translateY(34px)}30%{transform:translateY(22px)}36%{transform:translateY(24px)}56%{transform:translateY(8px)}62%{transform:translateY(10px)}84%,100%{transform:none}}
-.bg{transform-origin:90px 112px}.go .bg{animation-name:bg}@keyframes bg{8%{transform:scaleY(.37)}30%{transform:scaleY(.59)}36%{transform:scaleY(.56)}56%{transform:scaleY(.85)}62%{transform:scaleY(.81)}84%,100%{transform:none}}
-.go .bl{animation-name:bl}@keyframes bl{0%,32%,58%,86%{opacity:.2}20%,46%,74%,100%{opacity:1}}
-.go .pa{animation-name:pa;animation-duration:1.2s}@keyframes pa{0%{opacity:0;transform:translate(var(--dx,0),14px)}60%,100%{opacity:1;transform:none}}
-.wf{transform-origin:133px 111px}.go .wf{animation-name:wf}@keyframes wf{0%,10%{transform:scaleY(0)}60%,100%{transform:none}}
-.af{transform-origin:133px 70px}.go .af{animation-name:af}@keyframes af{0%,44%{transform:scaleX(-1)}60%,100%{transform:none}}
-.go .la{animation-name:la}.go .ra{animation-name:ra}@keyframes la{8%{transform:translateX(-22px)}26%,48%,72%{transform:none}37%{transform:translateX(-14px)}60%{transform:translateX(-10px)}}@keyframes ra{8%{transform:translateX(22px)}26%,48%,72%{transform:none}37%{transform:translateX(14px)}60%{transform:translateX(10px)}}
-.gt{transform-origin:90px 60px}.go .gt{animation-name:gt}@keyframes gt{15%,55%{transform:rotate(-5deg)}35%,75%{transform:rotate(5deg)}}
-.go .dn{animation-name:dn}@keyframes dn{0%,40%,80%{opacity:.25;transform:translateY(-4px)}20%,60%,100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
