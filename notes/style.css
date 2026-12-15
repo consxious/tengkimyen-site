@@ -17,8 +17,6 @@ nav.top a:first-child{margin-right:auto}
 .mode svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .band{background:var(--sheet);margin-inline:calc(50% - 50vw)}
 .band svg{display:block;width:100%;height:auto;margin:0 auto;font-family:Barlow,system-ui,sans-serif}
-.open{display:block;width:100%;border:0;background:none;padding:0;cursor:pointer}
-.open svg{max-width:640px}
 .close{margin-top:40px;padding:34px 18px 26px}
 .close h2,.close p{max-width:520px;margin-inline:auto}
 .close svg{max-width:520px}
@@ -55,4 +53,23 @@ footer{padding:26px 0 44px;color:var(--mute);font-size:15px;border-top:1px solid
 .next b{font-size:24px;font-weight:600;line-height:1.2}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+/* touch puzzles (puzzles.js) and their controls */
+.puzzle{margin:16px 0 22px}
+.pz{position:relative;max-width:620px;margin:0 auto;user-select:none;-webkit-user-select:none}
+.puzzle .pz{background:var(--sheet);border-radius:6px;overflow:hidden}
+.pz canvas{display:block;width:100%;height:auto}
+.pbox{max-width:620px;margin:0 auto}
+.pline{margin:14px 0 0;font-weight:600;font-size:18px;line-height:1.4;min-height:51px}
+.prow{display:flex;align-items:center;gap:14px;margin-top:6px;color:var(--mute);font-size:16px}
+.prow input{flex:1;appearance:none;-webkit-appearance:none;height:48px;background:none;margin:0;touch-action:pan-y;cursor:grab}
+.prow input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+.prow input::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+.prow input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-14px;border-radius:50%;background:var(--pink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--pink)}
+.prow input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--pink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--pink)}
+.ptwo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ptwo button{min-height:50px;padding:4px 8px;border:2px solid var(--line);border-radius:4px;background:var(--bg);font-weight:600;font-size:17px;cursor:pointer}
+.ptwo button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grab{position:absolute;left:0;top:0;width:72px;height:72px;margin:-36px 0 0 -36px;border:0;padding:0;background:none;border-radius:50%;touch-action:none;cursor:grab;display:grid;place-items:center}
+.grab::after{content:"";width:46px;height:46px;border-radius:50%;border:3px solid var(--pink);background:color-mix(in srgb,var(--pink) 18%,transparent)}
+.grab.held::after{background:color-mix(in srgb,var(--pink) 45%,transparent)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
