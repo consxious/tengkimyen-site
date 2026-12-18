@@ -37,6 +37,8 @@ function frame(host,label){
   const pic=el("div",{className:"pz"},cv);host.append(pic);
   const line=el("p",{className:"pline"});line.setAttribute("role","status");const ctl=el("div",{className:"pctl"});if(!still)host.append(el("div",{className:"pbox"},line,ctl));
   return{still,cv,pic,ctl,say:t=>{if(line.textContent!==t)line.textContent=t},
+    /* what to do now, above the picture. n = step number */
+    todo(n,t){if(!this.top){this.top=el("p",{className:"ptodo"});this.top.setAttribute("role","status");pic.before(this.top)}if(this.was!==n+t){this.was=n+t;this.top.replaceChildren(...(n?[el("b",{textContent:n})]:[]),el("span",{textContent:t}))}},
     slider(a,b,o){const i=el("input",{type:"range",...o.attr});i.setAttribute("aria-label",o.label);ctl.append(el("div",{className:"prow"},el("span",{textContent:a}),i,el("span",{textContent:b})));return i},
     pair(a,b,pick){const A=el("button",{type:"button",textContent:a}),B=el("button",{type:"button",textContent:b});const set=s=>{A.setAttribute("aria-pressed",!s);B.setAttribute("aria-pressed",s);pick(s)};A.onclick=()=>set(false);B.onclick=()=>set(true);ctl.append(el("div",{className:"ptwo"},A,B));A.setAttribute("aria-pressed",true);B.setAttribute("aria-pressed",false)},
     handle(l){const b=el("button",{type:"button",className:"grab"});b.setAttribute("aria-label",l);pic.append(b);return b}};
@@ -115,24 +117,46 @@ r.addEventListener("input",on);f.pair("Heat all over","Heat from below",s=>{side
 
 /* ---------- shake: a good stage and a good camera on one frame ---------- */
 P.shake=host=>{
-const f=frame(host,"A wafer stage under a camera. Moving the stage shakes the frame, and the camera picture blurs. On separate frames the picture stays sharp.");
-const PITCH=44,CX=195;let held=false,goal=0,apart=false,calm=0;
-const st={p:0,v:0},fr={p:0,v:0},m={p:0,v:0};
-const g=f.still?null:f.handle("Wafer stage. Use the left and right arrow keys.");
-const v=view(f.cv,352,dt=>{
-  let b=spring(m,apart?1:0,11,.95,dt);const w=held?30:34,v0=st.v;
+const f=frame(host,"A wafer stage under a camera. Two buttons run the machine with a long or a short flash. The stage moves, stops, and shakes the frame it shares with the camera. A row of 6 photos shows which ones are blurry.");
+const CX=195,MAX=6,EVERY=.31,AWAY=-44;let goal=0,short=false,busy=false,turn=0;const res={};
+const st={p:0,v:0},fr={p:0,v:0};let t=0,next=0,glow=0,peak=1,shots=[],now={o:0,s:0,um:0};
+/* one photo: the marks on the wafer, smeared by s pixels */
+const photo=(x,ix,iy,r,k,ph)=>{const cell=51;
+  x.save();x.beginPath();x.arc(ix,iy,r,0,7);x.fillStyle=C.dark?"#0d1720":"#f4f7fb";x.fill();x.clip();x.translate(ix,iy);x.scale(k,k);
+  const n=Math.abs(ph.s)<2.5?1:9;for(let q=0;q<n;q++){x.globalAlpha=n===1?1:.2;const d=ph.o+(n===1?0:ph.s*(q/(n-1)-.5));
+    x.strokeStyle=x.fillStyle=C.dark?"#9fb2ee":"#3d4f8a";x.lineWidth=2.4;
+    for(let i=-2;i<=2;i++)for(let j=-1;j<=1;j++){const a=d%cell+i*cell,b=j*cell;x.strokeRect(a-17,b-17,34,34);x.fillRect(a-9,b-9,8,8);x.fillRect(a+3,b-9,6,18);x.fillRect(a-9,b+4,8,5)}}
+  x.globalAlpha=1;x.restore();x.strokeStyle=C.ink;x.lineWidth=r>30?3:2;x.beginPath();x.arc(ix,iy,r,0,7);x.stroke()};
+/* the reader picks the flash. The machine does the rest: the stage goes out, comes back, and stops under the camera */
+const A=el("button",{type:"button",textContent:"Long flash, 10 ms"}),B=el("button",{type:"button",textContent:"Short flash, 2 ms"});
+const tell=()=>{if(f.still)return;
+  const ran="long"in res||"short"in res,both="long"in res&&"short"in res,say=k=>`${k==="long"?"Long":"Short"} flash: ${res[k]} of ${MAX} blurry.`;
+  A.disabled=B.disabled=busy;A.setAttribute("aria-pressed",(ran||busy)&&!short);B.setAttribute("aria-pressed",(ran||busy)&&short);
+  A.classList.toggle("next",!busy&&!("long"in res));B.classList.toggle("next",!busy&&"long"in res&&!("short"in res));
+  if(busy){f.todo(ran?2:1,"Watch the 6 photos.");f.say(shots.length?"The wafer has stopped. The camera is still shaking.":"The machine moves the wafer.")}
+  else if(!ran){f.todo(1,"Tap Long flash.");f.say("The machine moves the wafer, stops, and takes 6 photos.")}
+  else if(!both){f.todo(2,"long"in res?"Now tap Short flash.":"Now tap Long flash.");f.say(say("long"in res?"long":"short"))}
+  else{f.todo("\u2713","Same shake. Short flash wins.");f.say(say("long")+" "+say("short"))}};
+const v=view(f.cv,438,dt=>{
+  let b=false;const w=34,v0=st.v;t+=dt;if(busy&&goal&&t>=turn)goal=0;
   st.v+=(-2*.95*w*st.v-w*w*(st.p-goal))*dt;st.p+=st.v*dt;const acc=(st.v-v0)/dt;
   if(Math.abs(st.v)<.5&&Math.abs(st.p-goal)<.05){st.p=goal;st.v=0}else b=true;
-  fr.v+=(-2*.05*27*fr.v-27*27*fr.p-.17*acc)*dt;fr.p+=fr.v*dt;                 /* the push of the stage goes into the frame */
+  fr.v+=(-2*.028*27*fr.v-27*27*fr.p-.2*acc)*dt;fr.p+=fr.v*dt;                 /* the push of the stage goes into the frame */
   if(Math.abs(fr.p)>.12||Math.abs(fr.v)>2.5)b=true;else{fr.p=0;fr.v=0}
+  glow=Math.max(0,glow-dt*7);if(glow)b=true;
+  const run=busy&&!goal;
+  if(run){b=true;const still=Math.abs(st.v)<12;if(still)peak=Math.max(peak,Math.hypot(fr.v,fr.p*27));
+    if(still&&t>=next){next=t+EVERY;glow=1;const u=fr.v/Math.max(peak,60);               /* 1 = the fastest moment of the swing */
+      now={o:(st.p-fr.p*1.5)*2.3,s:-u*(short?4.4:22)*(Math.abs(u)*(short?6:30)>8?1:.4),um:Math.abs(u)*(short?6:30)};shots.push(now);if(shots.length===MAX){busy=false;res[short?"short":"long"]=shots.filter(s=>s.um>8).length}tell()}}
   return b;
 },x=>{
-  const q=Math.min(1,Math.max(0,m.p)),slab=fr.p*.45,cam=fr.p*1.5*(1-q),camv=fr.v*1.5*(1-q),line=(a,b,c,d)=>{x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
-  x.strokeStyle=C.ink;x.lineWidth=2;soft(x,195,342,178,7,C.sh);line(14,340,376,340);
+  const slab=fr.p*.45,cam=fr.p*1.5,line=(a,b,c,d)=>{x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
+  x.strokeStyle=C.ink;x.lineWidth=2;soft(x,150,342,134,7,C.sh);line(14,340,286,340);
+  const DX=-45;x.save();x.translate(DX,0);
   /* air springs */
   [112,278].forEach(X=>{for(let i=0;i<3;i++){x.fillStyle=C.m3;x.beginPath();x.ellipse(X+slab*(1-i*.4),314+i*9.500,19,6,0,0,7);x.fill();x.stroke()}});
-  /* camera bridge: stands on the block, or on its own feet */
-  const L=96-q*50,Rr=294+q*50,foot=278+q*60,lean=u=>slab*(1-q)+(cam-slab*(1-q))*u;
+  /* camera bridge stands on the block */
+  const L=96,Rr=294,foot=278,lean=u=>slab+(cam-slab)*u;
   x.fillStyle=lin(x,0,130,0,340,[0,C.m1],[1,C.m3]);
   [L,Rr].forEach(X=>{x.beginPath();x.moveTo(X-9+lean(0),foot);x.lineTo(X-9+lean(1),130);x.lineTo(X+9+lean(1),130);x.lineTo(X+9+lean(0),foot);x.closePath();x.fill();x.stroke()});
   x.fillStyle=lin(x,0,128,0,152,[0,C.m1],[1,C.m3]);box(x,L-13+cam,128,Rr-L+26,23,4);x.fill();x.stroke();
@@ -141,29 +165,55 @@ const v=view(f.cv,352,dt=>{
   x.fillStyle=C.ink;x.fillRect(94+slab,273,202,5);
   const sx=CX+st.p;x.fillStyle=lin(x,0,246,0,273,[0,C.m1],[1,C.m3]);box(x,sx-40,246,80,27,4);x.fill();x.stroke();
   x.fillStyle=lin(x,sx-54,0,sx+54,0,[0,"#5d6fa8"],[.45,"#a9b8e6"],[.7,"#7f93cf"],[1,"#4c5d94"]);box(x,sx-54,240,108,6,3);x.fill();x.lineWidth=1.4;x.stroke();x.lineWidth=2;
-  /* camera and lens */
-  const c=CX+cam;x.globalAlpha=.22;x.fillStyle=C.acc;x.beginPath();x.moveTo(c-11,212);x.lineTo(c+11,212);x.lineTo(c+2,240);x.lineTo(c-2,240);x.fill();x.globalAlpha=1;
+  /* camera, lens, flash */
+  const c=CX+cam;if(glow>.02){x.globalAlpha=Math.min(1,glow)*.75;x.fillStyle=C.acc;x.beginPath();x.moveTo(c-12,213);x.lineTo(c+12,213);x.lineTo(c+19,240);x.lineTo(c-19,240);x.fill();x.globalAlpha=1}
   x.fillStyle=lin(x,c-26,0,c+26,0,[0,C.m1],[1,C.m3]);box(x,c-26,92,52,37,5);x.fill();x.stroke();
   x.beginPath();x.moveTo(c-18,151);x.lineTo(c+18,151);x.lineTo(c+18,186);x.lineTo(c+12,213);x.lineTo(c-12,213);x.lineTo(c-18,186);x.closePath();x.fill();x.stroke();x.lineWidth=1.2;line(c-18,164,c+18,164);line(c-18,186,c+18,186);
-  /* what the camera sees */
-  const ix=326,iy=75,r=46,M=2.3,o=(st.p-cam)*M,sp=(st.v-camv)*M*.014,cell=PITCH*M/2;
-  x.save();x.beginPath();x.arc(ix,iy,r,0,7);x.fillStyle=C.dark?"#0d1720":"#f4f7fb";x.fill();x.clip();
-  const n=Math.abs(sp)<.6?1:7;for(let k=0;k<n;k++){x.globalAlpha=n===1?1:.24;const d=o+(n===1?0:sp*(k/(n-1)-.5)*2.4);
-    for(let i=-4;i<=4;i++)for(let j=-2;j<=2;j++){const a=ix+d%(cell)+i*cell,b=iy+j*cell;x.strokeStyle=C.dark?"#9fb2ee":"#3d4f8a";x.lineWidth=2.2;x.strokeRect(a-17,b-17,34,34);x.fillStyle=x.strokeStyle;x.fillRect(a-9,b-9,8,8);x.fillRect(a+3,b-9,6,18);x.fillRect(a-9,b+4,8,5)}}
-  x.globalAlpha=1;x.restore();x.strokeStyle=C.ink;x.lineWidth=3;x.beginPath();x.arc(ix,iy,r,0,7);x.stroke();
-  x.lineWidth=1.4;x.setLineDash([5,4]);line(c+27,104,ix-r*.86,iy+r*.52);x.setLineDash([]);
-  if(!f.still){x.fillStyle=C.mut;font(x,500,14);x.textAlign="left";x.fillText("Camera picture",176,66)}
-  if(g){const s=v.scale();g.style.transform=`translate(${sx*s}px,${259*s}px)`}
-  const shaky=Math.hypot(cam,camv/27)>.7;if(!f.still&&!held)f.say(Math.abs(st.v)<14&&shaky?"The stage has stopped. The picture has not.":apart?(touched?"Now it is sharp as soon as the stage stops.":"Drag the stage again and let go."):"Drag the wafer and let go. Watch the round picture.");
+  x.fillStyle=C.ink;font(x,600,15);x.textAlign="left";x.fillText("Camera",c-92,114);
+  x.restore();
+  /* the newest photo, big */
+  x.strokeStyle=C.ink;x.lineWidth=1.4;x.setLineDash([5,4]);line(c+DX+27,104,262,84);x.setLineDash([]);
+  photo(x,318,84,56,1.15,now);x.fillStyle=C.ink;font(x,600,15);x.textAlign="center";x.fillText(shots.length?"Photo "+shots.length:"Photo",318,160);
+  x.textAlign="left";x.fillText("One shared",298,262);x.fillText("frame",298,280);x.lineWidth=1.6;line(292,268,264,288);
+  /* the row of photos */
+  for(let i=0;i<MAX;i++){const X=39+i*62.4,s=shots[i];if(s){photo(x,X,384,25,.55,s);x.textAlign="center";font(x,700,15);x.fillStyle=s.um>8?C.acc:C.ink;x.fillText(s.um>8?"✗ blurry":"✓",X,428)}
+    else{x.strokeStyle=C.mut;x.lineWidth=1.5;x.setLineDash([4,5]);x.beginPath();x.arc(X,384,25,0,7);x.stroke();x.setLineDash([])}}
+  x.fillStyle=C.ink;font(x,600,15);x.textAlign="left";if(!f.still)x.fillText(short?"Lamp: short flash, 2 ms":"Lamp: long flash, 10 ms",14,30);
 });
 if(f.still){fr.p=3.4;v.wake();return}
-let touched=false;let x0=0,g0=0;
-const snap=()=>Math.max(-1,Math.min(1,Math.round(st.p/PITCH)))*PITCH;
-g.addEventListener("pointerdown",e=>{g.setPointerCapture(e.pointerId);held=true;touched=true;x0=e.clientX;g0=st.p;g.classList.add("held");v.wake()});
-g.addEventListener("pointermove",e=>{if(held){goal=Math.max(-58,Math.min(58,g0+(e.clientX-x0)/v.scale()));v.wake()}});
-const off=()=>{if(!held)return;held=false;g.classList.remove("held");goal=snap();v.wake()};["pointerup","pointercancel"].forEach(n=>g.addEventListener(n,off));
-g.addEventListener("keydown",e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();touched=true;goal=Math.max(-PITCH,Math.min(PITCH,snap()+d*PITCH));v.wake()}});
-f.pair("One frame","Separate frames",k=>{apart=k;touched=false;v.wake()});
+const go=k=>{if(busy)return;short=k;busy=true;shots=[];peak=1;t=0;turn=.4;next=.55;goal=AWAY;st.p=st.v=fr.p=fr.v=0;now={o:0,s:0,um:0};tell();v.wake()};
+A.onclick=()=>go(false);B.onclick=()=>go(true);f.ctl.append(el("div",{className:"ptwo"},A,B));tell();
+};
+
+/* ---------- hold: your finger is the flash. 100 times slower than real ---------- */
+P.hold=host=>{
+const f=frame(host,"A camera swings left and right over a scratch. While you hold the button, the lamp is on and the scratch smears. A box below shows the light.");
+const calm=matchMedia("(prefers-reduced-motion: reduce)"),K=5,CX=195;let t=4.5,on=false,ms=0,lo=0,hi=0,seen=false,done=false,quick=false,slow=false;
+const at=()=>24*Math.sin(2*Math.PI*t/5);                                       /* 24 nm each side, one swing in 5 s */
+const v=view(f.cv,318,dt=>{if(on||(done&&!calm.matches))t+=dt;if(on){ms=Math.min(20,ms+dt*10);const d=at();lo=Math.min(lo,d);hi=Math.max(hi,d);if(ms>=20)stop()}return on||(done&&seen&&!calm.matches)},x=>{
+  const d=at(),ink=C.ink;x.fillStyle=C.dark||!(on||done)?"#0d1720":"#ffffff";x.strokeStyle=ink;x.lineWidth=2;box(x,24,34,342,112,3);x.fill();x.stroke();
+  x.fillStyle=ink;font(x,600,15);x.textAlign="left";x.fillText("The photo",24,22);
+  if(on||done){const a=CX+lo*K,w=Math.max(4,(hi-lo)*K);x.fillStyle=C.acc;x.globalAlpha=hi-lo<=8?.9:.5;x.fillRect(a,50,w,80);x.globalAlpha=1}
+  else{x.textAlign="center";x.fillStyle="#aab8c2";x.fillText("Dark. The lamp is off",CX,76)}
+  /* the camera swings, so the scratch lands in a new place each moment */
+  x.fillStyle=ink;x.beginPath();x.moveTo(CX+d*K,146);x.lineTo(CX+d*K-8,160);x.lineTo(CX+d*K+8,160);x.fill();x.font="600 15px Barlow,system-ui,sans-serif";x.textAlign="left";x.fillText("▲ Scratch now",24,180);
+  x.strokeStyle=ink;x.lineWidth=2;x.beginPath();x.moveTo(CX+130,170);x.lineTo(CX+130,180);x.moveTo(CX+130+8*K,170);x.lineTo(CX+130+8*K,180);x.moveTo(CX+130,175);x.lineTo(CX+130+8*K,175);x.stroke();x.textAlign="right";x.fillText("OK blur: 8",CX+122,180);
+  /* same light every time: width = time, height = brightness */
+  x.beginPath();x.moveTo(30,196);x.lineTo(30,298);x.lineTo(290,298);x.stroke();x.textAlign="left";x.fillText("Taller = brighter lamp",150,212);x.textAlign="right";x.fillText("Time →",366,303);
+  if(on||done){const m=Math.max(1,ms),h=100/m;x.fillStyle=C.dark?"#ffcf6b":"#f2b33d";x.fillRect(31,297-h,m*12,h);x.lineWidth=1.5;x.strokeRect(31,297-h,m*12,h)}
+});
+const b=el("button",{type:"button",textContent:"Flash"});b.className="hold";f.ctl.append(b);
+const round=n=>Math.max(1,Math.round(n));
+const stop=()=>{if(!on)return;on=false;done=true;b.classList.remove("held");const m=round(ms),u=Math.round(hi-lo),worst=Math.round(48*Math.sin(Math.PI*Math.min(ms,25)/50)),lamp=+(10/m).toFixed(1);
+  const fits=worst<=8;if(fits)quick=true;else slow=true;
+  quick&&slow?f.todo("\u2713","Done. Try other holds too."):fits?f.todo(2,"Now hold it for 1 second."):f.todo(2,"Now do one quick tap.");
+  f.say(`Flash ${m} ms, blur ${u} nm. `+(u>8?"Too much. The limit is 8.":worst>8?`Lucky. At the camera's fastest moment, the blur would be ${worst}.`:`OK. But the lamp must be ${lamp} times brighter than for a 10 ms flash.`))};
+const start=()=>{if(on)return;on=true;done=false;ms=0;lo=hi=at();b.classList.add("held");f.say("Lamp on. The scratch is smearing…");v.wake()};
+b.addEventListener("pointerdown",e=>{b.setPointerCapture(e.pointerId);start()});["pointerup","pointercancel","lostpointercapture","blur"].forEach(n=>b.addEventListener(n,stop));
+b.addEventListener("contextmenu",e=>e.preventDefault());
+b.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();start()}});b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")stop()});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)v.wake()}).observe(f.cv);
+f.todo(1,"Hold the button for 1 second, then let go.");f.say("Your finger is the lamp. 1 second here is a 10 ms flash.");
 };
 
 document.querySelectorAll("[data-puzzle]").forEach(h=>P[h.dataset.puzzle]&&P[h.dataset.puzzle](h));

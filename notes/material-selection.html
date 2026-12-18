@@ -3,309 +3,394 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How do you choose and justify a material?</title>
-<meta name="description" content="Pick a material by what the part must do: stiffness, weight, heat and cost. Two worked examples, explained simply.">
+<title>How to Choose a Material: No Leak, Slow Vacuum Pump Down</title>
+<meta name="claude:search" content="A plain-words material selection story. A vacuum chamber has no leak, yet it takes almost 3 hours to pump down. Drag a liner material into the chamber and race the clock, then drag a magnifier over bare and anodised aluminium to see the water hiding in the pores. Numbers at the end for engineers.">
+<meta name="description" content="How to choose a material: no leak, yet the vacuum chamber takes almost 3 hours to pump down. A small anodised liner holds the water. Why bare aluminium wins.">
 <link rel="canonical" href="https://tengkimyen.com/notes/material-selection.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Teng Kim Yen">
-<meta property="og:title" content="How do you choose and justify a material?">
-<meta property="og:description" content="Pick a material by what the part must do: stiffness, weight, heat and cost. Two worked examples, explained simply.">
+<meta property="og:title" content="No leak. Why does the chamber take almost 3 hours to empty?">
+<meta property="og:description" content="How to choose a material: no leak, yet the vacuum chamber takes almost 3 hours to pump down. A small anodised liner holds the water. Why bare aluminium wins.">
 <meta property="og:url" content="https://tengkimyen.com/notes/material-selection.html">
 <meta property="og:image" content="https://tengkimyen.com/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cutaway drawing of a simple wafer inspection machine">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How do you choose and justify a material?", "description": "Pick a material by what the part must do: stiffness, weight, heat and cost. Two worked examples, explained simply.", "url": "https://tengkimyen.com/notes/material-selection.html", "mainEntityOfPage": "https://tengkimyen.com/notes/material-selection.html", "image": "https://tengkimyen.com/share.png", "datePublished": "2026-12-14", "dateModified": "2026-12-15", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://tengkimyen.com/#person", "name": "Teng Kim Yen", "url": "https://tengkimyen.com/", "jobTitle": "Senior Mechanical Design Engineer", "address": {"@type": "PostalAddress", "addressCountry": "SG"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No leak. Why does the chamber take almost 3 hours to empty?", "description": "How to choose a material: no leak, yet the vacuum chamber takes almost 3 hours to pump down. A small anodised liner holds the water. Why bare aluminium wins.", "url": "https://tengkimyen.com/notes/material-selection.html", "mainEntityOfPage": "https://tengkimyen.com/notes/material-selection.html", "image": "https://tengkimyen.com/share.png", "datePublished": "2026-12-14", "dateModified": "2026-12-18", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://tengkimyen.com/#person", "name": "Teng Kim Yen", "url": "https://tengkimyen.com/", "jobTitle": "Senior Mechanical Design Engineer", "address": {"@type": "PostalAddress", "addressCountry": "SG"}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>try{const t=localStorage.getItem('notes-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="note.css">
 <style>
-.bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
-.bx.hot{fill:var(--ink);stroke:var(--ink)}
-.bx.pk{fill:var(--pink);stroke:var(--pink)}
-.tx{fill:var(--ink);font:500 13.5px Barlow,system-ui,sans-serif}
-.tx.inv{fill:var(--bg);font-weight:600}
-.tx.w{fill:var(--onacc);font-weight:600}
-.tx.s{font-size:12.5px;fill:var(--mute)}
-.tx.p{fill:var(--pink);font-weight:600}
-.ln{stroke:var(--ink);stroke-width:1.4;fill:none}
-.ax{stroke:var(--mute);stroke-width:1;fill:none}
-.gl{stroke:var(--pink);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
-.dt{fill:var(--ink)}
-.dt.p{fill:var(--pink)}
-.q1{background:var(--card);border:1px solid var(--line);border:0;border-radius:6px;background:var(--sheet);padding:16px;font-size:19px;font-family:Barlow,system-ui,sans-serif;margin:0 0 6px}
-.basics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:12px 0}
-.basics div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
-.basics b{display:block;font-family:Barlow,system-ui,sans-serif;font-weight:600;font-size:18px}
-.basics span{display:block;color:var(--mute);font-size:15px}
-.mat{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
-.mat li{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
-.mat b{display:block}
-.mat small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.ch{display:block;width:100%;height:auto;background:var(--sheet);border-radius:6px 6px 0 0;font-family:Barlow,system-ui,sans-serif}
+.ch.over{outline:3px dashed var(--pink);outline-offset:-3px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.tile{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;align-items:center;min-height:62px;padding:8px 10px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);font-weight:700;font-size:16px;line-height:1.2;text-align:left;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.tile i{grid-row:span 2;width:30px;height:30px;border-radius:4px;border:2px solid var(--ink)}
+.tile small{font-size:14px;font-weight:500}
+.tile[aria-pressed=true]{background:var(--ink);color:var(--bg)}.tile[aria-pressed=true] i{border-color:var(--bg)}
+.ghost{position:fixed;z-index:9;pointer-events:none;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:8px;border:3px solid var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.lens{display:block;width:100%;height:auto;background:var(--sheet);border-radius:6px;touch-action:none;font-family:Barlow,system-ui,sans-serif}
+.lens .hd{cursor:grab}.lens .hd:focus{outline:none}.lens .hd:focus-visible .ring{stroke-width:6}
 </style>
+<script>try{const t=localStorage.getItem('notes-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
-<nav class="top" aria-label="Site"><a href="index.html">All notes</a><a href="https://tengkimyen.com/">Portfolio</a><button type="button" class="mode" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4A7 7 0 0 0 20 14.500Z"/></svg></button></nav>
-
+<nav class="top" aria-label="Site"><a href="https://tengkimyen.com/notes/index.html">All notes</a><a href="https://tengkimyen.com/">Portfolio</a><button type="button" class="mode" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4A7 7 0 0 0 20 14.5Z"/></svg></button></nav>
 <header class="hero">
-<h1>Same heat. Which arm stays on target? <span class="sub">How to choose and justify a material</span></h1>
-<div class="puzzle" data-puzzle="metal"><noscript>This model needs JavaScript.</noscript></div>
-<p class="note">100 mm arms, typical handbook values. Movement is drawn much bigger than real.</p>
-<p class="q1">"There are thousands of materials. Why aluminium here and steel there? Most of us just copy the last module."</p>
-<p class="note">The question that started this page.</p>
+<h1>No leak. Why does the chamber take almost 3 hours to empty? <span class="sub">How to choose a material, in plain words</span></h1>
+<p class="lede"><strong>The chamber passed its leak test. The pump passed its test. After every clean-up, the chamber takes almost 3 hours to empty of air. It should take less than 1 hour. Why?</strong></p>
 </header>
 
-<section class="kid" aria-labelledby="k">
-<h2 id="k">The simple version</h2>
+<section aria-labelledby="d">
+<h2 id="d">What does this machine do?</h2>
+<figure><svg viewBox="0 0 390 250" role="img" aria-label="A closed metal box, the chamber, with a wafer inside on a table. A thin liner covers the inside. A pump below sucks the air out.">
+<rect x="40" y="30" width="250" height="160" rx="6" class="ta o"/>
+<rect x="54" y="44" width="222" height="132" rx="3" fill="var(--bg)"/>
+<path d="M60 50H270V170H60Z" fill="none" stroke="var(--pink)" stroke-width="5" stroke-linejoin="round"/>
+<rect x="130" y="138" width="70" height="26" class="tb o"/><rect x="124" y="130" width="82" height="7" rx="2" class="wf o"/>
+<path d="M290 70h20v80h-20" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="318" y="116" font-size="14" font-weight="700" fill="var(--ink)">Door</text>
+<rect x="150" y="190" width="30" height="22" class="ta o"/><rect x="130" y="212" width="70" height="26" rx="4" fill="var(--ink)"/>
+<text x="165" y="230" font-size="14" font-weight="700" fill="var(--bg)" text-anchor="middle">Pump</text>
+<path d="M120 90q8-8 16 0M180 80q8-8 16 0M230 100q8-8 16 0" fill="none" stroke="var(--mute)" stroke-width="2"/>
+<text x="165" y="118" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">Wafer</text>
+<text x="74" y="70" font-size="14" font-weight="700" fill="var(--pink)">Liner</text>
+<text x="18" y="22" font-size="15" font-weight="700" fill="var(--ink)">Chamber, side view</text>
+<text class="mark" x="382" y="244" text-anchor="end">tengkimyen.com</text></svg></figure>
 <ul class="b">
-<li>You pick shoes by the job: running shoes to run, boots to hike, slippers at home</li>
-<li>There's no "best shoe", only the best shoe <em>for this job</em></li>
-<li>Materials work the same way</li>
-<li>Step 1: say what job matters most (light? stiff? stays the same size when hot?)</li>
-<li>Step 2: throw out what can't do the job</li>
-<li>Step 3: pick the best of what's left that you can afford and make</li>
-</ul>
-<p><strong>Material choice = pick the job first, then the material that does that job best.</strong></p>
-</section>
-
-<section aria-labelledby="pm">
-<h2 id="pm">Why it matters in a clean, precise machine</h2>
-<ul class="b">
-<li><strong>Clean:</strong> the surface must not rust, flake or shed dust</li>
-<li><strong>Vacuum:</strong> the material must not let out gas (outgassing)</li>
-<li><strong>Precise:</strong> it must barely grow or bend when the machine warms up</li>
-<li><strong>Fast:</strong> a lighter moving part settles sooner</li>
-</ul>
-</section>
-
-<section aria-labelledby="bas">
-<h2 id="bas">The basics I needed first</h2>
-<div class="basics">
-<div><b>Stiffness (E)</b><span>How hard it is to bend or stretch. A steel rule vs a plastic ruler. Unit: GPa.</span></div>
-<div><b>Density (ρ)</b><span>How heavy it is for its size. A marble vs a ping-pong ball. Unit: g/cm³.</span></div>
-<div><b>Thermal expansion (α)</b><span>How much it grows when warm. Why a stuck jar lid loosens under hot water. Unit: µm per metre per °C.</span></div>
-<div><b>Heat flow (λ)</b><span>How fast heat travels through it. A metal spoon in hot soup gets hot; a wooden one doesn't. Unit: W/m·K.</span></div>
-</div>
-<p>One formula to remember:</p>
-<div class="eq">growth = α × length × temperature change
-
-100 mm part, warmed by 10 °C:
-  Aluminium  23.6 × 0.1 m × 10 = 23.6 µm
-  Steel      11.7 × 0.1 m × 10 = 11.7 µm
-  Invar       1.3 × 0.1 m × 10 =  1.3 µm</div>
-<p class="note">Typical handbook values. Real grades vary a little.</p>
-</section>
-
-<section aria-labelledby="m">
-<h2 id="m">The method in 6 steps</h2>
-<ol class="b">
-<li><strong>Job:</strong> what must the part do? (hold position, carry load, move fast, sit near heat)</li>
-<li><strong>Hard limits:</strong> what must never happen? (bends too much, rusts, too heavy, magnetic, too costly)</li>
-<li><strong>Goal:</strong> what do you want most? (lightest, stiffest, cheapest, most stable when hot)</li>
-<li><strong>Screen:</strong> remove every material that breaks a hard limit</li>
-<li><strong>Rank:</strong> score the rest with the right "merit number" (see the examples)</li>
-<li><strong>Reality check:</strong> cost, machining, lead time, coating, what your suppliers know</li>
-</ol>
-<figure>
-<svg viewBox="0 0 400 284" role="img" aria-label="Funnel: all materials, then pass hard limits, then best by merit number, then reality check, ending in the chosen material.">
-<rect class="bx" x="20" y="10" width="360" height="40" rx="8"/><text class="tx" x="200" y="35" text-anchor="middle">All materials (thousands)</text>
-<rect class="bx" x="55" y="62" width="290" height="40" rx="8"/><text class="tx" x="200" y="87" text-anchor="middle">Pass the hard limits</text>
-<rect class="bx" x="90" y="114" width="220" height="40" rx="8"/><text class="tx" x="200" y="139" text-anchor="middle">Best by merit number</text>
-<rect class="bx hot" x="120" y="166" width="160" height="40" rx="8"/><text class="tx inv" x="200" y="191" text-anchor="middle">Reality check</text>
-<rect class="bx pk" x="130" y="220" width="140" height="40" rx="20"/><text class="tx w" x="200" y="245" text-anchor="middle">Chosen material</text>
-<text class="mark" x="398" y="279" text-anchor="end">tengkimyen.com</text></svg>
-<figcaption>Each step makes the list shorter. Write down why each one was removed. That's your justification.</figcaption>
-</figure>
-</section>
-
-<section aria-labelledby="e1">
-<h2 id="e1">Example 1: a light, stiff moving arm</h2>
-<ul class="b">
-<li>Job: an arm moves fast and must not bend much</li>
-<li>Goal: as light as possible, because lighter means faster moves and smaller motors</li>
-</ul>
-<h3>The surprise: aluminium and steel are almost equal</h3>
-<p>Stiffness per weight (E ÷ ρ):</p>
-<div class="bars" aria-label="Stiffness per weight">
-<div class="bar win"><span>Alumina (ceramic)</span><i style="width:100%"></i><b>95</b></div>
-<div class="bar"><span>Steel</span><i style="width:27.5%"></i><b>26</b></div>
-<div class="bar"><span>Aluminium</span><i style="width:27%"></i><b>26</b></div>
-<div class="bar"><span>Stainless</span><i style="width:25.4%"></i><b>24</b></div>
-<div class="bar"><span>Invar</span><i style="width:18.4%"></i><b>18</b></div>
-</div>
-<ul class="b"><li>So why use aluminium for moving arms? Because of the shape it allows</li></ul>
-<figure>
-<svg viewBox="0 0 400 164" role="img" aria-label="Two bars with the same weight and width: a thin steel bar and an aluminium bar 2.9 times thicker, which is about 8 times stiffer in bending.">
-<text class="tx" x="100" y="40" text-anchor="middle">Steel</text>
-<rect class="bx hot" x="20" y="60" width="160" height="10" rx="2"/>
-<text class="tx s" x="100" y="96" text-anchor="middle">thin, bends more</text>
-<text class="tx" x="300" y="34" text-anchor="middle">Aluminium</text>
-<rect class="bx pk" x="220" y="46" width="160" height="29" rx="2"/>
-<text class="tx p" x="300" y="96" text-anchor="middle">2.9× thicker, ~8× stiffer</text>
-<text class="tx s" x="200" y="132" text-anchor="middle">Same weight, same width</text>
-<text class="mark" x="398" y="159" text-anchor="end">tengkimyen.com</text></svg>
-<figcaption>Aluminium is 2.9× lighter, so the same weight buys 2.9× the thickness. Bending stiffness grows with thickness cubed: 69 × 2.9³ ÷ 205 ≈ 8.</figcaption>
-</figure>
-<ul class="b">
-<li><strong>If weight is the limit:</strong> aluminium wins, because it can be thicker</li>
-<li><strong>If space is the limit</strong> (thickness fixed): steel wins, about 3× stiffer (205 ÷ 69)</li>
-<li><strong>Ceramic</strong> wins on paper, but it's brittle, costly and slow to make. Use it only when speed really pays</li>
+<li>Chips are made on a thin round plate, called a wafer</li>
+<li>Some machines look at the wafer with a beam of tiny particles, called electrons, not light</li>
+<li>The beam can see much smaller things than light can</li>
+<li>Air gets in the beam's way, like fog in front of a torch</li>
+<li>So the wafer sits in a closed metal box, the chamber. Its walls are bare aluminium</li>
+<li>A pump sucks almost all the air out. That is called a vacuum</li>
+<li>Only then can the machine start work</li>
+<li>Inside the chamber is a thin metal shield, the liner. It catches dirt, so the walls stay clean</li>
+<li>Every few weeks, people open the chamber, clean it and swap the liner</li>
+<li>Then the pump must empty it again before work can restart. The goal: under 60 minutes (made up)</li>
 </ul>
 </section>
 
-<section aria-labelledby="e2">
-<h2 id="e2">Example 2: a camera bracket near a heater</h2>
+<section aria-labelledby="t">
+<h2 id="t">Why was the liner anodised?</h2>
 <ul class="b">
-<li>Job: hold a camera still while a hot part sits nearby</li>
-<li>Goal: the camera must not move when temperature changes</li>
-<li>It depends <em>how</em> the heat arrives</li>
-</ul>
-<h3>Case A: the whole bracket warms evenly</h3>
-<p>Lowest expansion (α) wins:</p>
-<div class="bars" aria-label="Thermal expansion, lower is better">
-<div class="bar win"><span>Invar</span><i style="width:5.5%"></i><b>1.3</b></div>
-<div class="bar"><span>Granite</span><i style="width:29.7%"></i><b>7</b></div>
-<div class="bar"><span>Alumina</span><i style="width:31.8%"></i><b>7.5</b></div>
-<div class="bar"><span>Steel</span><i style="width:49.6%"></i><b>11.7</b></div>
-<div class="bar"><span>Stainless</span><i style="width:73.3%"></i><b>17.3</b></div>
-<div class="bar"><span>Aluminium</span><i style="width:100%"></i><b>23.6</b></div>
-</div>
-<p class="note">µm per metre per °C. Shorter is better.</p>
-<h3>Case B: heat comes from one side</h3>
-<ul class="b">
-<li>Now one side gets hotter than the other, so the bracket <strong>bends</strong></li>
-<li>Good heat flow spreads the heat evenly, so there's less bending</li>
-<li>Merit number = heat flow ÷ expansion (λ ÷ α). Higher is better</li>
-</ul>
-<div class="bars" aria-label="Heat flow divided by expansion, higher is better">
-<div class="bar win"><span>Invar</span><i style="width:100%"></i><b>7.7</b></div>
-<div class="bar win"><span>Aluminium</span><i style="width:92%"></i><b>7.1</b></div>
-<div class="bar"><span>Steel</span><i style="width:56%"></i><b>4.3</b></div>
-<div class="bar"><span>Alumina</span><i style="width:52%"></i><b>4.0</b></div>
-<div class="bar"><span>Stainless</span><i style="width:12%"></i><b>0.9</b></div>
-<div class="bar"><span>Granite</span><i style="width:5.6%"></i><b>0.4</b></div>
-</div>
-<ul class="b">
-<li>Surprise: aluminium is almost as good as Invar here, at a fraction of the cost</li>
-<li>Stainless is the worst of the metals here. It traps heat on one side. Granite scores even lower</li>
-<li><strong>Lesson:</strong> know your heat case before you pick</li>
+<li>The liner is aluminium: light and cheap</li>
+<li>It was anodised: the top layer of the metal is turned into a hard grey skin</li>
+<li>People lift it in and out often. The hard skin doesn't scratch</li>
+<li>It looks clean and neat. Many machine parts are anodised</li>
+<li>It was checked on a work table, in normal room air. Flat, clean, the right size. Passed</li>
+<li>Nobody checked it inside a vacuum, after hours in damp air</li>
 </ul>
 </section>
 
-<section aria-labelledby="g">
-<h2 id="g">Quick guide: common machine materials</h2>
-<ul class="mat">
-<li><b>Aluminium (6061)</b>Light, easy to machine, spreads heat well. Grows a lot when warm; soft surface, so anodise it.<small>E 69 GPa · ρ 2.7 · α 23.6 · λ 167</small></li>
-<li><b>Carbon steel</b>Stiff, cheap, heavy. Rusts, so plate or paint it.<small>E 205 GPa · ρ 7.85 · α 11.7 · λ 50</small></li>
-<li><b>Stainless steel (303, 304, 316)</b>Resists rust. Poor heat flow. 304 and 316 suit cleanrooms but are hard to machine well; 303 machines easily but resists rust less.<small>E 193 GPa · ρ 8.0 · α 17.3 · λ 16</small></li>
-<li><b>Invar 36</b>Barely grows with heat. Costly, heavy, slow to machine.<small>E 141 GPa · ρ 8.05 · α 1.3 · λ 10</small></li>
-<li><b>Alumina ceramic</b>Very stiff and light, insulates electricity. Brittle, costly, long lead time.<small>E ~370 GPa · ρ 3.9 · α ~7.5 · λ ~30</small></li>
-<li><b>Granite</b>Stable machine bases, absorbs vibration. Bases are big, so they end up very heavy. Slow to heat or cool.<small>E ~50 GPa · ρ 2.65 · α ~7 · λ ~3</small></li>
-<li><b>Plastics (POM, PEEK)</b>Low friction, light, insulating. Floppy, grow a lot when warm; PEEK takes heat.<small>POM: E ~3 GPa · ρ 1.41 · α ~110</small></li>
+<section aria-labelledby="w">
+<h2 id="w">What went wrong?</h2>
+<ul class="tri">
+<li><svg viewBox="0 0 132 104" aria-hidden="true"><rect class="ta o" x="20" y="16" width="92" height="66" rx="4"/><rect x="30" y="26" width="72" height="46" fill="var(--bg)"/><path d="M50 50l10 10 22-22" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text class="mark" x="126" y="100" text-anchor="end">tengkimyen.com</text></svg><div><b>Chamber alone</b><p>Leak test: checks no air sneaks in through a hole. None found. Passed.</p></div></li>
+<li><svg viewBox="0 0 132 104" aria-hidden="true"><rect x="36" y="30" width="60" height="40" rx="5" fill="var(--ink)"/><path d="M66 30V12" stroke="var(--ink)" stroke-width="8"/><text x="66" y="56" font-size="14" font-weight="700" fill="var(--bg)" text-anchor="middle">Pump</text><text class="mark" x="126" y="100" text-anchor="end">tengkimyen.com</text></svg><div><b>Pump alone</b><p>Pumps as fast as it should. Passed.</p></div></li>
+<li><svg viewBox="0 0 132 104" aria-hidden="true"><rect class="ta o" x="20" y="16" width="92" height="66" rx="4"/><rect x="30" y="26" width="72" height="46" fill="var(--bg)"/><path d="M34 30V68H98V30" fill="none" stroke="var(--pink)" stroke-width="4"/><circle cx="44" cy="40" r="2.5" fill="var(--pink)"/><circle cx="52" cy="52" r="2.5" fill="var(--pink)"/><circle cx="86" cy="44" r="2.5" fill="var(--pink)"/><circle cx="76" cy="56" r="2.5" fill="var(--pink)"/><circle cx="64" cy="38" r="2.5" fill="var(--pink)"/><text class="mark" x="126" y="100" text-anchor="end">tengkimyen.com</text></svg><div><b>Together</b><p>The liner keeps giving off water, slowly. The pump has to keep taking it away.</p></div></li>
 </ul>
-<p class="note">Typical handbook values for teaching. Check your grade's datasheet before you design.</p>
+<ul class="b">
+<li>While the chamber is open, damp room air gets in</li>
+<li>The liner's skin soaks up water from that air</li>
+<li>Close the door, start the pump. The air goes quickly</li>
+<li>But the liner breathes the water out slowly, for hours</li>
+<li>The pump has to keep carrying that water away too</li>
+<li>So: no leak, a good pump, and still almost 3 hours</li>
+<li>Like a sponge and a plate after washing up. Shake both. The plate is dry in a minute. The sponge stays wet for hours</li>
+</ul>
+</section>
+
+<section aria-labelledby="s">
+<h2 id="s">Where does the water hide?</h2>
+<p><strong>Try it:</strong> drag the magnifier along the metal.</p>
+<svg class="lens" id="lens" viewBox="0 0 390 268" role="img" aria-labelledby="lsay"></svg>
+<p class="wsum" id="lsay" aria-live="polite"></p>
+<ul class="b">
+<li>Split the inside of the chamber into 22 equal patches (made up): 20 of wall, 2 of liner</li>
+<li>The hard skin is full of tiny holes, called pores. Far too small to see</li>
+<li>Each pore is like a tiny cup. Damp air fills the cups with water</li>
+<li>Bare metal is smooth. Only a thin film of water can sit on top</li>
+<li>In a vacuum, the water slowly escapes. Full cups take far longer to empty than a thin film</li>
+<li>Each anodised patch gives off water about 70 times faster than a bare patch, even after 10 hours</li>
+<li>More water to carry away = more minutes of pumping, in the same ratio</li>
+<li>The 70 comes from lab tests on anodised and bare aluminium (rounded from 71)</li>
+</ul>
+<h3>Count it up</h3>
+<figure><svg viewBox="0 0 390 214" role="img" aria-label="The bare walls are 20 patches, each giving 1 minute of water: 20. The anodised liner is only 2 patches, each giving 70: 140. The liner is small but gives 7 of every 8 minutes of water.">
+<text x="14" y="26" font-size="16" font-weight="700" fill="var(--ink)">Minutes of pumping, for the water</text>
+<text x="14" y="58" font-size="15" font-weight="700" fill="var(--ink)">Walls, bare: 20 patches × 1</text><text x="376" y="58" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="end">= 20</text>
+<rect x="14" y="66" width="28.6" height="26" fill="var(--ink)"/>
+<text x="14" y="124" font-size="15" font-weight="700" fill="var(--pink)">Liner, anodised: 2 patches × 70</text><text x="376" y="124" font-size="15" font-weight="700" fill="var(--pink)" text-anchor="end">= 140</text>
+<rect x="14" y="132" width="200" height="26" fill="var(--pink)"/>
+<text x="14" y="186" font-size="15" font-weight="700" fill="var(--ink)">Plus 15 to pump out the air: 15 + 20 + 140 = 175</text>
+<text x="14" y="206" font-size="13" font-weight="600" fill="var(--mute)">Made up, except the 70: from lab tests</text>
+<text class="mark" x="382" y="206" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li>Each bare patch adds 1 minute of pumping (made up). Each anodised patch adds 70</li>
+<li>Walls: 20 × 1 = 20. Liner: 2 × 70 = 140</li>
+<li>Pumping out the air itself: 15 minutes (made up)</li>
+<li>Total: 15 + 20 + 140 = 175 minutes. Almost 3 hours. The goal is 60</li>
+<li>The liner is only 2 of 22 patches. But it gives 140 of the 160 minutes of water: 7 of every 8</li>
+</ul>
 </section>
 
 <section aria-labelledby="c">
-<h2 id="c">Why most designs copy the last module</h2>
-<h3>Good reasons</h3>
+<h2 id="c">What could we fix?</h2>
 <ul class="b">
-<li>It's proven in the field</li>
-<li>Suppliers already know how to make it</li>
-<li>Spare parts stay the same</li>
-<li>Lower risk, faster schedule</li>
+<li>Prices and times here are made up</li>
+<li><strong>Hunt for a leak:</strong> no. 2 days of tests. There is no leak</li>
+<li><strong>A bigger pump, twice as fast:</strong> no. It carries the air and the water away twice as fast. 175 ÷ 2 = about 88 minutes. Over 60. S$12,000</li>
+<li><strong>A cold trap, a very cold coil that grabs water:</strong> works, about 55 minutes. But S$25,000, with its own cooling machine to look after</li>
+<li><strong>Heat the chamber to drive the water out:</strong> no. Heating up and cooling down adds about 4 hours each time</li>
+<li><strong>Blow dry gas in while people clean:</strong> no. The door is open about 2 hours. People and room air keep coming in. The skin still soaks most of the water. 2 × 56 = 112. Total 147. S$300</li>
+<li><strong>Seal the anodised skin:</strong> hot water swells the pores shut. About half the water at best: 2 × 35 = 70. Total 105. Still over. S$150</li>
+<li><strong>A new liner, polished stainless steel:</strong> no pores, like bare aluminium. Works, 37 minutes. But S$1,900, and about 3 times heavier to lift</li>
+<li><strong>A new liner, bare aluminium:</strong> works. 2 × 1 = 2. Total 15 + 20 + 2 = 37 minutes. S$800. <strong>The pick</strong></li>
 </ul>
-<h3>Bad reasons</h3>
-<ul class="b">
-<li>Nobody remembers why</li>
-<li>Old mistakes get copied too</li>
-<li>When the job changes (hotter, faster, bigger), the old choice may quietly stop being right</li>
-</ul>
-<p><strong>Rule:</strong> copying is fine. Copy, but know why, and re-check when the job changes.</p>
-</section>
-
-<section aria-labelledby="ex">
-<h2 id="ex">The expert version</h2>
-<h3>Merit numbers (Ashby material indices)</h3>
-<ul class="b">
-<li>Light, stiff rod pulled or pushed: maximise <strong>E ÷ ρ</strong></li>
-<li>Light, stiff beam (any shape scaled): maximise <strong>E<sup>½</sup> ÷ ρ</strong></li>
-<li>Light, stiff plate (only thickness free): maximise <strong>E<sup>⅓</sup> ÷ ρ</strong></li>
-<li>Light, strong part: maximise <strong>strength ÷ ρ</strong></li>
-<li>Least bending from uneven heat: maximise <strong>λ ÷ α</strong></li>
-<li>Least size change from even heat: minimise <strong>α</strong></li>
-<li>Cheapest stiffness: divide any index by cost per kg</li>
-</ul>
-<h3>The Ashby chart</h3>
-<figure>
-<svg viewBox="0 0 400 314" role="img" aria-label="Log-log chart of stiffness against density. Ceramics sit high and light, steels and Invar high and heavy, aluminium and granite in the middle, plastic low. A dashed line of equal stiffness per weight passes through both aluminium and steel.">
-<text class="tx s" x="44" y="14">Stiffness E, GPa (stiffer ↑)</text>
-<path class="ax" d="M40 20V260H380"/>
-<path class="ax" d="M36 202.5H40M36 145H40M36 87.5H40M36 30H40M103.9 260V264M167.8 260V264M252.2 260V264M316.1 260V264"/>
-<text class="tx s" x="33" y="206" text-anchor="end">1</text><text class="tx s" x="33" y="149" text-anchor="end">10</text><text class="tx s" x="33" y="91" text-anchor="end">100</text><text class="tx s" x="33" y="34" text-anchor="end">1000</text>
-<text class="tx s" x="103.9" y="277" text-anchor="middle">1</text><text class="tx s" x="167.8" y="277" text-anchor="middle">2</text><text class="tx s" x="252.2" y="277" text-anchor="middle">5</text><text class="tx s" x="316.1" y="277" text-anchor="middle">10</text>
-<text class="tx s" x="210" y="294" text-anchor="middle">Density, g/cm³ (heavier →)</text>
-<path class="gl" d="M40 138.8L380 46.7"/>
-<circle class="dt" cx="208.1" cy="52.3" r="5"/><circle class="dt" cx="229.3" cy="54.8" r="5"/>
-<text class="tx" x="238" y="44">Ceramics</text>
-<circle class="dt p" cx="195.4" cy="96.8" r="5"/><text class="tx" x="204" y="114">Aluminium</text>
-<circle class="dt" cx="193.7" cy="104.8" r="5"/><text class="tx" x="184" y="115" text-anchor="end">Granite</text>
-<circle class="dt p" cx="293.8" cy="69.6" r="5"/><circle class="dt" cx="295.5" cy="71.1" r="5"/><circle class="dt" cx="296.1" cy="78.9" r="5"/>
-<text class="tx" x="304" y="94">Steels, Invar</text>
-<circle class="dt" cx="135.5" cy="175.1" r="5"/><text class="tx" x="144" y="179">Plastic (POM)</text>
-<text class="mark" x="398" y="309" text-anchor="end">tengkimyen.com</text></svg>
-<figcaption>Log scales. The dashed line is equal stiffness per weight (E ÷ ρ). Aluminium and steel both sit on it, which is why Example 1 surprised us. Anything above the line beats them.</figcaption>
-</figure>
-<h3>Other checks</h3>
-<ul class="b">
-<li>Damping: how fast vibration dies away (granite and cast iron are good, aluminium is poor)</li>
-<li>Cleanroom and vacuum: outgassing, particles, coatings</li>
-<li>Galvanic corrosion when different metals touch</li>
-<li>Magnetism near sensors and motors</li>
-<li>Machining time often costs more than the material itself</li>
-</ul>
-</section>
-
-<section aria-labelledby="say">
-<h2 id="say">How I'd say it in an interview</h2>
-<p class="say">"I start from the job: the load case, the heat case and what the part must never do. I screen out materials that break a hard limit, then rank the rest with the right index, like E over density for a light stiff part or conductivity over expansion for uneven heat. Then I check cost, machining and supply. Often we keep the carry-over material, but now we know why."</p>
-</section>
-
-<section aria-labelledby="st">
-<h2 id="st">Self-test</h2>
-<details class="q"><summary>Aluminium vs steel: which has more stiffness per weight?</summary>About the same (E ÷ ρ ≈ 26 for both). Aluminium wins for light beams because the same weight buys 2.9× the thickness.</details>
-<details class="q"><summary>A 200 mm aluminium part warms by 5 °C. How much does it grow?</summary>23.6 × 0.2 × 5 ≈ 23.6 µm.</details>
-<details class="q"><summary>Heat comes from one side. Invar, aluminium or stainless?</summary>Invar or aluminium (high λ ÷ α). Stainless is worst, because it traps heat on one side and bends.</details>
-<details class="q"><summary>When should you NOT just copy the last module's material?</summary>When the job changes: more heat, more speed, a bigger size, a new environment (vacuum, cleanroom), or a new cost target.</details>
-<details class="q"><summary>Name the 6 steps.</summary>Job, hard limits, goal, screen, rank, reality check.</details>
-</section>
-
-<section aria-labelledby="src">
-<h2 id="src">Sources</h2>
-<ul class="b">
-<li>M. F. Ashby, <em>Materials Selection in Mechanical Design</em> (material indices and charts)</li>
-<li>Typical property values from public material datasheets. Invar 36 values checked against a supplier datasheet</li>
-</ul>
-</section>
-
-<div class="band close">
-<h2>The whole idea in one picture</h2>
-<svg viewBox="0 0 390 456" role="img" aria-label="Summary. Must be light and stiff: aluminium, because it can be thicker. No space to be thick: steel. Warms up evenly and must not grow: Invar. Heat from one side: Invar or aluminium. There is no best metal, only the best one for the job.">
-<text x="24" y="28" font-size="17" font-weight="500" fill="var(--ink)">What must the part do?</text>
-<g transform="translate(24 40)"><rect width="342" height="76" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.800"/><g transform="translate(10 8)"><path d="M4 6V54" stroke="var(--ink)" stroke-width="6"/><path d="M7 20H60V40H7Z" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 14V4M45 8L50 3L55 8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><text x="86" y="31" font-size="16.500" font-weight="500" fill="var(--ink)">Be light, and stiff</text><text x="86" y="57" font-size="19" font-weight="700" fill="var(--acc)">Aluminium, made thicker</text></g><g transform="translate(24 124)"><rect width="342" height="76" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.800"/><g transform="translate(10 8)"><path d="M2 10H62M2 50H62" stroke="var(--ink)" stroke-width="6"/><path d="M8 26H56V34H8Z" fill="var(--ink)"/></g><text x="86" y="31" font-size="16.500" font-weight="500" fill="var(--ink)">Be stiff in a thin space</text><text x="86" y="57" font-size="19" font-weight="700" fill="var(--acc)">Steel</text></g><g transform="translate(24 208)"><rect width="342" height="76" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.800"/><g transform="translate(10 8)"><path d="M6 12H58V24H6Z" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(14 56) scale(0.75)"><path d="M0 0C-12 -3 -13 -16 -4 -24C-4 -17 1 -17 0 -32C12 -23 14 -4 0 0Z" fill="var(--acc)"/></g><g transform="translate(32 56) scale(0.75)"><path d="M0 0C-12 -3 -13 -16 -4 -24C-4 -17 1 -17 0 -32C12 -23 14 -4 0 0Z" fill="var(--acc)"/></g><g transform="translate(50 56) scale(0.75)"><path d="M0 0C-12 -3 -13 -16 -4 -24C-4 -17 1 -17 0 -32C12 -23 14 -4 0 0Z" fill="var(--acc)"/></g></g><text x="86" y="31" font-size="16.500" font-weight="500" fill="var(--ink)">Not grow when it all warms</text><text x="86" y="57" font-size="19" font-weight="700" fill="var(--acc)">Invar</text></g><g transform="translate(24 292)"><rect width="342" height="76" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.800"/><g transform="translate(10 8)"><path d="M28 4H40V56H28Z" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(12 42) scale(0.8)"><path d="M0 0C-12 -3 -13 -16 -4 -24C-4 -17 1 -17 0 -32C12 -23 14 -4 0 0Z" fill="var(--acc)"/></g><path d="M46 30H62M56 24L62 30L56 36" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><text x="86" y="31" font-size="16.500" font-weight="500" fill="var(--ink)">Not bend, heat on one side</text><text x="86" y="57" font-size="19" font-weight="700" fill="var(--acc)">Invar or aluminium</text></g>
-<path d="M24 384H366V426H24Z" fill="var(--acc)"/><text x="195" y="411" text-anchor="middle" font-size="18" font-weight="700" fill="var(--onacc)">No best metal. Only best for the job.</text><text class="mark" x="366" y="444" text-anchor="end">tengkimyen.com</text></svg>
-<p class="note">Start from the job. The metal comes last.</p>
+<p><strong>Try it:</strong> drag a liner into the chamber. Watch the clock.</p>
+<div class="m">
+<svg class="ch" id="ch" viewBox="0 0 390 260" role="img" aria-labelledby="res say"></svg>
+<div class="add" style="--at:30%" aria-hidden="true"><i class="p" id="tb"></i><u></u></div>
+<p class="lim" style="--at:30%">Goal 60 min</p>
+<div aria-live="polite"><p class="res bad" id="res"></p><p class="say" id="say"></p></div>
+<div class="tiles" id="tiles" role="group" aria-label="Liner materials. Drag one into the chamber, or tap it."></div>
+<p class="note" style="margin:10px 0 0">Time runs about 3,000 times faster here. Dots = water leaving the metal. Made-up minutes, except the 70 times.</p>
 </div>
+</section>
 
-<a class="next" href="systems-engineering.html"><span>Next question</span><b>Every module is good. Why is the picture shaky?</b></a>
+<section aria-labelledby="l">
+<h2 id="l">Why does bare aluminium win?</h2>
+<ul class="b">
+<li>Bare aluminium has no pores. Only a thin film of water sits on it</li>
+<li>So the new liner adds 2 minutes, not 140</li>
+<li>37 minutes is under the 60 goal, with 23 to spare</li>
+<li>It costs S$800. The bigger pump costs S$12,000 and still fails</li>
+<li>But bare aluminium scratches. Does that matter here? No. Nothing rubs it inside the chamber. A few scratches don't hurt</li>
+<li>A bonus: the beam leaves tiny bits of electricity on the anodised skin. They push the beam off course. Bare metal carries them away</li>
+<li>Keep the spare liner in a closed dry bag, so it goes in dry</li>
+<li>Stainless steel works too, but costs more and is heavy to lift every few weeks</li>
+<li>The skin was picked for the work table: hard, neat, scratch-proof. The liner lives in a vacuum</li>
+</ul>
+</section>
 
-<footer>All numbers and designs here are made-up teaching examples or public handbook values. They do not describe any employer's product. · <a href="index.html">More topics</a><p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to read and link. Please don't copy or republish without permission.</p></footer>
+<section aria-labelledby="p">
+<h2 id="p">How do we know it worked?</h2>
+<figure><svg id="test" viewBox="0 0 390 196" role="img" aria-label="5 clean-ups with each liner. Old anodised liner: 173 to 177 minutes. New bare aluminium liner: 36 to 38 minutes. Goal 60."></svg></figure>
+<ul class="b">
+<li>Do a real clean-up, then pump down. Time it. Do it 5 times with each liner</li>
+<li>Old anodised liner: 173 to 177 minutes, every time</li>
+<li>New bare liner: 36 to 38 minutes. All under 60</li>
+<li>Also check the leak test again: still no leak</li>
+<li>Made-up teaching numbers, like the rest of the page</li>
+</ul>
+</section>
+
+<section aria-labelledby="k">
+<h2 id="k">What to remember</h2>
+<p>Three words: where, count, swap.</p>
+<figure class="strip"><svg viewBox="0 0 390 560" role="img" aria-label="Picture strip in three parts. Where: the liner lives in a vacuum, after damp air. Count: walls 20 times 1 is 20, liner 2 times 70 is 140, the small part is the big number. Swap: a bare liner gives 2, total 37 minutes, under the 60 goal.">
+<rect width="390" height="560" fill="var(--sheet)"/>
+<text x="14" y="36" font-size="23" font-weight="700" fill="var(--ink)">Pick for where it lives.</text>
+<text x="14" y="57" font-size="15" font-weight="600" fill="var(--pink)">Sponge or plate? One holds water.</text>
+<circle cx="27" cy="88" r="14" fill="var(--ink)"/><text x="27" y="94" font-size="17" font-weight="700" fill="var(--bg)" text-anchor="middle">1</text>
+<text x="50" y="96" fill="var(--ink)" font-size="24" font-weight="700">Where<tspan dx="9" fill="var(--mute)" font-size="15.5" font-weight="600">Where does the part live?</tspan></text>
+<rect x="14" y="112" width="84" height="30" rx="15" fill="var(--pink)"/><text x="56" y="132" font-size="14" font-weight="700" fill="var(--onacc)" text-anchor="middle">Vacuum</text>
+<rect x="104" y="112" width="96" height="30" rx="15" fill="var(--pink)"/><text x="152" y="132" font-size="14" font-weight="700" fill="var(--onacc)" text-anchor="middle">Damp air</text>
+<rect x="206" y="112" width="56" height="30" rx="15" fill="var(--ink)"/><text x="234" y="132" font-size="14" font-weight="700" fill="var(--bg)" text-anchor="middle">Heat</text>
+<rect x="268" y="112" width="108" height="30" rx="15" fill="var(--ink)"/><text x="322" y="132" font-size="14" font-weight="700" fill="var(--bg)" text-anchor="middle">Rubbing</text>
+<text x="14" y="166" font-size="15" font-weight="700" fill="var(--pink)">Our liner: damp air, then a vacuum</text>
+<circle cx="27" cy="200" r="14" fill="var(--ink)"/><text x="27" y="206" font-size="17" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text>
+<text x="50" y="208" fill="var(--ink)" font-size="24" font-weight="700">Count<tspan dx="9" fill="var(--mute)" font-size="15.5" font-weight="600">Area × minutes per patch</tspan></text>
+<text x="14" y="244" font-size="15" font-weight="700" fill="var(--ink)">Walls 20 × 1</text><rect x="150" y="231" width="20" height="18" fill="var(--ink)"/><text x="176" y="245" font-size="15" font-weight="700" fill="var(--ink)">20</text>
+<text x="14" y="274" font-size="15" font-weight="700" fill="var(--pink)">Liner 2 × 70</text><rect x="150" y="261" width="140" height="18" fill="var(--pink)"/><text x="296" y="275" font-size="15" font-weight="700" fill="var(--pink)">140</text>
+<text x="14" y="304" font-size="15" font-weight="700" fill="var(--ink)">+ 15 for the air. The small part is the big one</text>
+<circle cx="27" cy="340" r="14" fill="var(--ink)"/><text x="27" y="346" font-size="17" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text>
+<text x="50" y="348" fill="var(--ink)" font-size="24" font-weight="700">Swap<tspan dx="9" fill="var(--mute)" font-size="15.5" font-weight="600">Change the big one, then check</tspan></text>
+<text x="14" y="386" font-size="15" font-weight="700" fill="var(--ink)">Old liner</text><rect x="110" y="373" width="175" height="20" fill="var(--pink)"/><text x="292" y="388" font-size="15" font-weight="700" fill="var(--pink)">175 min ✗</text>
+<text x="14" y="418" font-size="15" font-weight="700" fill="var(--ink)">Bare liner</text><rect x="110" y="405" width="37" height="20" fill="var(--ink)"/><text x="180" y="420" font-size="15" font-weight="700" fill="var(--ink)">37 min ✓</text>
+<path d="M170 362V436" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="5 4"/><text x="170" y="452" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Goal 60</text>
+<text x="14" y="488" font-size="15.5" font-weight="700" fill="var(--ink)">15 + 20 + 2 = 37. S$800, not S$12,000</text>
+<text x="14" y="512" font-size="15" font-weight="600" fill="var(--ink)">Then check: can it scratch? Here nothing rubs it</text>
+<text x="14" y="548" font-size="12" font-weight="500" fill="var(--mute)">Made up, except the 70 times</text>
+<text class="mark" x="382" y="548" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li><strong>Where:</strong> list everywhere the part lives, not just the work table. Vacuum, heat, damp, rubbing, cleaning</li>
+<li><strong>Count:</strong> for each material, multiply its area by what each patch adds. Add everything else too, like the air. A small part can be the big number</li>
+<li><strong>Swap:</strong> change the material that is the big number. Then check what the new one is bad at, and whether that matters here</li>
+</ul>
+<p>The same 3 words work for other problems:</p>
+<ul class="b">
+<li><strong>A camera lens goes mouldy in a dry cabinet.</strong> The cabinet is dry. A cotton pouch inside keeps holding damp</li>
+<li><strong>A wooden spoon cracks.</strong> It was fine in the drawer. It lives in the dishwasher</li>
+<li><strong>A bike chain rusts in a week.</strong> Fine in the shop. It lives by the sea</li>
+</ul>
+</section>
+
+<section aria-labelledby="e">
+<h2 id="e">For engineers: the numbers</h2>
+<ul class="spec" aria-label="The spec">
+<li class="h">The spec: aim and result</li>
+<li><b>Job</b>Empty the chamber after each clean-up, so work can restart</li>
+<li><b>Goal</b>Under 60 minutes</li>
+<li><b>Start</b>175 minutes. No leak</li>
+<li><b>Cause</b>Water held in the pores of the anodised liner</li>
+<li><b>Fix</b>A bare aluminium liner</li>
+<li><b>Result</b>37 minutes. 5 of 5 tests under 60</li>
+<li><b>Cost</b>S$800</li>
+<li class="n">All numbers made up, except anodised giving off about 70 times more gas than bare aluminium after 10 hours in a vacuum (rounded from 71)</li>
+</ul>
+<h3>Where 175 comes from</h3>
+<ul class="b">
+<li>A simple model: the time a chamber takes is about the air time plus the total water load. The water mostly comes off the surfaces</li>
+<li>Water load = area × how fast each patch gives off gas. Per patch: bare 1, anodised 70</li>
+<li>Air: 15. Walls: 20 × 1 = 20. Liner: 2 × 70 = 140. Total: 15 + 20 + 140 = 175</li>
+<li>Liner share of the water: 140 ÷ 160 = 7 in 8. Share of the area: 2 ÷ 22 = about 1 in 11</li>
+<li>Why time follows the water: water comes off surfaces slower and slower, about 1 ÷ time. So the time to reach the working vacuum grows with the total water ÷ the pump speed</li>
+<li>The 70 is the 10-hour value. After 1 hour the same test gives about 40. With 40: 15 + 20 + 2 × 40 = 115. Still over 60</li>
+</ul>
+<h3>Every fix, in numbers</h3>
+<ul class="b">
+<li>Bigger pump, twice as fast: everything halves. 175 ÷ 2 = 87.5, about 88 ✗</li>
+<li>Dry gas when open: skin soaks a fifth less, 70 to 56 (made up). 15 + 20 + 112 = 147 ✗</li>
+<li>Sealed skin: half, 70 to 35 (made up, and results vary: sealing may help less). 15 + 20 + 70 = 105 ✗</li>
+<li>Cold trap: catches water fast, about 55 minutes (made up) ✓, but about 30 times the price of the liner</li>
+<li>Open for less time: helps little. Surfaces soak up most of their water in the first minutes</li>
+<li>Stainless liner: about 1 per patch. 15 + 20 + 2 = 37 ✓, S$1,900. Steel is about 3 times as heavy as aluminium</li>
+<li>Bare aluminium liner: 15 + 20 + 2 = 37 ✓, S$800. Room left: 60 − 37 = 23</li>
+<li>Bake: works on the water, but adds about 4 hours of heating and cooling per clean-up ✗</li>
+</ul>
+<h3>When a bare liner is not enough</h3>
+<ul class="b">
+<li><strong>Plasma or harsh gases inside:</strong> bare aluminium can be eaten away. Those chambers need a special coating, chosen for that</li>
+<li><strong>Other soft parts:</strong> plastic seals, cables and glue also give off gas. Count them the same way</li>
+<li><strong>Very high vacuum needed (almost no gas left):</strong> then hydrogen inside the metal matters, not just water. Steel may need baking first</li>
+<li><strong>Fingerprints:</strong> skin oil gives off gas too. Always wear gloves</li>
+</ul>
+<p><span class="note">All minutes, patches and prices are made up. S$ = Singapore dollars. Real pump-down curves are not straight sums; this is a teaching model.</span></p>
+</section>
+
+<section aria-labelledby="g">
+<h2 id="g">The real names</h2>
+<ul class="b">
+<li><strong>Material selection:</strong> choosing a material for what the part must do, where it lives</li>
+<li><strong>Vacuum chamber:</strong> the closed box the air is pumped out of</li>
+<li><strong>Pump-down time:</strong> how long it takes to reach the working vacuum</li>
+<li><strong>Outgassing:</strong> gas slowly given off by a material in a vacuum. Here, mostly water</li>
+<li><strong>Gas load:</strong> the total gas the pump must remove. Area × outgassing rate, added up</li>
+<li><strong>Anodising:</strong> growing a hard oxide skin on aluminium. The skin is porous</li>
+<li><strong>Sealing:</strong> a hot-water step that swells the pores shut</li>
+<li><strong>Bake-out:</strong> heating a chamber to drive gas out faster</li>
+<li><strong>Venting with dry nitrogen:</strong> filling an opened chamber with dry gas instead of room air</li>
+<li><strong>Liner (shield):</strong> a swappable inner part that keeps the walls clean</li>
+</ul>
+</section>
+
+<section aria-labelledby="f">
+<h2 id="f">Where the facts come from</h2>
+<ul class="b">
+<li><a href="https://www.mtm-inc.com/aluminum-anodizing-and-vacuum-chambers.html">Anodised aluminium gives off about 71 times more gas than bare aluminium: MTM</a></li>
+<li><a href="https://arxiv.org/pdf/2610.24262">Gas from aluminium in air-exposed chambers is mostly water: arXiv</a></li>
+<li><a href="https://www.nist.gov/publications/outgassing-rate-comparison-seven-geometrically-similar-vacuum-chambers-different">The material choice sets how much gas comes out: NIST</a></li>
+<li><a href="https://www.finishing.com/335/03.shtml">Porous anodising soaks up moisture; sealing swells the pores shut: finishing.com</a></li>
+</ul>
+</section>
+
+<a class="next" href="https://tengkimyen.com/notes/systems-engineering.html"><span>Next question</span><b>Every part passed its test. Why are the photos blurry?</b></a>
+<p><a href="https://tengkimyen.com/">See my portfolio</a></p>
+<footer>All numbers and designs here are made-up teaching examples, or public lab values. They do not describe any employer's product. · <a href="https://tengkimyen.com/notes/index.html">More topics</a><p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to read and link. Please don't copy or republish without permission.</p></footer>
 </div>
 <script src="notes.js"></script>
-<script src="puzzles.js"></script>
+<script>
+{
+/* Magnifier: drag the lens along the metal. Left half bare, right half anodised. Inside the lens: the same strip, 3 times bigger */
+const sv=document.getElementById("lens"),say=document.getElementById("lsay"),Y=170,R=58,Z=3,MID=195;
+let cx=270,drag=false;
+let world=`<rect x="14" y="${Y}" width="362" height="44" class="ta"/>`;
+for(let x=16;x<MID;x+=5)world+=`<circle cx="${x}" cy="${Y-1.2}" r="1.1" fill="var(--pink)"/>`;
+world+=`<rect x="${MID}" y="${Y-14}" width="${376-MID}" height="14" style="fill:light-dark(#7f8b94,#8d9aa4)"/>`;
+for(let x=MID+2;x<374;x+=4.5){world+=`<rect x="${x}" y="${Y-13}" width="2.2" height="12.5" fill="var(--bg)"/>`;for(let y=Y-1.6;y>Y-12.5;y-=1.7)world+=`<circle cx="${x+1.1}" cy="${y}" r=".75" fill="var(--pink)"/>`}
+const draw=()=>{
+  const bare=cx<MID;
+  sv.innerHTML=`<defs><clipPath id="lc"><circle cx="${cx}" cy="${Y-6}" r="${R}"/></clipPath></defs>
+<text x="14" y="26" font-size="15" font-weight="700" fill="var(--ink)">Bare aluminium</text><text x="376" y="26" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="end">Anodised aluminium</text>
+<path d="M${MID} 34V${Y+44}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="14" y="${Y}" width="362" height="44" class="ta o"/><rect x="${MID}" y="${Y-4}" width="${376-MID}" height="4" style="fill:light-dark(#7f8b94,#8d9aa4)"/>
+<g class="hd" tabindex="0" role="slider" aria-label="Magnifier position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round((cx-14)/3.62)}" aria-valuetext="${bare?"Over bare aluminium":"Over anodised aluminium"}">
+<circle cx="${cx}" cy="${Y-6}" r="${R}" fill="var(--bg)"/>
+<g clip-path="url(#lc)"><g transform="translate(${cx} ${Y-6}) scale(${Z}) translate(${-cx} ${-(Y-6)})">${world}</g></g>
+<circle class="ring" cx="${cx}" cy="${Y-6}" r="${R}" fill="none" stroke="var(--ink)" stroke-width="4"/>
+<path d="M${cx+40} ${Y+36}l22 22" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/></g>
+<text x="14" y="260" font-size="13" font-weight="600" fill="var(--mute)">Orange dots = water. Drawn bigger</text><text class="mark" x="382" y="260" text-anchor="end">tengkimyen.com</text>`;
+  say.textContent=bare?"Bare metal: smooth. Only a thin film of water sits on top. 1 patch holds a little.":"Anodised skin: full of tiny cups, each filled with water. 1 patch holds about 70 times more.";
+  sv.querySelector(".hd").addEventListener("keydown",e=>{const k={ArrowRight:20,ArrowLeft:-20}[e.key];if(k){e.preventDefault();cx=Math.max(70,Math.min(320,cx+k));draw();sv.querySelector(".hd").focus()}});
+};
+const px=e=>{const r=sv.getBoundingClientRect();return(e.clientX-r.left)*390/r.width};
+sv.addEventListener("pointerdown",e=>{const r=sv.getBoundingClientRect(),y=(e.clientY-r.top)*390/r.width;if(Math.hypot(px(e)-cx,y-(Y-6))<R+20){drag=true;sv.setPointerCapture(e.pointerId);sv.style.touchAction="none"}});
+sv.addEventListener("pointermove",e=>{if(drag){cx=Math.max(70,Math.min(320,px(e)));draw()}});
+const up=()=>{drag=false;sv.style.touchAction=""};sv.addEventListener("pointerup",up);sv.addEventListener("pointercancel",up);
+draw();
+}
+{
+/* Chamber: drag a liner in. Time = 15 air + 20 walls + 2 patches × liner rate. Time-lapse: 20 ms per minute */
+const sv=document.getElementById("ch"),tb=document.getElementById("tb"),res=document.getElementById("res"),say=document.getElementById("say"),host=document.getElementById("tiles");
+const calm=matchMedia("(prefers-reduced-motion: reduce)");
+const M=[
+ {n:"Anodised",s:"Old liner",c:"light-dark(#7f8b94,#8d9aa4)",r:70,p:0,t:"The skin keeps giving off water. The pump can't keep up."},
+ {n:"Sealed anodised",s:"S$150",c:"light-dark(#a3adb5,#9aa6af)",r:35,p:150,t:"Half the water. Still over the goal."},
+ {n:"Stainless steel",s:"S$1,900, heavy",c:"light-dark(#d3d8dc,#c3c9ce)",r:1,p:1900,t:"Works. But it costs more, and it is heavy to lift."},
+ {n:"Bare aluminium",s:"S$800",c:"light-dark(#eef1f3,#e4e9ec)",r:1,p:800,t:"Works, for S$800. Nothing rubs it, so scratches don't matter."}];
+let cur=0,t=0,raf=0,dots=[];
+const total=m=>15+20+2*m.r;
+const wall=`<rect x="40" y="34" width="250" height="176" rx="6" class="ta o"/><rect x="54" y="48" width="222" height="148" rx="3" fill="var(--bg)"/>
+<rect x="150" y="210" width="30" height="16" class="ta o"/><rect x="128" y="226" width="74" height="26" rx="4" fill="var(--ink)"/><text x="165" y="244" font-size="14" font-weight="700" fill="var(--bg)" text-anchor="middle">Pump</text>
+<rect x="134" y="158" width="62" height="30" class="tb o"/><rect x="128" y="151" width="74" height="7" rx="2" class="wf o"/>`;
+const draw=()=>{
+  const m=M[cur],T=total(m),min=Math.round(t*T);
+  let s=wall+`<path d="M62 54H268V190H62Z" fill="none" stroke="var(--ink)" stroke-width="12" stroke-linejoin="round"/><path d="M62 54H268V190H62Z" fill="none" style="stroke:${m.c}" stroke-width="8" stroke-linejoin="round"/><path d="M62 54H268V190H62Z" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="${m.r>1?"0":"3 5"}" opacity=".5"/>`;
+  dots.forEach(d=>s+=`<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="2.6" fill="${d.l?"var(--pink)":"var(--mid)"}"/>`);
+  s+=`<text x="18" y="24" font-size="15" font-weight="700" fill="var(--ink)">Liner: ${m.n}</text>
+<text x="310" y="74" font-size="14" font-weight="600" fill="var(--mute)">Clock</text><text x="310" y="104" font-size="30" font-weight="700" fill="var(--ink)">${min}</text><text x="310" y="124" font-size="14" font-weight="600" fill="var(--mute)">minutes</text>
+<text x="306" y="168" font-size="13" font-weight="600" fill="var(--mute)">Drop a new</text><text x="306" y="184" font-size="13" font-weight="600" fill="var(--mute)">liner here</text>
+<text class="mark" x="382" y="254" text-anchor="end">tengkimyen.com</text>`;
+  sv.innerHTML=s;tb.style.width=Math.min(100,min/200*100)+"%";tb.textContent=min>=12?min:"";
+  if(t>=1){const ok=T<60;res.textContent=(ok?"✓ Ready after ":"✗ Ready after ")+T+" minutes";res.className="res"+(ok?"":" bad");say.textContent=`15 air + 20 walls + 2 × ${m.r} liner = ${T}. `+m.t}
+  else{res.textContent="Pumping…";res.className="res";say.textContent=""}
+};
+const spawn=m=>{const k=m.r>1?.9:.12,a=Math.random();if(Math.random()<k*(1-t)){const side=Math.floor(Math.random()*3),p=Math.random();dots.push({l:true,x:side===0?66:side===1?264:66+p*198,y:side===2?58:58+p*126})}
+  if(Math.random()<.12*(1-t))dots.push({l:false,x:56+Math.random()*218,y:50+Math.random()*4})};
+const run=()=>{cancelAnimationFrame(raf);t=0;dots=[];const m=M[cur],T=total(m),dur=T*20;
+  if(calm.matches){t=1;draw();return}
+  let t0=0;const f=now=>{t0=t0||now;t=Math.min(1,(now-t0)/dur);spawn(m);dots.forEach(d=>{d.x+=(165-d.x)*.06;d.y+=(206-d.y)*.06});dots=dots.filter(d=>d.y<200);draw();if(t<1||dots.length)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+const pick=i=>{cur=i;[...host.children].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));run()};
+host.innerHTML=M.map(m=>`<button type="button" class="tile" aria-pressed="false"><i style="background:${m.c}"></i>${m.n}<small>${m.s}</small></button>`).join("");
+[...host.children].forEach((b,i)=>{
+  let g=null,x0=0,y0=0;
+  b.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;b.setPointerCapture(e.pointerId)});
+  b.addEventListener("pointermove",e=>{if(!b.hasPointerCapture(e.pointerId))return;if(!g&&Math.hypot(e.clientX-x0,e.clientY-y0)>8){g=document.createElement("div");g.className="ghost";g.style.background=M[i].c;document.body.append(g)}
+    if(g){g.style.left=e.clientX+"px";g.style.top=e.clientY+"px";const r=sv.getBoundingClientRect();sv.classList.toggle("over",e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)}});
+  b.addEventListener("pointerup",e=>{const r=sv.getBoundingClientRect(),inside=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;
+    if(g){g.remove();g=null;sv.classList.remove("over");if(inside)pick(i)}else pick(i)});
+  b.addEventListener("pointercancel",()=>{if(g){g.remove();g=null}sv.classList.remove("over")});
+  b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(i)}});
+  b.addEventListener("click",e=>{if(e.detail===0)pick(i)});
+});
+host.children[0].setAttribute("aria-pressed","true");t=1;draw();
+}
+{
+/* Test: 5 pump-downs each, dots on a 0 to 200 minute line */
+const sv=document.getElementById("test"),X=v=>24+v*1.7,A=[174,176,175,177,173],B=[36,37,38,36,37];let s="";
+const row=(y,name,v,c,lab)=>{s+=`<text x="14" y="${y-22}" font-size="16" font-weight="700" fill="var(--ink)">${name}</text><text x="376" y="${y-22}" font-size="15" font-weight="700" fill="${c}" text-anchor="end">${lab}</text><path d="M24 ${y}H366" stroke="var(--mute)" stroke-width="1.5"/>`;
+  v.forEach((m,i)=>s+=`<circle cx="${X(m)}" cy="${y-8+i*4}" r="5" fill="${c}" stroke="var(--bg)" stroke-width="1.2"/>`)};
+row(58,"Old anodised liner",A,"var(--pink)","173 to 177 ✗");row(128,"New bare liner",B,"var(--ink)","36 to 38 ✓");
+s+=`<path d="M${X(60)} 44V72M${X(60)} 114V150" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 4"/><text x="${X(60)}" y="168" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">Goal 60</text>
+<text x="${X(0)}" y="168" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">0</text><text x="${X(200)}" y="168" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">200</text>
+<text x="14" y="190" font-size="13" font-weight="600" fill="var(--mute)">Each dot = 1 clean-up. Minutes →</text><text class="mark" x="382" y="190" text-anchor="end">tengkimyen.com</text>`;
+sv.innerHTML=s;
+}
+</script>
 </body>
 </html>
