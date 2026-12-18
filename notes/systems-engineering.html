@@ -3,250 +3,230 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What is systems engineering, simply?</title>
-<meta name="description" content="How many parts become one working machine: requirements, interfaces, error budgets and the V-model, explained simply.">
+<title>Machine Vision Vibration Blur: Good Modules, Blurry Picture</title>
+<meta name="claude:search" content="A plain-words systems engineering story. It starts with a question: the camera and the moving table both passed their tests, so why are the photos blurry? A chip with a 100 nm scratch, why the lamp was on 10 ms, why only the width smears, the fixes compared, and why a brighter 2 ms flash wins. Numbers at the end for engineers.">
+<meta name="description" content="A plain-words systems engineering story: a camera and a moving table both passed, but together the photos blur. Why the lamp was on 10 ms, why a brighter 2 ms flash wins.">
 <link rel="canonical" href="https://tengkimyen.com/notes/systems-engineering.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Teng Kim Yen">
-<meta property="og:title" content="What is systems engineering, simply?">
-<meta property="og:description" content="How many parts become one working machine: requirements, interfaces, error budgets and the V-model, explained simply.">
+<meta property="og:title" content="Every part passed its test. Why are the photos blurry?">
+<meta property="og:description" content="A plain-words systems engineering story: a camera and a moving table both passed, but together the photos blur. Why the lamp was on 10 ms, why a brighter 2 ms flash wins.">
 <meta property="og:url" content="https://tengkimyen.com/notes/systems-engineering.html">
 <meta property="og:image" content="https://tengkimyen.com/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cutaway drawing of a simple wafer inspection machine">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What is systems engineering, simply?", "description": "How many parts become one working machine: requirements, interfaces, error budgets and the V-model, explained simply.", "url": "https://tengkimyen.com/notes/systems-engineering.html", "mainEntityOfPage": "https://tengkimyen.com/notes/systems-engineering.html", "image": "https://tengkimyen.com/share.png", "datePublished": "2026-12-14", "dateModified": "2026-12-15", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://tengkimyen.com/#person", "name": "Teng Kim Yen", "url": "https://tengkimyen.com/", "jobTitle": "Senior Mechanical Design Engineer", "address": {"@type": "PostalAddress", "addressCountry": "SG"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Every part passed its test. Why are the photos blurry?", "description": "A plain-words systems engineering story: a camera and a moving table both passed, but together the photos blur. Why the lamp was on 10 ms, why a brighter 2 ms flash wins.", "url": "https://tengkimyen.com/notes/systems-engineering.html", "mainEntityOfPage": "https://tengkimyen.com/notes/systems-engineering.html", "image": "https://tengkimyen.com/share.png", "datePublished": "2026-12-14", "dateModified": "2026-12-17", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://tengkimyen.com/#person", "name": "Teng Kim Yen", "url": "https://tengkimyen.com/", "jobTitle": "Senior Mechanical Design Engineer", "address": {"@type": "PostalAddress", "addressCountry": "SG"}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="note.css">
 <script>try{const t=localStorage.getItem('notes-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<style>
-.bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
-.bx.hot{fill:var(--ink);stroke:var(--ink)}
-.tx{fill:var(--ink);font:500 13.5px Barlow,system-ui,sans-serif}
-.tx.inv{fill:var(--bg);font-weight:600}
-.tx.s{font-size:12.5px;fill:var(--mute)}
-.tx.p{fill:var(--pink);font-weight:600}
-.ln{stroke:var(--ink);stroke-width:1.6;fill:none}
-.ck{stroke:var(--pink);stroke-width:1.6;stroke-dasharray:4 4;fill:none}
-.ln.p{stroke:var(--pink);stroke-width:2.4}
-</style>
 </head>
 <body>
 <div class="wrap">
-<nav class="top" aria-label="Site"><a href="index.html">All notes</a><a href="https://tengkimyen.com/">Portfolio</a><button type="button" class="mode" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4A7 7 0 0 0 20 14.500Z"/></svg></button></nav>
-
+<nav class="top" aria-label="Site"><a href="https://tengkimyen.com/notes/index.html">All notes</a><a href="https://tengkimyen.com/">Portfolio</a><button type="button" class="mode" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4A7 7 0 0 0 20 14.5Z"/></svg></button></nav>
 <header class="hero">
-<h1>Every module is good. Why is the picture shaky? <span class="sub">Systems engineering, explained simply</span></h1>
-<div class="puzzle" data-puzzle="shake"><noscript>This model needs JavaScript.</noscript></div>
-<p class="note">Simplified, and movement is drawn much bigger than real. Here the stage measures its position from the camera's frame. In many real machines the camera side sits on the soft springs, and the stage pushes against a separate frame on the floor.</p>
-<p class="lede">How many parts become one machine that actually works. Simple version first, then the expert version.</p>
+<h1>Every part passed its test. Why are the photos blurry? <span class="sub">A systems engineering story, in plain words</span></h1>
+<p class="lede"><strong>The camera passed its test. The moving table passed its test. Put them in one machine, and the photos come out blurry. Why?</strong></p>
+
 </header>
 
-<section class="kid" aria-labelledby="k">
-<h2 id="k">The simple version</h2>
+<section aria-labelledby="d">
+<h2 id="d">What does this machine do?</h2>
+<figure><svg viewBox="0 0 390 236" role="img" aria-label="A camera above one chip. The chip has a scratch. Zoomed in, the scratch is 100 nanometres wide."><defs><clipPath id="zc"><circle cx="290" cy="112" r="61"/></clipPath></defs><rect x="42" y="60" width="36" height="24" fill="var(--ink)" rx="3"/><path d="M52 84l-4 14h24l-4-14" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="60" y="46" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">Camera</text><path d="M60 102v10" fill="none" stroke="#f2b33d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><rect x="30" y="118" width="60" height="60" fill="#6f8796" rx="4"/><path d="M50 118v60M30 138h60" fill="none" stroke="#8aa1af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M70 118v60M30 158h60" fill="none" stroke="#8aa1af" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M64 126L60 170" fill="none" stroke="#0d1720" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text x="60" y="198" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">One chip</text><circle cx="290" cy="112" r="62" fill="#dfe6ec" stroke="var(--ink)" stroke-width="2.5"/><rect x="265" y="46" width="50" height="132" fill="#14202b" clip-path="url(#zc)"/><path d="M265 112h50M265 106v12M315 106v12" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><text x="290" y="198" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">Zoom: the scratch</text><text x="290" y="218" font-size="15" font-weight="700" fill="var(--pink)" text-anchor="middle">100 nm wide</text><path d="M66 140L226 118" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><text class="mark" x="382" y="229" text-anchor="end">tengkimyen.com</text></svg></figure>
 <ul class="b">
-<li>In the model, the stage is good and the camera is good. But they share one frame, so the moving stage shakes the camera</li>
-<li>Each part is fine. The way they join is the problem</li>
-<li>Now four friends build one LEGO car together</li>
-<li>One builds the wheels, one the body, one the motor, one the remote</li>
-<li>Nobody checks the joins, so the wheels don't fit the body</li>
-<li>A systems engineer is the friend who:
-<ul class="b">
-<li>first asks "what must the car do?"</li>
-<li>agrees how the parts join</li>
-<li>tests the whole car, not just each part</li>
-</ul></li>
-</ul>
-<p><strong>Systems engineering = making the whole thing work, not just each part.</strong></p>
-</section>
-
-<section aria-labelledby="pm">
-<h2 id="pm">Why it matters in a clean, precise machine</h2>
-<ul class="b">
-<li>Clean air, heat, motion, optics and control all share one small space</li>
-<li>A fan that cools one part can blow dust onto another</li>
-<li>A motor that moves one part can shake the camera beside it</li>
-<li>The controller (often a PLC) must know when each part is safe to move</li>
+<li>Chips are made on a thin round plate, called a wafer</li>
+<li>This machine looks for scratches on the chips</li>
+<li>A camera takes a photo of each scratch</li>
+<li>Then software measures the scratch in the photo: how wide it is</li>
+<li>So the photo must be sharp. A fuzzy edge gives a wrong width</li>
+<li>A table moves the wafer under the camera, one spot at a time</li>
+<li>At each spot: the table moves, stops, a lamp flashes, the camera takes the photo</li>
+<li>nm = nanometre, a very tiny length. A hair is about 80,000 nm wide</li>
 </ul>
 </section>
-
-<section aria-labelledby="five">
-<h2 id="five">The 5 big ideas</h2>
-<ol class="b">
-<li><strong>Requirements:</strong> what it must do, as numbers you can test. Not "fast", but "≥ 100 wafers per hour" (made-up number)</li>
-<li><strong>Architecture:</strong> split the machine into parts, with one owner per part</li>
-<li><strong>Interfaces:</strong> how the parts touch: force, heat, signals, space, timing</li>
-<li><strong>Budgets:</strong> one big number (accuracy, time, heat) shared out across the parts</li>
-<li><strong>Verification and validation:</strong> did we build it right, and did we build the right thing?</li>
-</ol>
-</section>
-
-<section aria-labelledby="v">
-<h2 id="v">The V-model: plan down, check up</h2>
+<section aria-labelledby="t">
+<h2 id="t">Why was the lamp on for 10 ms?</h2>
 <ul class="b">
-<li>Left side: break the need into smaller and smaller pieces</li>
-<li>Bottom: build the parts</li>
-<li>Right side: test bigger and bigger pieces</li>
-<li>Each step on the left is checked by the step across from it</li>
-</ul>
-<figure>
-<svg viewBox="0 0 400 324" role="img" aria-label="V-model: customer need, system requirements, architecture and part design go down the left; parts are built at the bottom; part test, integration test, system verification and validation go up the right, each checking the step opposite.">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<g style="color:var(--ink)">
-<path class="ln" marker-end="url(#ah)" d="M78 54L92 74M92 114L106 134M106 174L120 194M120 234L168 262"/>
-<path class="ln" marker-end="url(#ah)" d="M232 262L280 236M280 196L294 176M294 136L308 116M308 76L322 56"/>
-</g>
-<path class="ck" d="M148 35H252M162 95H238M176 155H224M190 215H210"/>
-<text class="tx s" x="200" y="29" text-anchor="middle">checked by</text>
-<text class="tx s" x="200" y="89" text-anchor="middle">checked by</text>
-<rect class="bx hot" x="8" y="16" width="140" height="38" rx="8"/><text class="tx inv" x="78" y="40" text-anchor="middle">Customer need</text>
-<rect class="bx" x="22" y="76" width="140" height="38" rx="8"/><text class="tx" x="92" y="100" text-anchor="middle">System requirements</text>
-<rect class="bx" x="36" y="136" width="140" height="38" rx="8"/><text class="tx" x="106" y="160" text-anchor="middle">Architecture</text>
-<rect class="bx" x="50" y="196" width="140" height="38" rx="8"/><text class="tx" x="120" y="220" text-anchor="middle">Part design</text>
-<rect class="bx hot" x="252" y="16" width="140" height="38" rx="8"/><text class="tx inv" x="322" y="40" text-anchor="middle">Validation</text>
-<rect class="bx" x="238" y="76" width="140" height="38" rx="8"/><text class="tx" x="308" y="100" text-anchor="middle">System verification</text>
-<rect class="bx" x="224" y="136" width="140" height="38" rx="8"/><text class="tx" x="294" y="160" text-anchor="middle">Integration test</text>
-<rect class="bx" x="210" y="196" width="140" height="38" rx="8"/><text class="tx" x="280" y="220" text-anchor="middle">Part test</text>
-<rect class="bx" x="130" y="262" width="140" height="38" rx="8"/><text class="tx" x="200" y="286" text-anchor="middle">Build the parts</text>
-<text class="mark" x="398" y="319" text-anchor="end">tengkimyen.com</text></svg>
-<figcaption>Verification checks against the spec. Validation checks against what the customer really needed.</figcaption>
-</figure>
-</section>
-
-<section aria-labelledby="i">
-<h2 id="i">Interfaces: where machines really break</h2>
-<ul class="b">
-<li>Each owner tests their own part, and it passes</li>
-<li>Then the parts meet, and the problems start</li>
-<li>Example: a stage motor runs warm near a camera bridge. The bridge grows, so the image shifts</li>
-<li>Fix: list every join in an <strong>interface control document (ICD)</strong>, with one owner for each join</li>
-</ul>
-<figure>
-<svg viewBox="0 0 400 264" role="img" aria-label="Four modules: wafer stage, wafer robot, camera bridge and machine frame, joined by interfaces labelled handover, heat, vibration, alignment and cables. The heat link is highlighted.">
-<path class="ln" d="M160 42H240M310 64V180M160 202H240M160 64L240 180"/>
-<path class="ln p" d="M90 64V180"/>
-<rect class="bx hot" x="20" y="20" width="140" height="44" rx="8"/><text class="tx inv" x="90" y="47" text-anchor="middle">Wafer stage</text>
-<rect class="bx" x="240" y="20" width="140" height="44" rx="8"/><text class="tx" x="310" y="47" text-anchor="middle">Wafer robot</text>
-<rect class="bx" x="20" y="180" width="140" height="44" rx="8"/><text class="tx" x="90" y="207" text-anchor="middle">Camera bridge</text>
-<rect class="bx" x="240" y="180" width="140" height="44" rx="8"/><text class="tx" x="310" y="207" text-anchor="middle">Machine frame</text>
-<text class="tx s" x="200" y="34" text-anchor="middle">handover</text>
-<text class="tx p" x="100" y="126">heat</text>
-<text class="tx s" x="300" y="126" text-anchor="end">vibration</text>
-<text class="tx s" x="200" y="194" text-anchor="middle">alignment</text>
-<text class="tx s" x="214" y="118" text-anchor="middle">cables</text>
-<text class="mark" x="398" y="259" text-anchor="end">tengkimyen.com</text></svg>
-<figcaption>Made-up example. Each line is a join that needs an owner and a number.</figcaption>
-</figure>
-</section>
-
-<section aria-labelledby="bud">
-<h2 id="bud">Budgets: share one number fairly</h2>
-<ul class="b">
-<li>Made-up example: the customer wants each spot on the wafer found within ±10 µm</li>
-<li>No single part gets all 10 µm. Each part gets a slice</li>
-<li>How you add the slices matters a lot</li>
-</ul>
-<figure>
-<svg viewBox="0 0 400 194" role="img" aria-label="Error budget tree: position accuracy plus or minus 10 micrometres split into stage motion 4, camera 5, thermal drift 3 and vibration 6 micrometres.">
-<path class="ln" d="M200 56V88M50 88H350M50 88V118M150 88V118M250 88V118M350 88V118"/>
-<rect class="bx hot" x="110" y="10" width="180" height="46" rx="8"/>
-<text class="tx inv" x="200" y="30" text-anchor="middle">Position accuracy</text><text class="tx inv" x="200" y="47" text-anchor="middle">±10 µm</text>
-<rect class="bx" x="6" y="118" width="88" height="50" rx="8"/><text class="tx" x="50" y="139" text-anchor="middle">Stage</text><text class="tx" x="50" y="157" text-anchor="middle">±4 µm</text>
-<rect class="bx" x="106" y="118" width="88" height="50" rx="8"/><text class="tx" x="150" y="139" text-anchor="middle">Camera</text><text class="tx" x="150" y="157" text-anchor="middle">±5 µm</text>
-<rect class="bx" x="206" y="118" width="88" height="50" rx="8"/><text class="tx" x="250" y="139" text-anchor="middle">Thermal</text><text class="tx" x="250" y="157" text-anchor="middle">±3 µm</text>
-<rect class="bx" x="306" y="118" width="88" height="50" rx="8"/><text class="tx" x="350" y="139" text-anchor="middle">Vibration</text><text class="tx" x="350" y="157" text-anchor="middle">±6 µm</text>
-<text class="mark" x="398" y="189" text-anchor="end">tengkimyen.com</text></svg>
-<figcaption>Made-up numbers.</figcaption>
-</figure>
-<div class="eq">Worst case:  4 + 5 + 3 + 6           = 18 µm  ✗ over 10
-RSS:         √(4² + 5² + 3² + 6²)  = 9.3 µm ✓ under 10</div>
-<ul class="b">
-<li><strong>Worst case</strong> assumes every error is at its limit, in the same direction, at the same time</li>
-<li><strong>RSS</strong> assumes errors are random and partly cancel. It's more realistic, but only if the errors really are independent</li>
-<li>Same maths as a tolerance stack-up. <a href="tolerance-stack-up.html">See the worked example →</a></li>
+<li>It's dark inside the machine. The lamp is the only light</li>
+<li>The camera sees only while the lamp is on</li>
+<li>A photo needs enough light, or it comes out too dark</li>
+<li>A normal lamp is quite dim. So it must stay on longer: 10 ms</li>
+<li>ms = millisecond. Cut 1 second into 1,000 slices. One slice is 1 ms</li>
+<li>Like a phone in a dark room: it keeps the shutter open longer to collect light</li>
+<li>The camera was tested alone, on a still table. Nothing moved, so 10 ms was fine. It passed</li>
 </ul>
 </section>
-
-<section aria-labelledby="tr">
-<h2 id="tr">Trade studies: choose with numbers, not feelings</h2>
-<ul class="b">
-<li>Choice: what material for a camera bracket near a heater?</li>
-<li>Score each option 1 to 5 on what matters, then weight it</li>
-<li>Weights: thermal stability 40%, cost 30%, stiffness 30%</li>
-<li>Scores in that order: aluminium 2, 5, 3. Steel 3, 3, 5. Invar 5, 1, 4</li>
+<section aria-labelledby="w">
+<h2 id="w">What went wrong?</h2>
+<ul class="tri">
+<li><svg viewBox="0 0 132 104" aria-hidden="true"><rect class="ta o" x="14" y="58" width="104" height="14"/><rect class="tb o" x="38" y="42" width="56" height="16"/><rect class="wf o" x="34" y="36" width="64" height="6"/><path d="M44 24h44M81 18l7 6-7 6M51 18l-7 6 7 6" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><text class="mark" x="126" y="100" text-anchor="end">tengkimyen.com</text></svg><div><b>Table alone</b><p>It moves the wafer and stops in the right place. Passed.</p></div></li>
+<li><svg viewBox="0 0 132 104" aria-hidden="true"><rect class="tb o" x="50" y="12" width="30" height="28" rx="3"/><rect class="ta o" x="57" y="40" width="16" height="10"/><rect class="wf o" x="30" y="70" width="70" height="6"/><path d="M65 54v12" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text class="mark" x="126" y="100" text-anchor="end">tengkimyen.com</text></svg><div><b>Camera alone</b><p>It took sharp photos of a wafer that sat still. Passed.</p></div></li>
+<li><svg viewBox="0 0 132 104" aria-hidden="true"><rect class="ta o" x="14" y="68" width="104" height="12"/><path class="ta o" d="M22 68V16H98V28H34V68z"/><rect class="tb o" x="76" y="28" width="20" height="18"/><rect class="tb o" x="56" y="56" width="44" height="12"/><path d="M108 22q8 12 0 24M116 16q12 18 0 36M8 30q-5 10 0 20" fill="none" stroke="var(--pink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text class="mark" x="126" y="100" text-anchor="end">tengkimyen.com</text></svg><div><b>Together</b><p>They sit on one metal frame. The table stops for a photo, but the frame is still shaking. The camera hangs high up, so it swings more than the wafer does.</p></div></li>
 </ul>
-<div class="bars" aria-label="Weighted scores">
-<div class="bar"><span>Aluminium</span><i style="width:64%"></i><b>3.2</b></div>
-<div class="bar win"><span>Steel</span><i style="width:72%"></i><b>3.6</b></div>
-<div class="bar"><span>Invar</span><i style="width:70%"></i><b>3.5</b></div>
-</div>
 <ul class="b">
-<li>Steel wins, but only just</li>
-<li>Close scores mean you should test the weights. If thermal goes up to 50% (cost and stiffness 25% each), Invar wins (3.75 vs 3.5)</li>
-<li>The bracket example on the materials page looks at heat only, so it picks differently. Here cost and stiffness count too</li>
-<li>Write the result down, so the next engineer knows <em>why</em></li>
-</ul>
-<p class="note">Made-up scores for teaching.</p>
-</section>
-
-<section aria-labelledby="ex">
-<h2 id="ex">The expert version</h2>
-<h3>Requirements</h3>
-<ul class="b">
-<li>One idea per requirement, with a number and a pass/fail test</li>
-<li>Each requirement has a verification method: <strong>inspection, analysis, demonstration or test</strong></li>
-<li>Traceability: customer need → system requirement → part requirement → test</li>
-</ul>
-<h3>Tracking</h3>
-<ul class="b">
-<li>Technical performance measures: track key numbers (accuracy, throughput, mass, heat) at every design review</li>
-<li>Margin: keep reserve in every budget, and spend it on purpose</li>
-<li>Change control (ECR/ECO): check the impact on interfaces and budgets before you approve</li>
-</ul>
-<h3>Risk and integration</h3>
-<ul class="b">
-<li>FMEA on the interfaces, not just on the parts</li>
-<li>Integration plan: bring parts up in order, simplest first, and log every issue</li>
-</ul>
-<h3>In semiconductor equipment</h3>
-<ul class="b">
-<li>Key system numbers: throughput (wafers per hour), measurement accuracy, uptime (MTBF, MTTR), cost of ownership</li>
-<li>Thermal, vibration and alignment are the usual interface killers</li>
+<li>In the machine, the table and the camera sit on one metal frame</li>
+<li>The table moves fast, then stops</li>
+<li>The stop shakes the frame, like a desk after you bump it</li>
+<li>The camera hangs on the frame, so it shakes too</li>
+<li>Each part was tested alone, so nobody saw this</li>
+<li>Like two kids drawing at one desk: one bumps it, the other's line wobbles. Both kids are fine</li>
 </ul>
 </section>
-
-<section aria-labelledby="say">
-<h2 id="say">How I'd say it in an interview</h2>
-<p class="say">"Systems engineering is making many parts work as one machine. I start from testable requirements, split them into budgets for each part, control the interfaces, and verify at every level of the V. In my experience the biggest issues show up at the joins (heat, alignment, cable loads), so I track those from day one."</p>
+<section aria-labelledby="s">
+<h2 id="s">Why does shaking blur the photo?</h2>
+<figure><svg viewBox="0 0 390 328" role="img" aria-label="Three photos of the scratch. Camera still: sharp edges. Shaking with the lamp on for 10 ms: each edge smears over 30 nanometres, too much. Shaking with the lamp on for 2 ms: each edge smears over 6, which is allowed."><defs><linearGradient id="fz" x1="0" x2="1"><stop offset="0" stop-color="#dfe6ec"/><stop offset="1" stop-color="#14202b"/></linearGradient><linearGradient id="fzr" x1="0" x2="1"><stop offset="0" stop-color="#14202b"/><stop offset="1" stop-color="#dfe6ec"/></linearGradient></defs><text x="20" y="26" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="start">3 photos of the same scratch</text><text x="20" y="56" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="start">Camera still</text><text x="370" y="56" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="end">✓ smear 0</text><rect x="30" y="64" width="330" height="40" fill="#dfe6ec" rx="3" stroke="var(--mute)" stroke-width="1"/><rect x="115" y="64" width="160" height="40" fill="#14202b" /><path d="M115 60v48M275.0 60v48" fill="none" stroke="var(--pink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/><text x="20" y="138" font-size="15" font-weight="700" fill="var(--pink)" text-anchor="start">Shaking, lamp on 10 ms</text><text x="370" y="138" font-size="15" font-weight="700" fill="var(--pink)" text-anchor="end">✗ smear 30</text><rect x="30" y="146" width="330" height="40" fill="#dfe6ec" rx="3" stroke="var(--mute)" stroke-width="1"/><rect x="115" y="146" width="48" height="40" fill="url(#fz)" /><rect x="163" y="146" width="112" height="40" fill="#14202b" /><rect x="275" y="146" width="48" height="40" fill="url(#fzr)" /><path d="M115 142v48M275.0 142v48" fill="none" stroke="var(--pink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/><text x="20" y="220" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="start">Shaking, lamp on 2 ms</text><text x="370" y="220" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="end">✓ smear 6</text><rect x="30" y="228" width="330" height="40" fill="#dfe6ec" rx="3" stroke="var(--mute)" stroke-width="1"/><rect x="115" y="228" width="9.6" height="40" fill="url(#fz)" /><rect x="124.6" y="228" width="150.4" height="40" fill="#14202b" /><rect x="275" y="228" width="9.6" height="40" fill="url(#fzr)" /><path d="M115 224v48M275.0 224v48" fill="none" stroke="var(--pink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/><text x="20" y="292" font-size="14.5" font-weight="600" fill="var(--mute)" text-anchor="start">Dashed lines = the real edges</text><text x="20" y="312" font-size="14.5" font-weight="700" fill="var(--ink)" text-anchor="start">Grey fade = smear. Allowed: 8 nm</text><text class="mark" x="382" y="321" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li>The camera moves while the lamp is on</li>
+<li>So each edge of the scratch gets smeared</li>
+<li>Lamp on longer = more time to smear</li>
+<li>Engineers call the smear blur</li>
+<li>Why width? The camera shakes left and right, across the scratch. Only the width lies along the shake, so only the width smears. Depth can't be seen in a flat photo at all</li>
+<li>Lamp on 10 ms: the edges can smear up to 30 nm</li>
+<li>The customer wants each scratch measured to within 8 nm (made up). So the smear must be 8 nm or less</li>
+<li>30 is far too much</li>
+</ul>
+<h3>Try it</h3>
+<div class="puzzle" data-puzzle="shake"><noscript>This model needs JavaScript.</noscript></div>
+<p><span class="note">The squares are chips. ✓ means a smear of 8 nm or less. The shake is drawn much bigger and slower than real.</span></p>
+</section>
+<section aria-labelledby="c">
+<h2 id="c">What could we fix?</h2>
+<ul class="b">
+<li><strong>A sharper camera:</strong> no. It still shakes, so the smear stays the same. S$2,600</li>
+<li><strong>A stiffer frame or a smoother table:</strong> less shaking, but still too much. S$4,200 to S$9,500</li>
+<li><strong>Wait until the shaking stops:</strong> works, but adds about 2 minutes to every wafer. Too slow</li>
+<li><strong>Move the table more gently:</strong> a software change. Much less shaking, but the smear is still 10, over 8. Also adds 15 seconds to every wafer</li>
+<li><strong>Gentle move + a 2 times brighter lamp:</strong> passes, S$300. But still adds 15 seconds to every wafer</li>
+<li><strong>Flash just as the shake turns around, when it moves slowest:</strong> needs perfect timing on every photo. Risky</li>
+<li><strong>A 5 times brighter lamp, on for only 2 ms:</strong> works. S$750, no time lost. <strong>The pick:</strong> no lost time is worth the extra S$450</li>
+</ul>
+</section>
+<section aria-labelledby="l">
+<h2 id="l">Why a brighter lamp, on for less time?</h2>
+<figure><svg viewBox="0 0 390 220" role="img" aria-label="Both flashes give 10 squares of light. The 10 ms flash is 10 wide and 1 tall. The 2 ms flash is 2 wide, so it must be 5 tall."><text x="14" y="24" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="start">Each square = the same bit of light</text><rect x="15" y="129" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="37" y="129" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="59" y="129" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="81" y="129" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="103" y="129" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="125" y="129" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="147" y="129" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="169" y="129" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="191" y="129" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="213" y="129" width="20" height="20" fill="#f2b33d" rx="2"/><text x="14" y="172" font-size="15.5" font-weight="700" fill="var(--ink)" text-anchor="start">10 ms</text><text x="14" y="192" font-size="15.5" font-weight="600" fill="var(--ink)" text-anchor="start">1 × 10 = 10</text><rect x="263" y="129" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="263" y="107" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="263" y="85" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="263" y="63" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="263" y="41" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="285" y="129" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="285" y="107" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="285" y="85" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="285" y="63" width="20" height="20" fill="#f2b33d" rx="2"/><rect x="285" y="41" width="20" height="20" fill="#f2b33d" rx="2"/><text x="262" y="172" font-size="15.5" font-weight="700" fill="var(--ink)" text-anchor="start">2 ms</text><text x="262" y="192" font-size="15.5" font-weight="600" fill="var(--ink)" text-anchor="start">5 × 2 = 10</text><path d="M14 151h220M262 151h44" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="318" y="88" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="start">5 times</text><text x="318" y="106" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="start">brighter</text><text x="14" y="118" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="start">Normal lamp</text><text class="mark" x="382" y="213" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li>Each photo needs the same amount of light</li>
+<li>Normal lamp on for 10 ms: enough light</li>
+<li>A 5 times brighter lamp gets the same light in 2 ms</li>
+<li>2 ms is too short for the shake to smear much: 6 nm. Under the 8 allowed</li>
+<li>The shaking is still there. We just stopped giving it time to smear</li>
+<li>Like taking a photo of a running dog: a quick shutter freezes it</li>
+</ul>
+</section>
+<section aria-labelledby="p">
+<h2 id="p">How do we know it worked?</h2>
+<figure><svg viewBox="0 0 390 240" role="img" aria-label="40 photos with each flash. With 10 ms the dots are spread up to 28 nanometres. With 2 ms all dots are under the limit of 8, the biggest is 6."><text x="14" y="28" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="start">Flash 10 ms</text><path d="M24 72H376" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="299.5" cy="52" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="75.2" cy="65" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="75.3" cy="78" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="171.9" cy="91" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="227.9" cy="64" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="327.2" cy="77" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="193.9" cy="90" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="266.3" cy="63" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="225.6" cy="76" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="327.4" cy="89" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="175.8" cy="62" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="145.5" cy="75" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="330.7" cy="88" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="302.1" cy="61" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="102.7" cy="74" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="165.6" cy="87" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="98.5" cy="60" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="320.5" cy="73" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="165.0" cy="86" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="334.3" cy="59" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="299.4" cy="72" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="211.8" cy="85" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="323.8" cy="58" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="262.6" cy="71" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="80.2" cy="84" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="110.0" cy="57" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="284.4" cy="70" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="292.2" cy="83" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="108.2" cy="56" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="158.5" cy="69" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="85.7" cy="82" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="329.7" cy="55" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="210.0" cy="68" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="186.5" cy="81" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="191.4" cy="54" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="140.9" cy="67" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="107.8" cy="80" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="329.7" cy="53" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="290.3" cy="66" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="152.8" cy="79" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><text x="376" y="28" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="end">Biggest blur: 28</text><text x="14" y="122" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="start">Flash 2 ms</text><path d="M24 166H376" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="60.8" cy="146" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="55.6" cy="159" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="55.5" cy="172" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="79.3" cy="185" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="86.1" cy="158" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="73.8" cy="171" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="82.4" cy="184" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="89.2" cy="157" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="85.9" cy="170" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="87.4" cy="183" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="79.9" cy="156" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="74.8" cy="169" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="86.2" cy="182" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="61.8" cy="155" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="65.0" cy="168" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="27.7" cy="181" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="63.8" cy="154" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="88.8" cy="167" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="78.2" cy="180" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="81.3" cy="153" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="90.2" cy="166" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="84.5" cy="179" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="71.8" cy="152" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="48.2" cy="165" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="58.0" cy="178" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="66.9" cy="151" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="55.3" cy="164" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="58.1" cy="177" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="44.2" cy="150" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="77.1" cy="163" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="59.8" cy="176" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="75.6" cy="149" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="84.3" cy="162" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="81.4" cy="175" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="82.1" cy="148" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="34.0" cy="161" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="44.3" cy="174" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="86.6" cy="147" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="57.4" cy="160" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><circle cx="76.1" cy="173" r="4.500" fill="var(--pink)" stroke="var(--bg)" stroke-width="1.2"/><text x="376" y="122" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="end">Biggest blur: 6</text><path d="M112 40V196" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 4"/><text x="112" y="214" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">Limit 8</text><text x="190" y="214" font-size="14" font-weight="600" fill="var(--mute)" text-anchor="start">Blur in nm →</text><text x="24" y="214" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">0</text><text x="354" y="214" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">30</text><text class="mark" x="382" y="233" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li>We tested the whole machine with everything running</li>
+<li>40 photos with the old 10 ms flash, 40 with the new 2 ms flash</li>
+<li>Each dot is one photo. Made-up teaching numbers, like the rest of the page</li>
+<li>Old flash: most photos smear too much. Worst: 28 nm (30 is the most it can be)</li>
+<li>New flash: all 40 under 8. Worst: 6 nm</li>
+</ul>
+</section>
+<section aria-labelledby="k">
+<h2 id="k">What to remember</h2>
+<p>Three words: draw, run, trade.</p>
+<figure class="strip"><svg viewBox="0 0 390 586" role="img" aria-label="Picture strip in three parts. Draw: link every two parts that touch or share. Table and camera share one frame. Run: all together, like two kids at one desk. Trade: compare the price and the result of each fix. Camera 30, table 20, frame 20, flash 6. Gentle move 10, and with a 5 ms flash 5, but both cost 15 seconds a wafer. Only the flash is under the limit of 8."><rect width="390" height="586" fill="var(--sheet)"/><text x="14" y="36" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="start">All good alone? Check the joins.</text><text x="14" y="57" font-size="15" font-weight="600" fill="var(--pink)" text-anchor="start">Two kids, one desk. One bumps it, the line wobbles.</text><circle cx="27" cy="84" r="14" fill="var(--ink)"/><text x="27" y="90" font-size="17" font-weight="700" fill="var(--bg)" text-anchor="middle">1</text><text x="50" y="92" fill="var(--ink)" font-size="24" font-weight="700">Draw<tspan dx="9" fill="var(--mute)" font-size="15.5" font-weight="600">Link all that touch or share</tspan></text><path d="M72 136V158M72 158" fill="none" stroke="var(--pink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M180 136V158" fill="none" stroke="var(--pink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M296 136V158" fill="none" stroke="var(--pink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M214 121H262" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><rect x="38" y="106" width="68" height="30" fill="var(--ink)" rx="4"/><text x="72" y="126" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">Table</text><rect x="146" y="106" width="68" height="30" fill="var(--ink)" rx="4"/><text x="180" y="126" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">Camera</text><rect x="262" y="106" width="68" height="30" fill="var(--ink)" rx="4"/><text x="296" y="126" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">Flash</text><rect x="38" y="158" width="292" height="30" fill="var(--pink)" rx="4"/><text x="184" y="178" font-size="15" font-weight="700" fill="var(--onacc)" text-anchor="middle">One shared frame: easy to forget</text><circle cx="27" cy="218" r="14" fill="var(--ink)"/><text x="27" y="224" font-size="17" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><text x="50" y="226" fill="var(--ink)" font-size="24" font-weight="700">Run<tspan dx="9" fill="var(--mute)" font-size="15.5" font-weight="600">All together, doing the real job</tspan></text><g transform="rotate(0 92 292)"><circle cx="112" cy="248" r="10" fill="var(--mid)"/><path d="M112 262v22" stroke="var(--mid)" stroke-width="18" stroke-linecap="round"/><path d="M24 286H166v9H24z" fill="var(--ink)"/><path d="M36 295v20M154 295v20" stroke="var(--ink)" stroke-width="5"/></g><path d="M136 254h40" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><g transform="rotate(-5 284 292)"><circle cx="248" cy="248" r="10" fill="var(--pink)"/><path d="M248 262v22" stroke="var(--pink)" stroke-width="18" stroke-linecap="round"/><circle cx="304" cy="248" r="10" fill="var(--mid)"/><path d="M304 262v22" stroke="var(--mid)" stroke-width="18" stroke-linecap="round"/><path d="M216 286H358v9H216z" fill="var(--ink)"/><path d="M228 295v20M346 295v20" stroke="var(--ink)" stroke-width="5"/></g><path d="M328 254q5-12 10 0t10 0 10 0 10 0" fill="none" stroke="var(--pink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M216 270l-8-4M218 258l-5-8" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><text x="94" y="336" font-size="14.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Alone: straight line</text><text x="286" y="336" font-size="14.5" font-weight="700" fill="var(--pink)" text-anchor="middle">Together: wobbly</text><circle cx="27" cy="366" r="14" fill="var(--ink)"/><text x="27" y="372" font-size="17" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><text x="50" y="374" fill="var(--ink)" font-size="24" font-weight="700">Trade<tspan dx="9" fill="var(--mute)" font-size="15.5" font-weight="600">Cheapest that passes, no time lost</tspan></text><text x="20" y="406" font-size="15.5" font-weight="700" fill="var(--ink)" text-anchor="start">Camera</text><text x="142" y="406" font-size="15.5" font-weight="600" fill="var(--ink)" text-anchor="start">S$2,600</text><text x="268" y="406" font-size="15.5" font-weight="700" fill="var(--ink)" text-anchor="start">blur 30 ✗</text><text x="20" y="432" font-size="15.5" font-weight="700" fill="var(--ink)" text-anchor="start">Table</text><text x="142" y="432" font-size="15.5" font-weight="600" fill="var(--ink)" text-anchor="start">S$4,200</text><text x="268" y="432" font-size="15.5" font-weight="700" fill="var(--ink)" text-anchor="start">blur 20 ✗</text><text x="20" y="458" font-size="15.5" font-weight="700" fill="var(--ink)" text-anchor="start">Frame</text><text x="142" y="458" font-size="15.5" font-weight="600" fill="var(--ink)" text-anchor="start">S$5,300</text><text x="268" y="458" font-size="15.5" font-weight="700" fill="var(--ink)" text-anchor="start">blur 20 ✗</text><text x="20" y="484" font-size="15.5" font-weight="700" fill="var(--ink)" text-anchor="start">Gentle move</text><text x="142" y="484" font-size="15.5" font-weight="600" fill="var(--ink)" text-anchor="start">+15 s</text><text x="268" y="484" font-size="15.5" font-weight="700" fill="var(--ink)" text-anchor="start">blur 10 ✗</text><text x="20" y="510" font-size="15.5" font-weight="700" fill="var(--ink)" text-anchor="start">Gentle + flash</text><text x="142" y="510" font-size="15.5" font-weight="600" fill="var(--ink)" text-anchor="start">S$300, +15 s</text><text x="268" y="510" font-size="15.5" font-weight="700" fill="var(--ink)" text-anchor="start">blur 5 ✓</text><rect x="10" y="518" width="370" height="25" fill="var(--pink)" rx="4"/><text x="20" y="536" font-size="15.5" font-weight="700" fill="var(--onacc)" text-anchor="start">Flash</text><text x="142" y="536" font-size="15.5" font-weight="600" fill="var(--onacc)" text-anchor="start">S$750</text><text x="268" y="536" font-size="15.5" font-weight="700" fill="var(--onacc)" text-anchor="start">blur 6 ✓</text><text x="14" y="564" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="start">Then check what the fix touches</text><text x="14" y="579" font-size="12" font-weight="500" fill="var(--mute)" text-anchor="start">Made-up numbers. Blur in nm</text><text class="mark" x="382" y="579" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li><strong>Draw:</strong> draw every part as a box. Draw a line between any two that touch, or share something: a frame, power, air, heat, time. Every line needs its own check</li>
+<li><strong>Run:</strong> test them all together, doing the real job. Passing alone is not enough</li>
+<li><strong>Trade:</strong> weigh price and time against result. List every fix, in any part. Pick the cheapest one that fits. Then draw lines to everything that fix touches</li>
+</ul>
+<p>The same 3 words work for other problems:</p>
+<ul class="b">
+<li><strong>The shower goes weak when the kitchen tap opens.</strong> Both are fine. They share one pipe</li>
+<li><strong>A quiet fan and a thin shelf hum loudly together.</strong> The fan shakes the shelf. Maybe one rubber pad fixes it</li>
+<li><strong>A school play runs late.</strong> Every act was on time in practice. Nobody timed the changes between them</li>
+</ul>
+</section>
+<section aria-labelledby="e">
+<h2 id="e">For engineers: the numbers</h2>
+<ul class="spec" aria-label="The spec">
+<li class="h">The spec: aim and result</li>
+<li><b>Job</b>Photograph each scratch, so software can measure its width</li>
+<li><b>Goal</b>Smear (blur) 8 nm or less</li>
+<li><b>Start</b>Up to 30 nm, with a normal lamp on for 10 ms</li>
+<li><b>Cause</b>The table stops. The frame it shares with the camera keeps shaking</li>
+<li><b>Fix</b>A 5 times brighter lamp, on for 2 ms</li>
+<li><b>Result</b>Smear 6 nm. 40 of 40 test photos pass</li>
+<li><b>Cost</b>S$750. No time lost</li>
+<li class="n">All numbers made up</li>
+</ul>
+<h3>Where 30 comes from</h3>
+<ul class="b">
+<li>The camera swings 24 nm each way, 20 times a second, after each stop (made up)</li>
+<li>Fastest speed = 2 × 3.14 × 24 × 20 = about 3,000 nm a second = <strong>about 3 nm every ms</strong></li>
+<li>Smear = speed × time the lamp is on. Count the blocks:</li>
+</ul>
+<figure><svg viewBox="0 0 390 178" role="img" aria-label="Ten blocks in a row. Each block is 1 ms, and the camera moves 3 nanometres in it. Counting up: 3, 6, 9, and so on to 30. The limit is 8."><text x="14" y="24" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="start">1 block = 1 ms of flash</text><text x="14" y="44" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="start">In each ms, the camera moves 3 nm</text><rect x="14.75" y="62" width="32.7" height="34" fill="var(--ink)" rx="2"/><text x="31.1" y="84.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="48.95" y="62" width="32.7" height="34" fill="var(--ink)" rx="2"/><text x="65.3" y="84.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="83.15" y="62" width="32.7" height="34" fill="var(--ink)" rx="2"/><text x="92.66" y="84.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="117.35" y="62" width="32.7" height="34" fill="var(--ink)" rx="2"/><text x="133.7" y="84.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="151.55" y="62" width="32.7" height="34" fill="var(--ink)" rx="2"/><text x="167.9" y="84.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="185.75" y="62" width="32.7" height="34" fill="var(--ink)" rx="2"/><text x="202.1" y="84.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="219.95" y="62" width="32.7" height="34" fill="var(--ink)" rx="2"/><text x="236.3" y="84.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="254.15" y="62" width="32.7" height="34" fill="var(--ink)" rx="2"/><text x="270.5" y="84.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="288.35" y="62" width="32.7" height="34" fill="var(--ink)" rx="2"/><text x="304.7" y="84.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="322.55" y="62" width="32.7" height="34" fill="var(--ink)" rx="2"/><text x="338.9" y="84.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><path d="M105.2 58v42" stroke="var(--sheet)" stroke-width="5"/><path d="M105.2 58v42" stroke="var(--pink)" stroke-width="2.6"/><text x="46.2" y="116" font-size="14.5" font-weight="700" fill="var(--ink)" text-anchor="end">3</text><text x="80.4" y="116" font-size="14.5" font-weight="700" fill="var(--ink)" text-anchor="end">6</text><text x="114.6" y="116" font-size="14.5" font-weight="700" fill="var(--ink)" text-anchor="end">9</text><text x="148.8" y="116" font-size="14.5" font-weight="700" fill="var(--ink)" text-anchor="end">12</text><text x="183" y="116" font-size="14.5" font-weight="700" fill="var(--ink)" text-anchor="end">15</text><text x="217.2" y="116" font-size="14.5" font-weight="700" fill="var(--ink)" text-anchor="end">18</text><text x="251.4" y="116" font-size="14.5" font-weight="700" fill="var(--ink)" text-anchor="end">21</text><text x="285.6" y="116" font-size="14.5" font-weight="700" fill="var(--ink)" text-anchor="end">24</text><text x="319.8" y="116" font-size="14.5" font-weight="700" fill="var(--ink)" text-anchor="end">27</text><text x="354" y="116" font-size="14.5" font-weight="700" fill="var(--ink)" text-anchor="end">30</text><text x="14" y="140" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="start">↑ Add 3 each time. After 10 blocks: 30</text><text x="14" y="162" font-size="15" font-weight="600" fill="var(--pink)" text-anchor="start">Orange line = the most we allow, 8</text><text class="mark" x="382" y="171" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li>3 × 10 = 30 nm. That is the most it could be. The test's real worst was 28</li>
+<li>3 × 2 = 6 nm with the 2 ms flash</li>
+</ul>
+<h3>Every fix, in numbers</h3>
+<figure><svg viewBox="0 0 390 538" role="img" aria-label="Blur after each fix, in nanometres. Fix nothing: 3 times 10 is 30. Sharper camera: 30. Smoother table: 2 times 10 is 20. Stiffer frame: 20. Table and frame: 1 times 10 is 10. Gentle move: 1 times 10 is 10. Gentle move with a 5 ms flash: 1 times 5 is 5. Shorter flash: 3 times 2 is 6. The last two are under the limit of 8."><text x="14" y="26" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="start">Fix nothing</text><text x="376" y="26" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="end">3 × 10 = 30 ✗</text><rect x="14.75" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="31.1" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="48.95" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="65.3" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="83.15" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="92.66" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="117.35" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="133.7" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="151.55" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="167.9" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="185.75" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="202.1" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="219.95" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="236.3" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="254.15" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="270.5" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="288.35" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="304.7" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="322.55" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="338.9" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><path d="M105.2 30v34" stroke="var(--sheet)" stroke-width="5"/><path d="M105.2 30v34" stroke="var(--pink)" stroke-width="2.6"/><text x="14" y="88" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="start">Sharper camera, S$2,600</text><text x="376" y="88" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="end">3 × 10 = 30 ✗</text><rect x="14.75" y="96" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="31.1" y="114.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="48.95" y="96" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="65.3" y="114.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="83.15" y="96" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="92.66" y="114.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="117.35" y="96" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="133.7" y="114.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="151.55" y="96" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="167.9" y="114.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="185.75" y="96" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="202.1" y="114.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="219.95" y="96" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="236.3" y="114.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="254.15" y="96" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="270.5" y="114.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="288.35" y="96" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="304.7" y="114.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="322.55" y="96" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="338.9" y="114.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><path d="M105.2 92v34" stroke="var(--sheet)" stroke-width="5"/><path d="M105.2 92v34" stroke="var(--pink)" stroke-width="2.6"/><text x="14" y="150" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="start">Smoother table, S$4,200</text><text x="376" y="150" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="end">2 × 10 = 20 ✗</text><rect x="14.75" y="158" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="25.4" y="176.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="37.55" y="158" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="48.2" y="176.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="60.35" y="158" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="71" y="176.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="83.15" y="158" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="93.8" y="176.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="105.95" y="158" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="116.6" y="176.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="128.75" y="158" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="139.4" y="176.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="151.55" y="158" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="162.2" y="176.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="174.35" y="158" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="185" y="176.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="197.15" y="158" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="207.8" y="176.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="219.95" y="158" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="230.6" y="176.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><path d="M105.2 154v34" stroke="var(--sheet)" stroke-width="5"/><path d="M105.2 154v34" stroke="var(--pink)" stroke-width="2.6"/><text x="14" y="212" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="start">Stiffer frame, S$5,300</text><text x="376" y="212" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="end">2 × 10 = 20 ✗</text><rect x="14.75" y="220" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="25.4" y="238.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="37.55" y="220" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="48.2" y="238.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="60.35" y="220" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="71" y="238.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="83.15" y="220" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="93.8" y="238.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="105.95" y="220" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="116.6" y="238.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="128.75" y="220" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="139.4" y="238.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="151.55" y="220" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="162.2" y="238.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="174.35" y="220" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="185" y="238.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="197.15" y="220" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="207.8" y="238.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><rect x="219.95" y="220" width="21.3" height="26" fill="var(--ink)" rx="2"/><text x="230.6" y="238.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text><path d="M105.2 216v34" stroke="var(--sheet)" stroke-width="5"/><path d="M105.2 216v34" stroke="var(--pink)" stroke-width="2.6"/><text x="14" y="274" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="start">Table + frame, S$9,500</text><text x="376" y="274" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="end">1 × 10 = 10 ✗</text><rect x="14.75" y="282" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="26.15" y="282" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="37.55" y="282" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="48.95" y="282" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="60.35" y="282" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="71.75" y="282" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="83.15" y="282" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="94.55" y="282" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="105.95" y="282" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="117.35" y="282" width="9.9" height="26" fill="var(--ink)" rx="2"/><path d="M105.2 278v34" stroke="var(--sheet)" stroke-width="5"/><path d="M105.2 278v34" stroke="var(--pink)" stroke-width="2.6"/><text x="14" y="336" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="start">Gentle move, software</text><text x="376" y="336" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="end">1 × 10 = 10 ✗</text><rect x="14.75" y="344" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="26.15" y="344" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="37.55" y="344" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="48.95" y="344" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="60.35" y="344" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="71.75" y="344" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="83.15" y="344" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="94.55" y="344" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="105.95" y="344" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="117.35" y="344" width="9.9" height="26" fill="var(--ink)" rx="2"/><path d="M105.2 340v34" stroke="var(--sheet)" stroke-width="5"/><path d="M105.2 340v34" stroke="var(--pink)" stroke-width="2.6"/><text x="14" y="398" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="start">Gentle move + 5 ms, S$300</text><text x="376" y="398" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="end">1 × 5 = 5 ✓</text><rect x="14.75" y="406" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="26.15" y="406" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="37.55" y="406" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="48.95" y="406" width="9.9" height="26" fill="var(--ink)" rx="2"/><rect x="60.35" y="406" width="9.9" height="26" fill="var(--ink)" rx="2"/><path d="M105.2 402v34" stroke="var(--sheet)" stroke-width="5"/><path d="M105.2 402v34" stroke="var(--pink)" stroke-width="2.6"/><text x="14" y="460" font-size="16" font-weight="700" fill="var(--pink)" text-anchor="start">Shorter flash 2 ms, S$750</text><text x="376" y="460" font-size="16" font-weight="700" fill="var(--pink)" text-anchor="end">3 × 2 = 6 ✓</text><rect x="14.75" y="468" width="32.7" height="26" fill="var(--pink)" rx="2"/><text x="31.1" y="486.5" font-size="15" font-weight="700" fill="var(--onacc)" text-anchor="middle">3</text><rect x="48.95" y="468" width="32.7" height="26" fill="var(--pink)" rx="2"/><text x="65.3" y="486.5" font-size="15" font-weight="700" fill="var(--onacc)" text-anchor="middle">3</text><path d="M105.2 464v34" stroke="var(--sheet)" stroke-width="5"/><path d="M105.2 464v34" stroke="var(--pink)" stroke-width="2.6"/><text x="105.2" y="520" font-size="15" font-weight="600" fill="var(--pink)" text-anchor="middle">Limit 8</text><text class="mark" x="382" y="531" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li>Smoother table or stiffer frame: speed 3 drops to 2. Both: to 1. Still 10 blocks, so 10. Over 8</li>
+<li>Gentle move (input shaping): each push split in two, half a swing apart, so the shakes mostly cancel. Speed drops to 1</li>
+</ul>
+<figure><svg viewBox="0 0 390 250" role="img" aria-label="Top: one push makes the frame swing. Bottom: two half pushes, half a swing apart, 25 ms. The second shake is the mirror of the first, so they cancel and the line stays flat."><text x="14" y="24" font-size="15.5" font-weight="700" fill="var(--ink)" text-anchor="start">Normal move: one push</text><text x="14" y="124" font-size="15.5" font-weight="700" fill="var(--ink)" text-anchor="start">Gentle move: two half pushes</text><rect x="14" y="58" width="14" height="30" fill="var(--pink)" rx="2"/><polyline points="40.0,73.0 43.0,69.6 46.0,66.2 49.0,63.0 52.0,60.1 55.0,57.4 58.0,55.2 61.0,53.4 64.0,52.1 67.0,51.3 70.0,51.0 73.0,51.3 76.0,52.1 79.0,53.4 82.0,55.2 85.0,57.4 88.0,60.1 91.0,63.0 94.0,66.2 97.0,69.6 100.0,73.0 103.0,76.4 106.0,79.8 109.0,83.0 112.0,85.9 115.0,88.6 118.0,90.8 121.0,92.6 124.0,93.9 127.0,94.7 130.0,95.0 133.0,94.7 136.0,93.9 139.0,92.6 142.0,90.8 145.0,88.6 148.0,85.9 151.0,83.0 154.0,79.8 157.0,76.4 160.0,73.0 163.0,69.6 166.0,66.2 169.0,63.0 172.0,60.1 175.0,57.4 178.0,55.2 181.0,53.4 184.0,52.1 187.0,51.3 190.0,51.0 193.0,51.3 196.0,52.1 199.0,53.4 202.0,55.2 205.0,57.4 208.0,60.1 211.0,63.0 214.0,66.2 217.0,69.6 220.0,73.0 223.0,76.4 226.0,79.8 229.0,83.0 232.0,85.9 235.0,88.6 238.0,90.8 241.0,92.6 244.0,93.9 247.0,94.7 250.0,95.0 253.0,94.7 256.0,93.9 259.0,92.6 262.0,90.8 265.0,88.6 268.0,85.9 271.0,83.0 274.0,79.8 277.0,76.4 280.0,73.0 283.0,69.6 286.0,66.2 289.0,63.0 292.0,60.1 295.0,57.4 298.0,55.2 301.0,53.4 304.0,52.1 307.0,51.3 310.0,51.0 313.0,51.3 316.0,52.1 319.0,53.4 322.0,55.2 325.0,57.4 328.0,60.1 331.0,63.0 334.0,66.2 337.0,69.6 340.0,73.0 343.0,76.4 346.0,79.8 349.0,83.0 352.0,85.9 355.0,88.6 358.0,90.8 361.0,92.6 364.0,93.9 367.0,94.7 370.0,95.0 373.0,94.7 376.0,93.9" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M30 73H376" fill="none" stroke="var(--mute)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><rect x="14" y="158" width="14" height="24" fill="var(--pink)" rx="2"/><rect x="74" y="158" width="14" height="24" fill="var(--pink)" rx="2"/><polyline points="40.0,170.0 43.0,168.3 46.0,166.6 49.0,165.0 52.0,163.5 55.0,162.2 58.0,161.1 61.0,160.2 64.0,159.5 67.0,159.1 70.0,159.0 73.0,159.1 76.0,159.5 79.0,160.2 82.0,161.1 85.0,162.2 88.0,163.5 91.0,165.0 94.0,166.6 97.0,168.3 100.0,170.0" fill="none" stroke="var(--mute)" stroke-width="2"/><polyline points="100.0,170.0 103.0,168.3 106.0,166.6 109.0,165.0 112.0,163.5 115.0,162.2 118.0,161.1 121.0,160.2 124.0,159.5 127.0,159.1 130.0,159.0 133.0,159.1 136.0,159.5 139.0,160.2 142.0,161.1 145.0,162.2 148.0,163.5 151.0,165.0 154.0,166.6 157.0,168.3 160.0,170.0 163.0,171.7 166.0,173.4 169.0,175.0 172.0,176.5 175.0,177.8 178.0,178.9 181.0,179.8 184.0,180.5 187.0,180.9 190.0,181.0 193.0,180.9 196.0,180.5 199.0,179.8 202.0,178.9 205.0,177.8 208.0,176.5 211.0,175.0 214.0,173.4 217.0,171.7 220.0,170.0 223.0,168.3 226.0,166.6 229.0,165.0 232.0,163.5 235.0,162.2 238.0,161.1 241.0,160.2 244.0,159.5 247.0,159.1 250.0,159.0 253.0,159.1 256.0,159.5 259.0,160.2 262.0,161.1 265.0,162.2 268.0,163.5 271.0,165.0 274.0,166.6 277.0,168.3 280.0,170.0 283.0,171.7 286.0,173.4 289.0,175.0 292.0,176.5 295.0,177.8 298.0,178.9 301.0,179.8 304.0,180.5 307.0,180.9 310.0,181.0 313.0,180.9 316.0,180.5 319.0,179.8 322.0,178.9 325.0,177.8 328.0,176.5 331.0,175.0 334.0,173.4 337.0,171.7 340.0,170.0 343.0,168.3 346.0,166.6 349.0,165.0 352.0,163.5 355.0,162.2 358.0,161.1 361.0,160.2 364.0,159.5 367.0,159.1 370.0,159.0 373.0,159.1 376.0,159.5" fill="none" stroke="var(--mute)" stroke-width="1.5"/><polyline points="100.0,170.0 103.0,171.7 106.0,173.4 109.0,175.0 112.0,176.5 115.0,177.8 118.0,178.9 121.0,179.8 124.0,180.5 127.0,180.9 130.0,181.0 133.0,180.9 136.0,180.5 139.0,179.8 142.0,178.9 145.0,177.8 148.0,176.5 151.0,175.0 154.0,173.4 157.0,171.7 160.0,170.0 163.0,168.3 166.0,166.6 169.0,165.0 172.0,163.5 175.0,162.2 178.0,161.1 181.0,160.2 184.0,159.5 187.0,159.1 190.0,159.0 193.0,159.1 196.0,159.5 199.0,160.2 202.0,161.1 205.0,162.2 208.0,163.5 211.0,165.0 214.0,166.6 217.0,168.3 220.0,170.0 223.0,171.7 226.0,173.4 229.0,175.0 232.0,176.5 235.0,177.8 238.0,178.9 241.0,179.8 244.0,180.5 247.0,180.9 250.0,181.0 253.0,180.9 256.0,180.5 259.0,179.8 262.0,178.9 265.0,177.8 268.0,176.5 271.0,175.0 274.0,173.4 277.0,171.7 280.0,170.0 283.0,168.3 286.0,166.6 289.0,165.0 292.0,163.5 295.0,162.2 298.0,161.1 301.0,160.2 304.0,159.5 307.0,159.1 310.0,159.0 313.0,159.1 316.0,159.5 319.0,160.2 322.0,161.1 325.0,162.2 328.0,163.5 331.0,165.0 334.0,166.6 337.0,168.3 340.0,170.0 343.0,171.7 346.0,173.4 349.0,175.0 352.0,176.5 355.0,177.8 358.0,178.9 361.0,179.8 364.0,180.5 367.0,180.9 370.0,181.0 373.0,180.9 376.0,180.5" fill="none" stroke="var(--mute)" stroke-width="1.5"/><path d="M100 170H376" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M28 200H88M28 194v12M88 194v12" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="14" y="222" font-size="14.5" font-weight="600" fill="var(--ink)" text-anchor="start">Half a swing: 50 ÷ 2 = 25 ms later</text><text x="376" y="222" font-size="14.5" font-weight="700" fill="var(--pink)" text-anchor="end">The two shakes cancel</text><text class="mark" x="382" y="243" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li>But each move waits half a swing. One swing: 1,000 ÷ 20 = 50 ms. Half: 25 ms. 600 moves a wafer × 25 ms = 15 seconds</li>
+<li>Gentle move + 5 ms flash: 1 × 5 = 5 ✓, lamp only 2 times brighter, S$300. But still 15 seconds a wafer</li>
+<li>Wait until calm: about a fifth of a second a photo. 600 ÷ 5 = 120 seconds = about 2 minutes a wafer</li>
+<li>Flash at the slow end of a swing: a 10 ms flash gives about 5. But it needs exact timing, waits up to 25 ms a photo, and the scratch can show up to 24 nm from where it really is</li>
+</ul>
+<h3>How short a flash?</h3>
+<figure><svg viewBox="0 0 390 290" role="img" aria-label="Blur for each flash time. 10 ms: 3 times 10 is 30. 3 ms: 3 times 3 is 9. 2 ms: 3 times 2 is 6. 1 ms: 3 times 1 is 3. The limit is 8."><text x="14" y="26" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="start">10 ms flash</text><text x="376" y="26" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="end">3 × 10 = 30 ✗</text><rect x="14.75" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="31.1" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="48.95" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="65.3" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="83.15" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="92.66" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="117.35" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="133.7" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="151.55" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="167.9" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="185.75" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="202.1" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="219.95" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="236.3" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="254.15" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="270.5" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="288.35" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="304.7" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="322.55" y="34" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="338.9" y="52.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><path d="M105.2 30v34" stroke="var(--sheet)" stroke-width="5"/><path d="M105.2 30v34" stroke="var(--pink)" stroke-width="2.6"/><text x="14" y="88" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="start">3 ms flash</text><text x="376" y="88" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="end">3 × 3 = 9 ✗</text><rect x="14.75" y="96" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="31.1" y="114.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="48.95" y="96" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="65.3" y="114.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><rect x="83.15" y="96" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="92.66" y="114.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><path d="M105.2 92v34" stroke="var(--sheet)" stroke-width="5"/><path d="M105.2 92v34" stroke="var(--pink)" stroke-width="2.6"/><text x="14" y="150" font-size="16" font-weight="700" fill="var(--pink)" text-anchor="start">2 ms flash: pick this</text><text x="376" y="150" font-size="16" font-weight="700" fill="var(--pink)" text-anchor="end">3 × 2 = 6 ✓</text><rect x="14.75" y="158" width="32.7" height="26" fill="var(--pink)" rx="2"/><text x="31.1" y="176.5" font-size="15" font-weight="700" fill="var(--onacc)" text-anchor="middle">3</text><rect x="48.95" y="158" width="32.7" height="26" fill="var(--pink)" rx="2"/><text x="65.3" y="176.5" font-size="15" font-weight="700" fill="var(--onacc)" text-anchor="middle">3</text><path d="M105.2 154v34" stroke="var(--sheet)" stroke-width="5"/><path d="M105.2 154v34" stroke="var(--pink)" stroke-width="2.6"/><text x="14" y="212" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="start">1 ms flash</text><text x="376" y="212" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="end">3 × 1 = 3 ✓</text><rect x="14.75" y="220" width="32.7" height="26" fill="var(--ink)" rx="2"/><text x="31.1" y="238.5" font-size="15" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text><path d="M105.2 216v34" stroke="var(--sheet)" stroke-width="5"/><path d="M105.2 216v34" stroke="var(--pink)" stroke-width="2.6"/><text x="105.2" y="272" font-size="15" font-weight="600" fill="var(--pink)" text-anchor="middle">Limit 8</text><text class="mark" x="382" y="283" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li>2 ms: 3 × 2 = 6. Room left: 8 − 6 = 2</li>
+<li>1 ms: needs a 10 times brighter lamp. Costs more, not needed</li>
+</ul>
+<h3>When a short flash is not enough</h3>
+<ul class="b">
+<li><strong>You must measure where the scratch is:</strong> it can show up to 24 nm away from where it really is. Then stop the shake too: a gentle move, or separate frames</li>
+<li><strong>Other light gets in:</strong> then it's not dark between flashes. Cover the machine</li>
+<li><strong>The camera moves up and down:</strong> out of focus. A flash can't fix that</li>
+<li><strong>Check what the new lamp joins:</strong> it must fire at the same moment as the camera. A strong quick flash pulls a lot of power at once, which can upset nearby signals</li>
+</ul>
+<p><span class="note">All prices, speeds and sizes are made up. S$ = Singapore dollars. Real tools use much shorter flashes. Numbers kept round so you can count them.</span></p>
+</section>
+<section aria-labelledby="g">
+<h2 id="g">The real names</h2>
+<ul class="b">
+<li><strong>Systems engineering:</strong> making the whole thing work, not just each part</li>
+<li><strong>Module:</strong> one part of the machine, built and tested on its own</li>
+<li><strong>Stage:</strong> engineers' word for the moving table</li>
+<li><strong>Interface:</strong> a join between two modules. They can touch, or share power, heat, air or time</li>
+<li><strong>Integration test:</strong> testing the modules together</li>
+<li><strong>Trade study:</strong> comparing all the fixes with numbers before you choose</li>
+<li><strong>Motion blur:</strong> the smear when something moves during a photo</li>
+<li><strong>Strobe:</strong> a lamp that gives short, bright flashes</li>
+<li><strong>Nanometre (nm):</strong> 0.000001 mm</li>
+<li><strong>Input shaping:</strong> the gentle move. Each push is split so the shakes cancel</li>
+<li><strong>Move and settle:</strong> moving, then waiting for the shake to die down</li>
+<li><strong>Peak speed:</strong> the fastest speed of a swing. For engineers: 2 × 3.14 × swing size × swings per second. Ours swings 24 nm each way, 20 times a second. 2 × 3.14 × 24 × 20 = about 3,000 nm a second. That is about 3 every ms</li>
+</ul>
+</section>
+<section aria-labelledby="f">
+<h2 id="f">Where the facts come from</h2>
+<ul class="b">
+<li><a href="https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/27a884bdbc6b247d9adaf514a1d44404_9AtMQqCBdhw.pdf">Many failures start at the joins: MIT lecture</a></li>
+<li><a href="https://www.nasa.gov/seh/6-3-interface-management">How to look after joins: NASA</a></li>
+<li><a href="https://ti.com/lit/pdf/sszt704">A short flash freezes motion: Texas Instruments</a></li>
+<li><a href="https://www.zaber.com/articles/input-shaping-for-vibration-reduction">Input shaping cuts the shake after a move: Zaber</a></li>
+<li><a href="https://digitaledition.qualitymag.com/september-2025/vs-lighting/">A shorter photo needs a brighter light: Quality Magazine</a></li>
+</ul>
 </section>
 
-<section aria-labelledby="st">
-<h2 id="st">Self-test</h2>
-<details class="q"><summary>Verification vs validation?</summary>Verification: it meets the spec (built it right). Validation: it meets the customer's real need (built the right thing).</details>
-<details class="q"><summary>Name the 4 verification methods.</summary>Inspection, analysis, demonstration, test.</details>
-<details class="q"><summary>Why do problems show up at interfaces?</summary>Each owner tests their part alone. Nobody owns the join unless an ICD gives it an owner and a number.</details>
-<details class="q"><summary>Budget slices of 4, 5, 3 and 6 µm: worst case vs RSS?</summary>Worst case 18 µm. RSS √86 ≈ 9.3 µm.</details>
-<details class="q"><summary>What makes a requirement good?</summary>One idea, a number, a way to test it, and a link back to a customer need.</details>
-</section>
-
-<div class="band close">
-<h2>The whole idea in one picture</h2>
-<svg viewBox="0 0 390 452" role="img" aria-label="Summary. Start with what the machine must do. Split it into parts. Build the parts. Join and test them. Check that it does the job. The joins between parts are where problems hide.">
-<path d="M92 76V112M112 168L150 226M240 226L278 168M298 112V76" fill="none" stroke="var(--ink)" stroke-width="2.200"/><path d="M86 104L92 113L98 104M141 220L151 227L150 215M268 172L279 167L280 179M292 84L298 75L304 84" fill="none" stroke="var(--ink)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M168 48H222M168 140H222" fill="none" stroke="var(--acc)" stroke-width="2.400" stroke-dasharray="5 5"/><text x="195" y="38" font-size="15" font-weight="600" text-anchor="middle" fill="var(--acc)">check</text><text x="195" y="130" font-size="15" font-weight="600" text-anchor="middle" fill="var(--acc)">check</text>
-<rect x="16" y="20" width="152" height="56" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="92.0" y="44.5" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">What must</text><text x="92.0" y="63.5" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">it do?</text><rect x="16" y="112" width="152" height="56" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="92.0" y="136.4" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Split it</text><text x="92.0" y="155.4" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">into parts</text><rect x="119" y="226" width="152" height="50" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.8"/><text x="195.0" y="256.9" text-anchor="middle" font-size="17" font-weight="600" fill="var(--bg)">Build the parts</text><rect x="222" y="112" width="152" height="56" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="298.0" y="136.4" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Join them</text><text x="298.0" y="155.4" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">and test</text><rect x="222" y="20" width="152" height="56" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="298.0" y="44.5" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Does it do</text><text x="298.0" y="63.5" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">the job?</text>
-<g font-size="16" font-weight="600" fill="var(--ink)" text-anchor="middle"><path d="M30 304H124V350H30ZM148 304H242V350H148ZM266 304H360V350H266Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.800"/><text x="77" y="333">Good part</text><text x="195" y="333">Good part</text><text x="313" y="333">Good part</text></g>
-<g fill="var(--acc)"><circle cx="136" cy="327" r="14"/><circle cx="254" cy="327" r="14"/></g><g font-size="19" font-weight="700" fill="var(--onacc)" text-anchor="middle"><text x="136" y="334">?</text><text x="254" y="334">?</text></g>
-<path d="M24 378H366V420H24Z" fill="var(--acc)"/><text x="195" y="405" text-anchor="middle" font-size="18" font-weight="700" fill="var(--onacc)">Check the joins, not just the parts</text><text class="mark" x="366" y="440" text-anchor="end">tengkimyen.com</text></svg>
-<p class="note">Plan down the left, check up the right, and watch the joins.</p>
-</div>
-
-<a class="next" href="tolerance-stack-up.html"><span>Next question</span><b>Every part passed. Why does the wafer touch?</b></a>
-
-<footer>All numbers and designs here are made-up teaching examples. They do not describe any employer's product. · <a href="index.html">More topics</a><p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to read and link. Please don't copy or republish without permission.</p></footer>
+<a class="next" href="https://tengkimyen.com/notes/error-budget.html"><span>Next question</span><b>The robot sometimes misses. What do you fix first?</b></a>
+<p><a href="https://tengkimyen.com/">See my portfolio</a></p>
+<footer>All numbers and designs here are made-up teaching examples. They do not describe any employer's product. · <a href="https://tengkimyen.com/notes/index.html">More topics</a><p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to read and link. Please don't copy or republish without permission.</p></footer>
 </div>
 <script src="notes.js"></script>
 <script src="puzzles.js"></script>

@@ -3,280 +3,409 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tolerance stack-up: worst case or RSS?</title>
-<meta name="description" content="Worst case adds every tolerance; RSS adds them statistically. A 4-part worked example, which part to fix first, and a calculator.">
+<title>Tolerance Stack-Up Example: Why Is One Spot Out of Focus?</title>
+<meta name="claude:search" content="A plain-words tolerance stack-up story. The chuck is flat and the wafer is flat, yet one spot is out of focus. Tap to drop dust grains on a solid chuck and a pin chuck, then drag a pin to trade sag against how many grains land on a pin. Numbers at the end for engineers.">
+<meta name="description" content="Tolerance stack-up example: the chuck and the wafer both pass, yet one spot is out of focus. A dust grain joins the stack. Why a chuck that touches less wins.">
 <link rel="canonical" href="https://tengkimyen.com/notes/tolerance-stack-up.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Teng Kim Yen">
-<meta property="og:title" content="Tolerance stack-up: worst case or RSS?">
-<meta property="og:description" content="Worst case adds every tolerance; RSS adds them statistically. A 4-part worked example, which part to fix first, and a calculator.">
+<meta property="og:title" content="The chuck is flat. The wafer is flat. Why is one spot out of focus?">
+<meta property="og:description" content="Tolerance stack-up example: the chuck and the wafer both pass, yet one spot is out of focus. A dust grain joins the stack. Why a chuck that touches less wins.">
 <meta property="og:url" content="https://tengkimyen.com/notes/tolerance-stack-up.html">
 <meta property="og:image" content="https://tengkimyen.com/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cutaway drawing of a simple wafer inspection machine">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tolerance stack-up: worst case or RSS?", "description": "Worst case adds every tolerance; RSS adds them statistically. A 4-part worked example, which part to fix first, and a calculator.", "url": "https://tengkimyen.com/notes/tolerance-stack-up.html", "mainEntityOfPage": "https://tengkimyen.com/notes/tolerance-stack-up.html", "image": "https://tengkimyen.com/share.png", "datePublished": "2026-12-14", "dateModified": "2026-12-15", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://tengkimyen.com/#person", "name": "Teng Kim Yen", "url": "https://tengkimyen.com/", "jobTitle": "Senior Mechanical Design Engineer", "address": {"@type": "PostalAddress", "addressCountry": "SG"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The chuck is flat. The wafer is flat. Why is one spot out of focus?", "description": "Tolerance stack-up example: the chuck and the wafer both pass, yet one spot is out of focus. A dust grain joins the stack. Why a chuck that touches less wins.", "url": "https://tengkimyen.com/notes/tolerance-stack-up.html", "mainEntityOfPage": "https://tengkimyen.com/notes/tolerance-stack-up.html", "image": "https://tengkimyen.com/share.png", "datePublished": "2026-12-14", "dateModified": "2026-12-18", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://tengkimyen.com/#person", "name": "Teng Kim Yen", "url": "https://tengkimyen.com/", "jobTitle": "Senior Mechanical Design Engineer", "address": {"@type": "PostalAddress", "addressCountry": "SG"}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>try{const t=localStorage.getItem('notes-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="note.css">
 <style>
-.bx{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
-.hs{fill:var(--ink)}
-.gp{fill:var(--pink);opacity:.28}
-.tx{fill:var(--ink);font:500 13.5px Barlow,system-ui,sans-serif}
-.tx.p{fill:var(--pink);font-weight:600}
-.tx.inv{fill:var(--bg)}
-.ln{stroke:var(--ink);stroke-width:1.4;fill:none}
-.dl{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3;fill:none}
-.range{position:relative;height:150px;margin:14px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:5px}
-.range .r{position:absolute;height:22px;border-radius:5px;display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:600;white-space:nowrap}
-.range .wc{top:22px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-.range .rs{top:62px;background:var(--ink);color:var(--bg)}
-.range .lim{position:absolute;top:10px;bottom:28px;border-left:3px solid var(--pink)}
-.range .lim span{position:absolute;bottom:-24px;left:-30px;width:60px;text-align:center;font-size:13px;color:var(--pink);font-weight:600}
-.range .nm{position:absolute;top:10px;bottom:40px;border-left:2px dotted var(--mute)}
-.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding:0 2px}
-.fix{display:grid;gap:10px;margin:12px 0}
-.fix div{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:12px 14px}
-.fix div.ok{border-color:var(--pink)}
-.fix strong{display:block}
+.tap{display:block;width:100%;height:auto;background:var(--sheet);border-radius:6px;touch-action:manipulation;cursor:crosshair;font-family:Barlow,system-ui,sans-serif}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.row2 button{min-height:52px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);font-weight:700;font-size:17px;cursor:pointer}
+.drag{display:block;width:100%;height:auto;background:var(--sheet);border-radius:6px 6px 0 0;touch-action:none;font-family:Barlow,system-ui,sans-serif}
+.drag .hd{cursor:grab}.drag .hd:focus{outline:none}.drag .hd:focus-visible circle.ring{stroke-width:5}
+.cnt{display:flex;gap:10px;margin:10px 0 0;font-weight:700;font-size:18px;line-height:1.3}
+.cnt p{flex:1;margin:0;padding:10px 12px;border-radius:6px;background:var(--sheet)}
+.cnt b{display:block;font-size:30px;line-height:1.1;color:var(--pink)}
 </style>
+<script>try{const t=localStorage.getItem('notes-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
-<nav class="top" aria-label="Site"><a href="index.html">All notes</a><a href="#calc">Calculator</a><a href="https://tengkimyen.com/">Portfolio</a><button type="button" class="mode" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4A7 7 0 0 0 20 14.500Z"/></svg></button></nav>
-
+<nav class="top" aria-label="Site"><a href="https://tengkimyen.com/notes/index.html">All notes</a><a href="https://tengkimyen.com/">Portfolio</a><button type="button" class="mode" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4A7 7 0 0 0 20 14.5Z"/></svg></button></nav>
 <header class="hero">
-<h1>Every part passed. Why does the wafer touch? <span class="sub">Tolerance stack-up: worst case vs RSS</span></h1>
-<div class="puzzle" data-puzzle="wafer"><noscript>This model needs JavaScript.</noscript></div>
-<p class="note">Made-up numbers. Not to scale.</p>
-<p class="lede">Will the parts fit every time? Simple version first, then a full worked example, then a calculator for your own numbers.</p>
+<h1>The chuck is flat. The wafer is flat. Why is one spot out of focus? <span class="sub">Tolerance stack-up example, in plain words</span></h1>
+<p class="lede"><strong>The table that holds the wafer passed its test. The wafer passed its test. Put the wafer on the table, and one small spot comes out of focus. Why?</strong></p>
 </header>
 
-<section class="kid" aria-labelledby="k">
-<h2 id="k">The simple version</h2>
+<section aria-labelledby="d">
+<h2 id="d">What does this machine do?</h2>
+<figure><svg viewBox="0 0 390 250" role="img" aria-label="A camera looks down at a wafer lying on a flat table, the chuck. Zoomed in: the camera sees sharp only inside a thin slice, 200 nanometres thick.">
+<rect x="58" y="26" width="44" height="30" rx="3" fill="var(--ink)"/><path d="M68 56l-5 16h34l-5-16" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<text x="80" y="18" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">Camera</text>
+<path d="M80 76V136" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="14" y="140" width="132" height="6" rx="1.5" class="wf o"/>
+<rect x="10" y="146" width="140" height="34" class="ta o"/>
+<text x="80" y="168" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">Chuck</text>
+<text x="80" y="134" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">Wafer</text>
+<text x="80" y="204" font-size="13.5" font-weight="600" fill="var(--mute)" text-anchor="middle">Suction holds it down</text>
+<path d="M150 140L196 58M150 146L196 214" stroke="var(--mute)" stroke-width="1.4" stroke-dasharray="4 4"/>
+<rect x="196" y="40" width="182" height="180" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<rect x="198" y="92" width="178" height="66" fill="var(--pink)" fill-opacity=".15"/>
+<path d="M198 92H376" stroke="var(--pink)" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M198 158H376" stroke="var(--ink)" stroke-width="3"/><path d="M366 96v58M361 102l5-6 5 6M361 148l5 6 5-6" fill="none" stroke="var(--pink)" stroke-width="2"/>
+<text x="287" y="62" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">Zoom: the sharp slice</text>
+<text x="206" y="86" font-size="14" font-weight="700" fill="var(--pink)">Sharp slice, 200 nm</text>
+
+<text x="206" y="152" font-size="14" font-weight="600" fill="var(--ink)">Wafer top: inside, sharp</text>
+<text x="287" y="210" font-size="13.5" font-weight="600" fill="var(--mute)" text-anchor="middle">Outside the slice = blurry</text>
+<text class="mark" x="382" y="244" text-anchor="end">tengkimyen.com</text></svg></figure>
 <ul class="b">
-<li>In the model, 4 parts are each a tiny bit off. If they are all off the same way, the small errors add up and the wafer can touch the shelf</li>
-<li>A wafer is the thin, fragile disc that chips are made on</li>
-<li>Now stack 4 books. Each one is "about 2 cm" but really 1.9 to 2.1 cm</li>
-<li>If every book is thick at the same time, the stack is 0.4 cm too tall. That's <strong>worst case</strong></li>
-<li>In real life, some books are thick and some are thin, so they partly cancel out</li>
-<li>Planning for that cancelling is <strong>RSS</strong>: more realistic, but a small gamble</li>
+<li>Chips are made on a thin round plate, called a wafer</li>
+<li>This machine looks for tiny flaws on the wafer</li>
+<li>A camera takes photos of the wafer, one patch at a time</li>
+<li>The wafer lies on a flat table, called a chuck</li>
+<li>Suction pulls the wafer down onto the chuck, so it can't slide</li>
+<li>The camera sees sharp only in a very thin slice of height</li>
+<li>Before each photo, the camera moves its focus to the right height. Then every spot inside that one photo must sit in the sharp slice</li>
+<li>Like a phone camera close up: one distance is sharp, nearer or further is blurry</li>
+<li>Here the sharp slice is 200 nm thick (made up). Every spot inside one photo must sit inside it</li>
+<li>Each error below pushes some spot higher. So we add them up, and the total must stay under 200</li>
+<li>nm = nanometre, a very tiny length. A hair is about 80,000 nm wide</li>
 </ul>
-<p><strong>Stack-up = adding up small size errors to see if the parts still fit.</strong></p>
 </section>
 
-<section aria-labelledby="pm">
-<h2 id="pm">Why it matters in a clean, precise machine</h2>
+<section aria-labelledby="t">
+<h2 id="t">Why was the chuck made solid?</h2>
 <ul class="b">
-<li>In a standard 300 mm wafer box, the slots are only 10 mm apart. The robot, the wafer and the safe gaps must all fit in that</li>
-<li>If the wafer touches, it gets scratched, and scratches make dust</li>
-<li>Frame, guide, robot and blade each add a small error</li>
-<li>Same sum as the 4 parts below, just with different parts</li>
+<li>The old chuck is one solid, polished block</li>
+<li>It holds the wafer everywhere, so the wafer can't droop anywhere</li>
+<li>A solid block is easy to polish flat</li>
+<li>Its top is at most 50 nm off flat (made up). Passed</li>
+<li>The wafer is not perfectly even. Inside one photo, its thickness changes at most 90 nm (made up). Passed</li>
+<li>Add them up: 50 + 90 = 140. Under 200. It fits</li>
+<li>Adding up small errors like this is called a tolerance stack-up</li>
+<li>Tested with clean wafers, in a clean room. Every photo was sharp</li>
+</ul>
+</section>
+
+<section aria-labelledby="w">
+<h2 id="w">What went wrong?</h2>
+<ul class="tri">
+<li><svg viewBox="0 0 132 104" aria-hidden="true"><rect class="ta o" x="16" y="52" width="100" height="26"/><path d="M16 46H116" stroke="var(--pink)" stroke-width="2" stroke-dasharray="4 4"/><text class="mark" x="126" y="100" text-anchor="end">tengkimyen.com</text></svg><div><b>Chuck alone</b><p>Measured flat, to 50 nm. Passed.</p></div></li>
+<li><svg viewBox="0 0 132 104" aria-hidden="true"><rect class="wf o" x="16" y="46" width="100" height="8" rx="2"/><path d="M16 64H116" stroke="var(--mute)" stroke-width="1.5"/><text class="mark" x="126" y="100" text-anchor="end">tengkimyen.com</text></svg><div><b>Wafer alone</b><p>Even, to 90 nm. Passed.</p></div></li>
+<li><svg viewBox="0 0 132 104" aria-hidden="true"><rect class="ta o" x="16" y="58" width="100" height="22"/><circle cx="66" cy="55" r="3.5" fill="var(--pink)"/><path class="wf o" d="M16 52H50Q66 32 82 52H116V58H82Q66 40 50 58H16Z"/><text class="mark" x="126" y="100" text-anchor="end">tengkimyen.com</text></svg><div><b>Together</b><p>A dust grain sits under the wafer. Suction pulls the wafer down over it. One spot bulges up.</p></div></li>
+</ul>
+<ul class="b">
+<li>Wafers travel through many machines before this one</li>
+<li>Now and then, one brings a tiny grain of dust on its back</li>
+<li>The grain gets trapped between the wafer and the chuck</li>
+<li>Suction pulls the wafer down over it, like a sheet over a pea</li>
+<li>That spot bulges up. The bulge lifts it out of the sharp slice</li>
+<li>Nobody saw it in the test: the test wafers were clean</li>
+<li>Engineers draw every part with its size, then add up the sizes. Dust is on no drawing. But it still adds height</li>
+</ul>
+</section>
+
+<section aria-labelledby="s">
+<h2 id="s">How can one grain do that?</h2>
+<figure><svg viewBox="0 0 390 236" role="img" aria-label="Three bars added end to end: chuck 50, wafer 90, dust bulge 600. Total 740. The limit is 200. Without dust the total is 140, which fits.">
+<text x="14" y="26" font-size="16" font-weight="700" fill="var(--ink)">Heights added up, in nm</text>
+<text x="14" y="58" font-size="15" font-weight="700" fill="var(--ink)">Clean wafer</text>
+<text x="376" y="58" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="end">50 + 90 = 140 ✓</text>
+<rect x="14" y="66" width="23.5" height="30" fill="var(--ink)"/><rect x="38.5" y="66" width="42.3" height="30" fill="var(--mid)"/>
+<text x="14" y="134" font-size="15" font-weight="700" fill="var(--pink)">With one grain</text>
+<text x="376" y="134" font-size="15" font-weight="700" fill="var(--pink)" text-anchor="end">50 + 90 + 600 = 740 ✗</text>
+<rect x="14" y="142" width="23.5" height="30" fill="var(--ink)"/><rect x="38.5" y="142" width="42.3" height="30" fill="var(--mid)"/><rect x="81.8" y="142" width="282" height="30" fill="var(--pink)"/>
+<text x="222" y="162" font-size="15" font-weight="700" fill="var(--onacc)" text-anchor="middle">Dust bulge 600</text>
+<path d="M108 62V100M108 138V184" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="108" y="202" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">Limit 200</text>
+<text x="14" y="224" font-size="13.5" font-weight="600" fill="var(--mute)">Dark = chuck 50. Grey = wafer 90. Made up</text>
+<text class="mark" x="382" y="230" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li>The grain is 1,000 nm across (made up). Far too small to see</li>
+<li>Suction squashes it a bit, but it stays about 600 nm tall. (Squashed by 4 parts in 10, made up: 1,000 − 400 = 600)</li>
+<li>Add it up: 50 + 90 + 600 = 740. The limit is 200. Far over</li>
+<li>The chuck and the wafer use only 140 of the 200. The grain alone uses 600</li>
+<li>Engineers call this bulge a hot spot. It isn't hot. That's just the name</li>
+</ul>
+<h3>Try it</h3>
+<p>Tap anywhere on a chuck to drop a dust grain. It lands on both chucks, at the same spot. A pin chuck holds the wafer on tiny pins. More on it below.</p>
+<svg class="tap" id="drop" viewBox="0 0 390 350" role="img" aria-label="Two chucks seen from above. Tap to drop dust." tabindex="0"></svg>
+<div class="cnt" aria-live="polite"><p>Solid chuck<b id="n1">0</b>bulges</p><p>Pin chuck<b id="n2">0</b>bulges</p></div>
+<p class="say" id="s1">Tap a chuck to drop a grain.</p>
+<div class="row2"><button type="button" id="rain">Sprinkle 50 grains</button><button type="button" id="wipe">Clean both</button></div>
+<p class="note">Seen from above, zoomed in a lot. Pin chuck: pins 3 mm apart. The grains are drawn much bigger than real. Below each chuck: a side view of the last grain.</p>
+</section>
+
+<section aria-labelledby="c">
+<h2 id="c">What could we fix?</h2>
+<ul class="b">
+<li>Prices and times here are made up</li>
+<li><strong>Polish the chuck flatter, 50 down to 10:</strong> no. 10 + 90 + 600 = 700. The grain is still there. S$6,000</li>
+<li><strong>Clean the chuck every hour:</strong> no. The dust comes in on the back of each new wafer. And the machine stops 10 minutes every hour</li>
+<li><strong>Ask for cleaner wafers:</strong> helps, but not enough alone. The wafers belong to the customer, and some dust always gets through. Do it as well</li>
+<li><strong>Move the focus up to the bulge:</strong> no. The same photo also shows flat wafer around it. Focus up, and the flat part blurs. Focus down, and the bulge blurs</li>
+<li><strong>A pin chuck, pins 4 mm apart:</strong> fewer grains land on a pin than at 3 mm. But the wafer droops more between pins (explained below): 80 nm. 50 + 90 + 80 = 220. Over</li>
+<li><strong>Pins 2 mm apart, with tops half as wide:</strong> the sums work too. But tiny tops wear and chip quickly, and each small top pushes on a smaller spot, so it can mark the wafer. S$7,000</li>
+<li><strong>A pin chuck, pins 3 mm apart:</strong> works. About 98 of every 100 grains fall harmlessly between the pins. It droops only 25: 50 + 90 + 25 = 165. S$4,500. <strong>The pick</strong></li>
+</ul>
+</section>
+
+<section aria-labelledby="l">
+<h2 id="l">Why does touching less help?</h2>
+<ul class="b">
+<li>A pin chuck holds the wafer on many tiny pins, like a bed of nails</li>
+<li>The pins touch the wafer at only about 2 parts in 100 of its back</li>
+<li>So a grain almost always lands in a gap between pins</li>
+<li>Between pins, the floor is far lower: about 100 times the grain's height (made up). The grain fits under the wafer, and the wafer stays flat</li>
+<li>Like a table on a crumb: a big flat foot rocks on it. Thin legs miss it</li>
+</ul>
+<h3>So why not pins far apart?</h3>
+<ul class="b">
+<li>Between two pins, nothing holds the wafer up</li>
+<li>Suction pulls it down. It sags a tiny bit, like a hammock</li>
+<li>Pins further apart: fewer grains land on a pin, but more sag</li>
+<li>The sag grows very fast. Twice the gap = 16 times the sag</li>
+</ul>
+<p><strong>Try it:</strong> drag the right pin. Find the widest gap that still fits under 200.</p>
+<div class="m">
+<svg class="drag" id="sag" viewBox="0 0 390 236" role="img" aria-labelledby="ws"></svg>
+<div class="add" style="--at:57.14%" aria-hidden="true"><i></i><i></i><i class="p"></i><u></u></div>
+<p class="lim" style="--at:57.14%">Limit 200</p>
+<p class="wsum" id="ws" aria-live="polite"></p>
+</div>
+<p class="note">Side view. The sag is drawn much bigger than real. Bar: dark = chuck 50, grey = wafer 90, orange = sag.</p>
+<ul class="b">
+<li>2 mm: sag 5. Total 145. Fits, but 4 grains in 100 land on a pin</li>
+<li><strong>3 mm: sag about 25. Total 165, 35 to spare. About 2 grains in 100 land on a pin. The pick</strong></li>
+<li>4 mm: sag 80. Total 220. Over</li>
+<li>5 mm: sag about 195. Total 335. Far over</li>
 </ul>
 </section>
 
 <section aria-labelledby="p">
-<h2 id="p">The problem</h2>
+<h2 id="p">How do we know it worked?</h2>
+<figure><svg id="test" viewBox="0 0 390 282" role="img" aria-label="300 grains dropped on each chuck. Solid chuck: all 300 make a bulge. Pin chuck at 3 millimetres: 4 make a bulge."></svg></figure>
 <ul class="b">
-<li>Three parts sit inside a housing pocket</li>
-<li>The cover has a lip. It needs a gap of <strong>at least 0.30 mm</strong>, or it won't close</li>
-</ul>
-<figure>
-<svg viewBox="0 0 400 244" role="img" aria-label="Housing pocket of depth A with spacer B, bearing C and shaft shoulder D stacked inside, leaving a gap at the top. Gap equals A minus B minus C minus D.">
-<text class="tx p" x="200" y="16" text-anchor="middle">Gap = A − B − C − D  (needs ≥ 0.30)</text>
-<path class="hs" d="M60 30V212H340V30H300V190H100V30Z"/>
-<rect class="gp" x="110" y="30" width="180" height="22"/>
-<text class="tx p" x="200" y="46" text-anchor="middle">gap</text>
-<rect class="bx" x="110" y="52" width="180" height="40"/><text class="tx" x="200" y="76" text-anchor="middle">D shoulder 14.50 ±0.08</text>
-<rect class="bx" x="110" y="92" width="180" height="44"/><text class="tx" x="200" y="118" text-anchor="middle">C bearing 15.00 ±0.05</text>
-<rect class="bx" x="110" y="136" width="180" height="54"/><text class="tx" x="200" y="167" text-anchor="middle">B spacer 20.00 ±0.05</text>
-<path class="dl" d="M30 30H60M30 190H100"/>
-<path class="ln" d="M38 30V190M33 30H43M33 190H43"/>
-<text class="tx" x="26" y="110" text-anchor="middle" transform="rotate(-90 26 110)">A depth 50.00 ±0.10</text>
-<text class="mark" x="398" y="239" text-anchor="end">tengkimyen.com</text></svg>
-<figcaption>Made-up part sizes in mm. Not to scale.</figcaption>
-</figure>
-</section>
-
-<section aria-labelledby="w">
-<h2 id="w">Worked example, step by step</h2>
-<h3>1 · Nominal gap</h3>
-<div class="eq">50.00 − 20.00 − 15.00 − 14.50 = 0.50 mm</div>
-<h3>2 · Worst case: add every tolerance</h3>
-<div class="eq">0.10 + 0.05 + 0.05 + 0.08 = ±0.28
-Gap range: 0.22 to 0.78 mm   ✗ min below 0.30</div>
-<h3>3 · RSS: square, add, square root</h3>
-<div class="eq">√(0.10² + 0.05² + 0.05² + 0.08²) = √0.0214 = ±0.146
-Gap range: 0.354 to 0.646 mm ✓ min above 0.30</div>
-<h3>4 · See it</h3>
-<div class="range" role="img" aria-label="On a scale from 0.1 to 0.9 mm, the worst-case gap runs from 0.22 to 0.78 and crosses below the 0.30 limit. The RSS gap runs from 0.354 to 0.646 and stays above it.">
-<div class="nm" style="left:50%"></div>
-<div class="r wc" style="left:15%;width:70%">Worst case</div>
-<div class="r rs" style="left:31.75%;width:36.5%">RSS</div>
-<div class="lim" style="left:25%"><span>min 0.30</span></div>
-</div>
-<div class="axis"><span>0.1</span><span>0.3</span><span>0.5</span><span>0.7</span><span>0.9 mm</span></div>
-<h3>5 · Which part drives it?</h3>
-<p>Each part's share of the RSS (tolerance² ÷ total):</p>
-<div class="bars">
-<div class="bar win"><span>A housing</span><i style="width:46.7%"></i><b>47%</b></div>
-<div class="bar"><span>D shoulder</span><i style="width:29.9%"></i><b>30%</b></div>
-<div class="bar"><span>B spacer</span><i style="width:11.7%"></i><b>12%</b></div>
-<div class="bar"><span>C bearing</span><i style="width:11.7%"></i><b>12%</b></div>
-</div>
-<ul class="b"><li>If you must tighten, start with the biggest share. Tightening B or C barely helps</li></ul>
-<h3>6 · Three ways to fix it</h3>
-<div class="fix">
-<div><strong>Tighten A to ±0.05</strong>Worst case ±0.23, so the min is 0.27. Still fails, and machining costs more</div>
-<div class="ok"><strong>Re-centre: make D 14.42 nominal</strong>Nominal gap 0.58, worst case 0.30 to 0.86 ✓. Costs nothing on paper. Check the 0.86 max is still OK</div>
-<div><strong>Accept RSS</strong>Only with proof: high volume, a centred process and Cpk ≥ 1.33 data from the supplier</div>
-</div>
-</section>
-
-<section id="calc" aria-labelledby="c">
-<style>
-#rows{display:grid;gap:8px;margin:10px 0}
-.crow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.9fr) 44px;gap:6px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:8px}
-.crow label{display:grid;gap:2px;font-size:14px;color:var(--mute)}
-.crow input,.crow select,.lims input{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);padding:6px 8px;width:100%}
-.crow button,.cbtn{min-height:44px;border-radius:5px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
-.cbtn{padding:0 14px;background:var(--card)}
-@media(max-width:560px){.crow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.95fr)}.crow .rm{justify-self:end;width:44px}.crow .nmf{grid-column:1/3}.crow .rm{grid-row:1;grid-column:3}}
-.lims{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.lims label{display:grid;gap:2px;font-size:13px;color:var(--mute);flex:1 1 140px}
-#out{background:var(--sheet);color:var(--ink);border-radius:6px;padding:16px 18px;margin-top:14px}
-#out .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
-#out .big div span{display:block;font-size:13px;opacity:.75}
-#out .big div b{font:600 22px/1.2 Barlow,system-ui,sans-serif}
-#out .v{font-weight:600}
-#out .v.bad{color:var(--pink)}
-</style>
-<h2 id="c">Calculator: try your own stack</h2>
-<ul class="b">
-<li>One row per part. <strong>+</strong> means it makes the gap bigger, <strong>−</strong> means smaller</li>
-<li>Tolerances are ± (equal both ways)</li>
-<li>Your numbers stay in this browser</li>
-</ul>
-<div id="rows"></div>
-<div class="row" style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="cbtn" id="add">+ Add part</button><button type="button" class="cbtn" id="reset">Reset to example</button></div>
-<div class="lims">
-<label>Gap must be at least<input id="gmin" type="number" step="any" inputmode="decimal"></label>
-<label>Gap must be at most (optional)<input id="gmax" type="number" step="any" inputmode="decimal"></label>
-</div>
-<div id="out" role="status" aria-live="polite">
-<div class="big">
-<div><span>Nominal gap</span><b id="onom"></b></div>
-<div><span>Worst case</span><b id="owc"></b><div class="v" id="vwc"></div></div>
-<div><span>RSS</span><b id="orss"></b><div class="v" id="vrss"></div></div>
-</div>
-<h3>Share of variation</h3>
-<div class="bars" id="cbars"></div>
-</div>
-</section>
-
-<section aria-labelledby="ex">
-<h2 id="ex">The expert version</h2>
-<ul class="b">
-<li>RSS assumes the parts are <strong>independent, normally distributed, centred</strong>, and the tolerance = ±3σ</li>
-<li>Few parts (2 or 3): RSS is riskier to trust. Many parts: RSS saves a lot</li>
-<li>Real processes drift off centre, so many teams inflate RSS (×1.5) or run a Monte Carlo. Here ×1.5 gives a min of 0.28, so it fails</li>
-<li>Use worst case for safety, for clashes that break things, and for low volume</li>
-<li>3D stacks: each term gets a sensitivity (how much the gap moves per mm of that part). Angles and GD&amp;T (position, flatness) add terms</li>
-<li>Precision machines use the same maths for error budgets in µm. <a href="systems-engineering.html#bud">See budgets →</a></li>
+<li>Put wafers with dusty backs on purpose on each chuck: 300 grains on each</li>
+<li>Photograph every patch. Count the out-of-focus spots</li>
+<li>Solid chuck: 300 grains, 300 blurry spots</li>
+<li>Pin chuck, 3 mm: 300 grains, 4 blurry spots. (Expected: 300 × 1.8 ÷ 100 = about 5. A small test wobbles a bit)</li>
+<li>Then clean wafers: the highest spot measured 160 nm (made up). Under the 165 the sum allows. The sag fits</li>
+<li>Made-up teaching numbers, like the rest of the page</li>
 </ul>
 </section>
 
-<section aria-labelledby="say">
-<h2 id="say">How I'd say it in an interview</h2>
-<p class="say">"I draw the loop first, then run worst case. If it fails, I try re-centring a nominal first, because that is often free. Then I tighten the biggest contributor. I only lean on RSS when volume and supplier Cpk data back it up."</p>
+<section aria-labelledby="k">
+<h2 id="k">What to remember</h2>
+<p>Three words: stack, find, dodge.</p>
+<figure class="strip"><svg viewBox="0 0 390 560" role="img" aria-label="Picture strip in three parts. Stack: chuck 50, wafer 90, and dust 600, which is not on any drawing. Find: the biggest one is the dust, not a part. Dodge: a pin chuck lets the grain fall between pins, then check the new cost: sag 25, total 165, under 200.">
+<rect width="390" height="560" fill="var(--sheet)"/>
+<text x="14" y="36" font-size="23" font-weight="700" fill="var(--ink)">Not on the drawing? Stack it too.</text>
+<text x="14" y="57" font-size="15" font-weight="600" fill="var(--pink)">A crumb under a big flat foot. Thin legs miss it.</text>
+<circle cx="27" cy="88" r="14" fill="var(--ink)"/><text x="27" y="94" font-size="17" font-weight="700" fill="var(--bg)" text-anchor="middle">1</text>
+<text x="50" y="96" fill="var(--ink)" font-size="24" font-weight="700">Stack<tspan dx="9" fill="var(--mute)" font-size="15.5" font-weight="600">Every height, even ones not drawn</tspan></text>
+<rect x="40" y="186" width="300" height="20" class="ta o"/><text x="190" y="201" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">Chuck 50</text>
+<rect x="40" y="166" width="300" height="20" class="wf o"/><text x="190" y="181" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">Wafer 90</text>
+<path d="M40 166V132H340V166" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="190" y="154" font-size="14" font-weight="700" fill="var(--pink)" text-anchor="middle">Dust 600: on no drawing</text>
+<circle cx="27" cy="238" r="14" fill="var(--ink)"/><text x="27" y="244" font-size="17" font-weight="700" fill="var(--bg)" text-anchor="middle">2</text>
+<text x="50" y="246" fill="var(--ink)" font-size="24" font-weight="700">Find<tspan dx="9" fill="var(--mute)" font-size="15.5" font-weight="600">The biggest, even if it's not a part</tspan></text>
+<text x="20" y="282" font-size="15" font-weight="700" fill="var(--ink)">Chuck</text><rect x="90" y="270" width="18" height="16" fill="var(--ink)"/><text x="114" y="283" font-size="15" font-weight="700" fill="var(--ink)">50</text>
+<text x="20" y="306" font-size="15" font-weight="700" fill="var(--ink)">Wafer</text><rect x="90" y="294" width="32" height="16" fill="var(--mid)"/><text x="128" y="307" font-size="15" font-weight="700" fill="var(--ink)">90</text>
+<text x="20" y="330" font-size="15" font-weight="700" fill="var(--pink)">Dust</text><rect x="90" y="318" width="214" height="16" fill="var(--pink)"/><text x="310" y="331" font-size="15" font-weight="700" fill="var(--pink)">600</text>
+<path d="M161 262V342" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="5 4"/><text x="165" y="356" font-size="13.5" font-weight="600" fill="var(--ink)">Limit 200</text>
+<circle cx="27" cy="392" r="14" fill="var(--ink)"/><text x="27" y="398" font-size="17" font-weight="700" fill="var(--bg)" text-anchor="middle">3</text>
+<text x="50" y="400" fill="var(--ink)" font-size="24" font-weight="700">Dodge<tspan dx="9" fill="var(--mute)" font-size="15.5" font-weight="600">Then check what it makes worse</tspan></text>
+<rect x="30" y="488" width="330" height="10" class="ta o"/>
+<rect x="56" y="462" width="8" height="26" class="ta o"/><rect x="146" y="462" width="8" height="26" class="ta o"/><rect x="236" y="462" width="8" height="26" class="ta o"/><rect x="326" y="462" width="8" height="26" class="ta o"/>
+<path class="wf o" d="M30 456H60Q105 466 150 456Q195 466 240 456Q285 466 330 456H360V462H330Q285 472 240 462Q195 472 150 462Q105 472 60 462H30Z"/>
+<circle cx="195" cy="484" r="4" fill="var(--pink)"/><path d="M195 434v40M190 468l5 7 5-7" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="204" y="440" font-size="14" font-weight="700" fill="var(--pink)">Grain falls in the gap</text>
+<text x="14" y="524" font-size="15.5" font-weight="700" fill="var(--ink)">New cost: sag 25. 50 + 90 + 25 = 165 ✓</text>
+<text x="14" y="548" font-size="12" font-weight="500" fill="var(--mute)">Made up, in nm. Sag drawn bigger</text>
+<text class="mark" x="382" y="548" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li><strong>Stack:</strong> add every height, from the bottom of the chuck up to the wafer top. Include things that are on no drawing: dust, glue, a bent wafer</li>
+<li><strong>Find:</strong> look for the biggest one. It may not be a part at all</li>
+<li><strong>Dodge:</strong> change the design so the big one can't get in. Then check what the change makes worse. Here: sag</li>
+</ul>
+<p>The same 3 words work for other problems:</p>
+<ul class="b">
+<li><strong>A café table rocks.</strong> The table and floor are fine. A crumb sits under one leg. Thin feet are less likely to land on it</li>
+<li><strong>A phone screen protector has a bubble.</strong> The screen and the film are flat. One speck of dust lifts a big circle</li>
+<li><strong>A stack of tiles won't sit flat.</strong> Each tile is fine. One grain of sand between two lifts everything above</li>
+</ul>
 </section>
 
-<section aria-labelledby="st">
-<h2 id="st">Self-test</h2>
-<details class="q"><summary>Tolerances ±0.1, ±0.1, ±0.1, ±0.1: worst case vs RSS?</summary>Worst case ±0.4. RSS √0.04 = ±0.2.</details>
-<details class="q"><summary>Name 4 things RSS assumes.</summary>Independent parts, normal distribution, centred process, tolerance = ±3σ.</details>
-<details class="q"><summary>Worst case fails by 0.02 mm. What do you check first?</summary>Whether re-centring a nominal fixes it for free, then the biggest contributor.</details>
-<details class="q"><summary>When must you use worst case?</summary>Safety, clashes that break things, low volume, or when there's no process data.</details>
+<section aria-labelledby="e">
+<h2 id="e">For engineers: the numbers</h2>
+<ul class="spec" aria-label="The spec">
+<li class="h">The spec: aim and result</li>
+<li><b>Job</b>Hold the wafer so every patch is inside the camera's sharp slice</li>
+<li><b>Goal</b>Every point within 200 nm of focus</li>
+<li><b>Start</b>Clean wafer 140. With one backside grain: 740</li>
+<li><b>Cause</b>A trapped grain lifts the wafer. Solid chuck = every grain is trapped</li>
+<li><b>Fix</b>Pin chuck, pins 3 mm apart</li>
+<li><b>Result</b>Clean wafer: 165. About 2 in 100 grains still make a hot spot</li>
+<li><b>Cost</b>S$4,500. No time lost</li>
+<li class="n">All numbers made up</li>
+</ul>
+<h3>The stack</h3>
+<ul class="b">
+<li>Chuck flatness 50 + wafer thickness change 90 = 140</li>
+<li>Grain 1,000 nm, squashed by 4 parts in 10 (made up): 1,000 × 6 ÷ 10 = 600. Hard grains squash less, soft ones more</li>
+<li>Worst case: 50 + 90 + 600 = 740. Limit 200</li>
+<li>Added worst case on purpose: the grain is either there or not. When it is there, it counts whole</li>
+<li>Try your own stack: <a href="https://tengkimyen.com/notes/stack-up-calculator.html">tolerance stack-up calculator</a>, worst case and RSS</li>
+</ul>
+<h3>How many grains land on a pin</h3>
+<ul class="b">
+<li>Pin top: a square 0.4 mm wide. Area: 0.4 × 0.4 = 0.16 mm²</li>
+<li>Each pin looks after a square 3 mm wide: 3 × 3 = 9 mm²</li>
+<li>Chance a grain lands on a pin: 0.16 ÷ 9 = about 1.8 in 100. Call it 2</li>
+<li>4 mm apart: 0.16 ÷ 16 = 1 in 100. 2 mm apart: 0.16 ÷ 4 = 4 in 100</li>
+</ul>
+<h3>How much it sags</h3>
+<ul class="b">
+<li>A plate held at points sags with the gap × gap × gap × gap</li>
+<li>2 mm gap: 5 nm (made up). 3 mm: 5 × (3 ÷ 2)⁴ = 5 × 5.06 = about 25</li>
+<li>4 mm: 5 × 2⁴ = 5 × 16 = 80. 5 mm: 5 × 2.5⁴ = 5 × 39 = about 195</li>
+<li>Totals: 145, 165, 220, 335. Only 2 and 3 mm fit. At 3 mm, less than half as many grains land on a pin as at 2 mm</li>
+<li>Real full-thickness wafers sag only a few nm at these gaps. The sag here is made big so the trade shows. Thin wafers sag far more: sag grows with 1 ÷ (thickness × thickness × thickness)</li>
+<li>Smaller pin tops cut the chance without more sag: 0.2 × 0.2 = 0.04 mm². At 2 mm apart: 0.04 ÷ 4 = 1 in 100. Limits: wear, chipping, and pressure on the wafer</li>
+<li>For grains bigger than a pin top, use (pin width + grain size) squared, not pin width squared</li>
+</ul>
+<h3>When pins are not enough</h3>
+<ul class="b">
+<li><strong>A grain lands on a pin:</strong> about 2 in 100 still do. Clean the wafer backs too, and clean the pin tops at planned stops</li>
+<li><strong>Big flakes:</strong> a flake wider than the gap can bridge two pins. Filter the dust at its source</li>
+<li><strong>A bent wafer:</strong> a wafer that is already bowed may not pull flat on pins. Then it needs stronger suction or a different holder</li>
+<li><strong>Worn pins:</strong> pin tops wear and get dirty over time. Check the flatness again on a schedule</li>
+</ul>
+<p><span class="note">All sizes, prices and the 200 nm slice are made up. S$ = Singapore dollars. Real chucks use smaller pins and tighter numbers.</span></p>
 </section>
 
-<div class="band close">
-<h2>The whole idea in one picture</h2>
-<svg viewBox="0 0 390 464" role="img" aria-label="Summary. Four small errors: housing 0.10, shoulder 0.08, spacer 0.05, bearing 0.05. Worst case adds them all: the gap runs from 0.22 to 0.78 mm and crosses the 0.30 limit. RSS lets them partly cancel: the gap runs from 0.354 to 0.646 mm and stays clear. Re-centre first, then tighten the biggest error: the housing." style="display: block; width: 100%; height: auto; font-family: Barlow, sans-serif">
-<g><rect x="18" y="42" width="72" height="34" fill="var(--paper)" stroke="var(--acc)" stroke-width="2.6"/><text x="54" y="65" text-anchor="middle" font-size="17" font-weight="600" fill="var(--acc)">±0.10</text><text x="54" y="32" text-anchor="middle" font-size="15" fill="var(--ink)">Housing</text></g><g><rect x="112" y="42" width="72" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="148" y="65" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">±0.08</text><text x="148" y="32" text-anchor="middle" font-size="15" fill="var(--ink)">Shoulder</text></g><g><rect x="206" y="42" width="72" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="242" y="65" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">±0.05</text><text x="242" y="32" text-anchor="middle" font-size="15" fill="var(--ink)">Spacer</text></g><g><rect x="300" y="42" width="72" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/><text x="336" y="65" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">±0.05</text><text x="336" y="32" text-anchor="middle" font-size="15" fill="var(--ink)">Bearing</text></g>
-<g fill="none" stroke="var(--ink)" stroke-width="1.600"><path d="M54 76V94H336V76M148 76V94M242 76V94M195 94V118M189 110L195 119L201 110"/></g>
-<rect x="24" y="126" width="85.5" height="222" fill="var(--acc)" opacity=".140"/><path d="M109.5 126V356" stroke="var(--acc)" stroke-width="3"/>
-<text x="28" y="150" font-size="17" font-weight="600" fill="var(--acc)">Too tight</text><text x="119.5" y="150" font-size="17" font-weight="600" fill="var(--ink)">Fits</text>
-<text x="119.5" y="184" font-size="17" font-weight="600" fill="var(--ink)">Worst case: add them all</text>
-<rect x="75.3" y="194" width="239.4" height="30" fill="var(--ink)"/><rect x="75.3" y="194" width="34.2" height="30" fill="var(--acc)"/><text x="195.0" y="215" text-anchor="middle" font-size="17" font-weight="600" fill="var(--bg)">0.22 to 0.78</text>
-<text x="119.5" y="268" font-size="17" font-weight="600" fill="var(--ink)">RSS: some errors cancel</text>
-<rect x="132.6" y="278" width="124.8" height="30" fill="var(--ink)"/><text x="195.0" y="299" text-anchor="middle" font-size="17" font-weight="600" fill="var(--bg)">0.354 to 0.646</text>
-<path d="M24 348H366" stroke="var(--ink)" stroke-width="1.600"/><g font-size="15" fill="var(--ink)" text-anchor="middle"><text x="109.5" y="374" font-weight="700">0.30</text><text x="195.0" y="374">0.50</text><text x="280.5" y="374">0.70</text><text x="348" y="374">mm</text></g>
-<path d="M24 400H366V440H24Z" fill="var(--acc)"/><text x="195" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="var(--onacc)">Re-centre first, then fix the biggest</text><text class="mark" x="366" y="458" text-anchor="end">tengkimyen.com</text></svg>
-<p class="note">Each part passed, but the small errors add up. Re-centring is often free, so try it before you tighten anything.</p>
-</div>
+<section aria-labelledby="g">
+<h2 id="g">The real names</h2>
+<ul class="b">
+<li><strong>Tolerance stack-up:</strong> adding up every allowed error to see if the whole still fits</li>
+<li><strong>Chuck:</strong> the table that holds the wafer</li>
+<li><strong>Vacuum chuck:</strong> a chuck that holds the wafer by suction</li>
+<li><strong>Pin chuck:</strong> a chuck with many small pins. Also called a burl chuck</li>
+<li><strong>Depth of focus:</strong> the thin slice of height the camera sees sharp</li>
+<li><strong>Focus budget:</strong> the stack-up of every height against the depth of focus</li>
+<li><strong>Flatness:</strong> how far a surface is from a perfect plane</li>
+<li><strong>Thickness variation (TTV):</strong> how much the wafer's thickness changes across it</li>
+<li><strong>Backside particle:</strong> dust on the back of the wafer</li>
+<li><strong>Hot spot:</strong> an out-of-focus spot caused by a trapped particle</li>
+<li><strong>Contact ratio:</strong> the part of the wafer's back that touches the chuck. Here, about 2 in 100</li>
+<li><strong>Sag:</strong> how far the wafer droops between two pins</li>
+</ul>
+</section>
 
-<a class="next" href="material-selection.html"><span>Next question</span><b>Same heat. Which arm stays on target?</b></a>
+<section aria-labelledby="f">
+<h2 id="f">Where the facts come from</h2>
+<ul class="b">
+<li><a href="https://tdl-ir.tdl.org/handle/2152/31969">Dust between wafer and chuck bends the wafer out of flat: University of Texas thesis</a></li>
+<li><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7430104">Less contact area means less backside dust trouble, in inspection machines: US patent 7430104</a></li>
+<li><a href="https://SPIEDigitalLibrary.org/conference-proceedings-of-SPIE/9048.toc">Pins keep the touching area small, so less dust gets trapped: SPIE 9048</a></li>
+<li><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9941148">Wafers droop a little between the pins of a pin chuck: US patent 9941148</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Deflection_(engineering)">Sag grows with the span to the 4th power: Wikipedia, deflection</a></li>
+</ul>
+</section>
 
-<footer>All numbers and designs here are made-up teaching examples. They do not describe any employer's product. · <a href="index.html">More topics</a><p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to read and link. Please don't copy or republish without permission.</p></footer>
+<a class="next" href="https://tengkimyen.com/notes/material-selection.html"><span>Next question</span><b>No leak. Why does the chamber take almost 3 hours to empty?</b></a>
+<p><a href="https://tengkimyen.com/">See my portfolio</a></p>
+<footer>All numbers and designs here are made-up teaching examples. They do not describe any employer's product. · <a href="https://tengkimyen.com/notes/index.html">More topics</a><p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to read and link. Please don't copy or republish without permission.</p></footer>
 </div>
+<script src="notes.js"></script>
 <script>
 {
-const EX=[["A housing depth",50,0.10,1],["B spacer",20,0.05,-1],["C bearing",15,0.05,-1],["D shoulder",14.5,0.08,-1]];
-const KEY="stackup-calc-v1";
-const $=s=>document.querySelector(s);
-let st=null;
-try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!st||!Array.isArray(st.rows)||!st.rows.length)st={rows:EX.map(r=>[...r]),min:"0.30",max:""};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const f=n=>Number.isFinite(n)?n.toFixed(3):"–";
-
-function rowEl(i){
-  const d=document.createElement("div");d.className="crow";
-  d.innerHTML=`<label class="nmf">Part<input class="n" type="text"></label>
-<label>Nominal<input class="v" type="number" step="any" inputmode="decimal"></label>
-<label>± Tol<input class="t" type="number" step="any" min="0" inputmode="decimal"></label>
-<label>Effect<select class="s"><option value="1">+ gap</option><option value="-1">− gap</option></select></label>
-<button type="button" class="rm" aria-label="Remove part">✕</button>`;
-  const r=st.rows[i];
-  d.querySelector(".n").value=r[0];d.querySelector(".v").value=r[1];d.querySelector(".t").value=r[2];d.querySelector(".s").value=String(r[3]);
-  d.addEventListener("input",()=>{const k=[...$("#rows").children].indexOf(d);st.rows[k]=[d.querySelector(".n").value,parseFloat(d.querySelector(".v").value),Math.abs(parseFloat(d.querySelector(".t").value)),Number(d.querySelector(".s").value)];calc()});
-  d.querySelector(".rm").addEventListener("click",()=>{const k=[...$("#rows").children].indexOf(d);if(st.rows.length<=1)return;st.rows.splice(k,1);build()});
-  return d;
+/* Model 1: tap to drop dust. Two patches seen from above, 170 px square, pins 3 mm apart = 42.5 px, pin top 0.4 mm = 5.67 px */
+const sv=document.getElementById("drop"),NS="http://www.w3.org/2000/svg";
+const X0=[14,206],Y0=34,S=170,P=42.5,PS=P*0.4/3,calm=matchMedia("(prefers-reduced-motion: reduce)");
+let grains=[],last=null;
+const onPin=(u,v)=>{const f=a=>{const d=a-P/2-Math.round((a-P/2)/P)*P;return Math.abs(d)<=PS/2};return f(u)&&f(v)};
+const pins=x=>{let s="";for(let i=0;i<4;i++)for(let j=0;j<4;j++)s+=`<rect x="${(x+P/2+i*P-PS/2).toFixed(2)}" y="${(Y0+P/2+j*P-PS/2).toFixed(2)}" width="${PS.toFixed(2)}" height="${PS.toFixed(2)}" fill="var(--ink)"/>`;return s};
+const side=(x,pin,g)=>{ /* side view of the last grain, under each patch */
+  const top=282,band=`<rect x="${x}" y="${top-28}" width="${S}" height="28" fill="var(--pink)" fill-opacity=".14"/><path d="M${x} ${top-28}h${S}M${x} ${top}h${S}" stroke="var(--pink)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  let body=pin?`<rect class="ta o" x="${x}" y="${top+24}" width="${S}" height="12"/>`+[0,1,2,3].map(i=>`<rect class="ta o" x="${x+P/2+i*P-4}" y="${top+5}" width="8" height="19"/>`).join(""):`<rect class="ta o" x="${x}" y="${top+5}" width="${S}" height="31"/>`;
+  const m=x+S/2;let w=`<rect class="wf o" x="${x}" y="${top}" width="${S}" height="5"/>`,dot="",say="";
+  if(g){const up=pin&&!g.hit?0:42;
+    if(up){w=`<path class="wf o" d="M${x} ${top}H${m-36}Q${m} ${top-up*2} ${m+36} ${top}H${x+S}v5H${m+36}Q${m} ${top-up*2+5} ${m-36} ${top+5}H${x}Z"/>`;dot=`<circle cx="${m}" cy="${top+3}" r="3.5" fill="var(--pink)"/>`;say=`<text x="${m}" y="${top-up-12}" font-size="13.5" font-weight="700" fill="var(--pink)" text-anchor="middle">Bulge 600 ✗</text>`}
+    else{dot=`<circle cx="${m-21}" cy="${top+21}" r="3.5" fill="var(--mid)"/>`;say=`<text x="${m}" y="${top-36}" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">In a gap: flat ✓</text>`;}}
+  return band+body+w+dot+say;
+};
+const draw=()=>{
+  let s=`<text x="${X0[0]}" y="24" font-size="15" font-weight="700" fill="var(--ink)">Solid chuck</text><text x="${X0[1]}" y="24" font-size="15" font-weight="700" fill="var(--ink)">Pin chuck</text>`;
+  s+=`<rect x="${X0[0]}" y="${Y0}" width="${S}" height="${S}" class="ta o"/><rect x="${X0[1]}" y="${Y0}" width="${S}" height="${S}" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`+pins(X0[1]);
+  grains.forEach(g=>{X0.forEach((x,k)=>{const bad=k===0||g.hit;s+=bad?`<circle cx="${x+g.u}" cy="${Y0+g.v}" r="6" fill="none" stroke="var(--pink)" stroke-width="2"/><circle cx="${x+g.u}" cy="${Y0+g.v}" r="3" fill="var(--pink)"/>`:`<circle cx="${x+g.u}" cy="${Y0+g.v}" r="2.6" fill="var(--mid)"/>`})});
+  s+=side(X0[0],false,last)+side(X0[1],true,last);
+  s+=`<text x="14" y="342" font-size="13" font-weight="600" fill="var(--mute)">Side view. Pink band = the sharp slice</text><text class="mark" x="382" y="342" text-anchor="end">tengkimyen.com</text>`;
+  sv.innerHTML=s;
+  const b=grains.filter(g=>g.hit).length;
+  document.getElementById("n1").textContent=grains.length;document.getElementById("n2").textContent=b;
+  document.getElementById("s1").textContent=!grains.length?"Tap a chuck to drop a grain.":last.hit?"This one hit a pin top. Bad luck: it happens about 2 times in 100.":grains.length<3?"Solid chuck: a bulge. Pin chuck: the grain fell in a gap. Try to hit a pin.":`${grains.length} grains. Solid: ${grains.length} bulges. Pins: ${b}.`;
+};
+const add=(u,v)=>{last={u,v,hit:onPin(u,v)};grains.push(last)};
+sv.addEventListener("pointerdown",e=>{const r=sv.getBoundingClientRect(),k=390/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;
+  for(const x0 of X0)if(x>=x0&&x<=x0+S&&y>=Y0&&y<=Y0+S){add(x-x0,y-Y0);draw();return}});
+sv.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();add(4+Math.random()*(S-8),4+Math.random()*(S-8));draw()}});
+document.getElementById("rain").addEventListener("click",()=>{let n=0;const one=()=>{add(4+Math.random()*(S-8),4+Math.random()*(S-8));draw();if(++n<50)setTimeout(one,calm.matches?0:30)};if(calm.matches){for(let i=0;i<50;i++)add(4+Math.random()*(S-8),4+Math.random()*(S-8));draw()}else one()});
+document.getElementById("wipe").addEventListener("click",()=>{grains=[];last=null;draw()});
+draw();
 }
-function build(){const box=$("#rows");box.textContent="";st.rows.forEach((_,i)=>box.append(rowEl(i)));$("#gmin").value=st.min;$("#gmax").value=st.max;calc()}
-function verdict(el,lo,hi,mn,mx){
-  const okMin=!Number.isFinite(mn)||lo>=mn-1e-9,okMax=!Number.isFinite(mx)||hi<=mx+1e-9;
-  if(!Number.isFinite(mn)&&!Number.isFinite(mx)){el.textContent="";return}
-  el.textContent=okMin&&okMax?"✓ Passes":"✗ Fails "+(!okMin?"min":"max");
-  el.className="v"+(okMin&&okMax?"":" bad");
+{
+/* Model 2: drag the right pin. 60 px per mm, left pin at x 60. Sag drawn 0.2 px per nm */
+const sv=document.getElementById("sag"),seg=[...document.querySelectorAll(".add i")],ws=document.getElementById("ws");
+const L=60,PX=60,TOP=150,SAG=g=>5*Math.pow(g/2,4),HIT={2:"4 in 100",3:"about 2 in 100",4:"1 in 100",5:"less than 1 in 100"};
+let gap=2,live=2,drag=false;
+const draw=()=>{
+  const R=L+live*PX,sag=SAG(live),d=Math.min(sag*.2,60);
+  let p=`M14 ${TOP}H${L}`;for(let i=0;i<=24;i++){const t=i/24;p+=`L${(L+(R-L)*t).toFixed(1)} ${(TOP+d*16*t*t*(1-t)*(1-t)).toFixed(1)}`}p+=`H${376}`;
+  const g=Math.round(live),tot=50+90+Math.round(SAG(g));
+  sv.innerHTML=`<rect class="ta o" x="14" y="196" width="362" height="16"/>
+<rect class="ta o" x="${L-5}" y="${TOP+4}" width="10" height="42"/><rect class="ta o" x="${R-5}" y="${TOP+4}" width="10" height="42"/>
+<path d="${p}" fill="none" style="stroke:light-dark(#14202b,#0a1116)" stroke-width="9" stroke-linecap="round"/><path d="${p}" fill="none" style="stroke:light-dark(#8fa3c6,#a9bad3)" stroke-width="5" stroke-linecap="round"/>
+<path d="M${L} 122H${R}M${L} 116v12M${R} 116v12" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<text x="${(L+R)/2}" y="108" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="middle">Gap ${g} mm</text>
+<text x="${(L+R)/2}" y="${TOP+d+30}" font-size="15" font-weight="700" fill="var(--pink)" text-anchor="middle">Sag ${g===3||g===5?"about ":""}${Math.round(SAG(g))}</text>
+<text x="14" y="36" font-size="15" font-weight="700" fill="var(--ink)">Zoom: two of the many pins</text>
+<text x="14" y="56" font-size="14" font-weight="600" fill="var(--mute)">Grains that land on a pin: ${HIT[g]}</text>
+<g class="hd" tabindex="0" role="slider" aria-label="Gap between pins, in millimetres" aria-valuemin="2" aria-valuemax="5" aria-valuenow="${g}" aria-valuetext="${g} mm">
+<circle cx="${R}" cy="174" r="24" fill="transparent"/><circle class="ring" cx="${R}" cy="174" r="17" fill="var(--pink)" fill-opacity=".2" stroke="var(--pink)" stroke-width="3"/>
+<path d="M${R-9} 174h18M${R-5} 169l-5 5 5 5M${R+5} 169l5 5-5 5" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="14" y="228" font-size="13" font-weight="600" fill="var(--mute)">Drag the orange ring</text><text class="mark" x="382" y="228" text-anchor="end">tengkimyen.com</text>`;
+  const s=Math.round(SAG(g)),v=[50,90,s];seg.forEach((e,i)=>{e.style.width=Math.min(v[i],350-(i?v.slice(0,i).reduce((a,b)=>a+b):0))/350*100+"%";e.textContent=i===2&&s<20?"":v[i]});
+  const room=200-tot;
+  ws.textContent=`Gap ${g} mm: sag ${g===3||g===5?"about ":""}${s}. Total 50 + 90 + ${s} = ${tot}. `+(room<0?`Over by ${-room} ✗`:`${room} to spare ✓`)+`. Grains landing on a pin: ${HIT[g]}`;
+  const h=sv.querySelector(".hd");h.addEventListener("keydown",key);
+};
+const set=v=>{live=Math.max(2,Math.min(5,v));draw()};
+const key=e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(k){e.preventDefault();set(Math.round(live)+k);sv.querySelector(".hd").focus()}};
+const mm=e=>{const r=sv.getBoundingClientRect();return((e.clientX-r.left)*390/r.width-L)/PX};
+sv.addEventListener("pointerdown",e=>{const m=mm(e);if(Math.abs(m-live)<.5){drag=true;sv.setPointerCapture(e.pointerId);sv.style.touchAction="none";e.preventDefault()}});
+sv.addEventListener("pointermove",e=>{if(drag)set(mm(e))});
+const up=()=>{if(drag){drag=false;sv.style.touchAction="";set(Math.round(live))}};
+sv.addEventListener("pointerup",up);sv.addEventListener("pointercancel",up);
+draw();
 }
-function calc(){
-  const rows=st.rows.filter(r=>Number.isFinite(r[1])&&Number.isFinite(r[2]));
-  const nom=rows.reduce((a,r)=>a+r[3]*r[1],0);
-  const wc=rows.reduce((a,r)=>a+r[2],0);
-  const ss=rows.reduce((a,r)=>a+r[2]*r[2],0);const rss=Math.sqrt(ss);
-  const mn=parseFloat(st.min),mx=parseFloat(st.max);
-  $("#onom").textContent=f(nom);
-  $("#owc").textContent=f(nom-wc)+" to "+f(nom+wc);
-  $("#orss").textContent=f(nom-rss)+" to "+f(nom+rss);
-  verdict($("#vwc"),nom-wc,nom+wc,mn,mx);verdict($("#vrss"),nom-rss,nom+rss,mn,mx);
-  const cb=$("#cbars");cb.textContent="";
-  const shares=rows.map(r=>[r[0]||"Part",ss>0?r[2]*r[2]/ss*100:0]).sort((a,b)=>b[1]-a[1]);
-  shares.forEach(([n,p],i)=>{const d=document.createElement("div");d.className="bar"+(i===0&&p>0?" win":"");const s=document.createElement("span");s.textContent=n;const b=document.createElement("i");b.style.width=p.toFixed(1)+"%";const v=document.createElement("b");v.textContent=Math.round(p)+"%";d.append(s,b,v);cb.append(d)});
-  save();
-}
-$("#gmin").addEventListener("input",e=>{st.min=e.target.value;calc()});
-$("#gmax").addEventListener("input",e=>{st.max=e.target.value;calc()});
-$("#add").addEventListener("click",()=>{st.rows.push(["New part",0,0.05,-1]);build();const last=$("#rows").lastElementChild;last.querySelector(".n").focus()});
-$("#reset").addEventListener("click",()=>{st={rows:EX.map(r=>[...r]),min:"0.30",max:""};build()});
-build();
+{
+/* Test picture: 300 grains each. Solid all bulge; pins 4 bulge (fixed positions so the page reads the same every time) */
+const sv=document.getElementById("test"),bad=new Set([37,118,203,266]);let s="";
+const row=(y,name,isBad,label)=>{s+=`<text x="14" y="${y-12}" font-size="16" font-weight="700" fill="var(--ink)">${name}</text><text x="376" y="${y-12}" font-size="15" font-weight="700" fill="var(--pink)" text-anchor="end">${label}</text>`;
+  for(let i=0;i<300;i++){const cx=18+(i%30)*12,cy=y+Math.floor(i/30)*9,b=isBad(i);s+=`<circle cx="${cx}" cy="${cy}" r="${b?4:2.6}" fill="${b?"var(--pink)":"var(--mid)"}"/>`}};
+row(42,"Solid chuck",()=>true,"300 of 300 blurry");row(172,"Pin chuck, 3 mm",i=>bad.has(i),"4 of 300 blurry");
+s+=`<text x="14" y="274" font-size="13" font-weight="600" fill="var(--mute)">Each dot = 1 grain. Orange = a blurry spot</text><text class="mark" x="382" y="274" text-anchor="end">tengkimyen.com</text>`;
+sv.innerHTML=s;
 }
 </script>
-<script src="notes.js"></script>
-<script src="puzzles.js"></script>
 </body>
 </html>

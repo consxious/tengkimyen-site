@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tolerance Stack-Up Calculator: Worst Case and RSS</title>
+<meta name="description" content="Free tolerance stack-up calculator. Add your parts, see the gap by worst case and by RSS, and which part takes the biggest share. Your numbers stay in your browser.">
+<link rel="canonical" href="https://tengkimyen.com/notes/stack-up-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teng Kim Yen">
+<meta property="og:title" content="Tolerance stack-up calculator">
+<meta property="og:description" content="Free tolerance stack-up calculator. Add your parts, see the gap by worst case and by RSS, and which part takes the biggest share.">
+<meta property="og:url" content="https://tengkimyen.com/notes/stack-up-calculator.html">
+<meta property="og:image" content="https://tengkimyen.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cutaway drawing of a simple wafer inspection machine">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tolerance stack-up calculator", "url": "https://tengkimyen.com/notes/stack-up-calculator.html", "applicationCategory": "EngineeringApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "author": {"@type": "Person", "@id": "https://tengkimyen.com/#person", "name": "Teng Kim Yen", "url": "https://tengkimyen.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="note.css">
+<script>try{const t=localStorage.getItem('notes-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Site"><a href="https://tengkimyen.com/notes/index.html">All notes</a><a href="https://tengkimyen.com/">Portfolio</a><button type="button" class="mode" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4A7 7 0 0 0 20 14.5Z"/></svg></button></nav>
+<header class="hero">
+<h1>Tolerance stack-up calculator <span class="sub">Worst case and RSS, side by side</span></h1>
+<p class="lede">Add each part between two surfaces. See the smallest and largest gap, and which part uses up the most room.</p>
+</header>
+<section aria-label="Calculator">
+<style>
+#rows{display:grid;gap:8px;margin:10px 0}
+.crow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.9fr) 44px;gap:6px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:8px}
+.crow label{display:grid;gap:2px;font-size:14px;color:var(--mute)}
+.crow input,.crow select,.lims input{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);padding:6px 8px;width:100%}
+.crow button,.cbtn{min-height:44px;border-radius:5px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.cbtn{padding:0 14px;background:var(--card)}
+@media(max-width:560px){.crow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.95fr)}.crow .rm{justify-self:end;width:44px}.crow .nmf{grid-column:1/3}.crow .rm{grid-row:1;grid-column:3}}
+.lims{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.lims label{display:grid;gap:2px;font-size:13px;color:var(--mute);flex:1 1 140px}
+#out{background:var(--sheet);color:var(--ink);border-radius:6px;padding:16px 18px;margin-top:14px}
+#out .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+#out .big div span{display:block;font-size:13px;opacity:.75}
+#out .big div b{font:600 22px/1.2 Barlow,system-ui,sans-serif}
+#out .v{font-weight:600}
+#out .v.bad{color:var(--pink)}
+</style>
+
+<ul class="b">
+<li>One row per part. <strong>+</strong> means it makes the gap bigger, <strong>−</strong> means smaller</li>
+<li>Tolerances are ± (equal both ways)</li>
+<li>Your numbers stay in this browser</li>
+</ul>
+<div id="rows"></div>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="cbtn" id="add">+ Add part</button><button type="button" class="cbtn" id="reset">Reset to example</button></div>
+<div class="lims">
+<label>Gap must be at least<input id="gmin" type="number" step="any" inputmode="decimal"></label>
+<label>Gap must be at most (optional)<input id="gmax" type="number" step="any" inputmode="decimal"></label>
+</div>
+<div id="out" role="status" aria-live="polite">
+<div class="big">
+<div><span>Nominal gap</span><b id="onom"></b></div>
+<div><span>Worst case</span><b id="owc"></b><div class="v" id="vwc"></div></div>
+<div><span>RSS</span><b id="orss"></b><div class="v" id="vrss"></div></div>
+</div>
+<h3>Share of variation</h3>
+<div class="bars" id="cbars"></div>
+</div>
+</section>
+<section aria-labelledby="h">
+<h2 id="h">How to read it</h2>
+<ul class="b">
+<li><strong>Worst case:</strong> every part at its limit, all pushing the same way. Use it when a touch breaks something</li>
+<li><strong>RSS:</strong> adds with some luck, because parts rarely all hit their limit together. Use it only for errors that change from part to part</li>
+<li><strong>Share of variation:</strong> the part with the biggest bar is the one worth tightening first</li>
+<li>An error that is the same every time, like a lean or a trapped grain, counts whole. Don't put it through RSS</li>
+</ul>
+</section>
+<a class="next" href="https://tengkimyen.com/notes/tolerance-stack-up.html"><span>See it in a real case</span><b>The chuck is flat. The wafer is flat. Why is one spot out of focus?</b></a>
+<p><a href="https://tengkimyen.com/">See my portfolio</a></p>
+<footer>The example numbers are made up. They do not describe any employer's product. · <a href="https://tengkimyen.com/notes/index.html">More topics</a><p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to use and link. Please don't copy or republish without permission.</p></footer>
+</div>
+<script src="notes.js"></script>
+<script>
+{
+const EX=[["A housing depth",50,0.10,1],["B spacer",20,0.05,-1],["C bearing",15,0.05,-1],["D shoulder",14.5,0.08,-1]];
+const KEY="stackup-calc-v1";
+const $=s=>document.querySelector(s);
+let st=null;
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||!Array.isArray(st.rows)||!st.rows.length)st={rows:EX.map(r=>[...r]),min:"0.30",max:""};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const f=n=>Number.isFinite(n)?n.toFixed(3):"–";
+
+function rowEl(i){
+  const d=document.createElement("div");d.className="crow";
+  d.innerHTML=`<label class="nmf">Part<input class="n" type="text"></label>
+<label>Nominal<input class="v" type="number" step="any" inputmode="decimal"></label>
+<label>± Tol<input class="t" type="number" step="any" min="0" inputmode="decimal"></label>
+<label>Effect<select class="s"><option value="1">+ gap</option><option value="-1">− gap</option></select></label>
+<button type="button" class="rm" aria-label="Remove part">✕</button>`;
+  const r=st.rows[i];
+  d.querySelector(".n").value=r[0];d.querySelector(".v").value=r[1];d.querySelector(".t").value=r[2];d.querySelector(".s").value=String(r[3]);
+  d.addEventListener("input",()=>{const k=[...$("#rows").children].indexOf(d);st.rows[k]=[d.querySelector(".n").value,parseFloat(d.querySelector(".v").value),Math.abs(parseFloat(d.querySelector(".t").value)),Number(d.querySelector(".s").value)];calc()});
+  d.querySelector(".rm").addEventListener("click",()=>{const k=[...$("#rows").children].indexOf(d);if(st.rows.length<=1)return;st.rows.splice(k,1);build()});
+  return d;
+}
+function build(){const box=$("#rows");box.textContent="";st.rows.forEach((_,i)=>box.append(rowEl(i)));$("#gmin").value=st.min;$("#gmax").value=st.max;calc()}
+function verdict(el,lo,hi,mn,mx){
+  const okMin=!Number.isFinite(mn)||lo>=mn-1e-9,okMax=!Number.isFinite(mx)||hi<=mx+1e-9;
+  if(!Number.isFinite(mn)&&!Number.isFinite(mx)){el.textContent="";return}
+  el.textContent=okMin&&okMax?"✓ Passes":"✗ Fails "+(!okMin?"min":"max");
+  el.className="v"+(okMin&&okMax?"":" bad");
+}
+function calc(){
+  const rows=st.rows.filter(r=>Number.isFinite(r[1])&&Number.isFinite(r[2]));
+  const nom=rows.reduce((a,r)=>a+r[3]*r[1],0);
+  const wc=rows.reduce((a,r)=>a+r[2],0);
+  const ss=rows.reduce((a,r)=>a+r[2]*r[2],0);const rss=Math.sqrt(ss);
+  const mn=parseFloat(st.min),mx=parseFloat(st.max);
+  $("#onom").textContent=f(nom);
+  $("#owc").textContent=f(nom-wc)+" to "+f(nom+wc);
+  $("#orss").textContent=f(nom-rss)+" to "+f(nom+rss);
+  verdict($("#vwc"),nom-wc,nom+wc,mn,mx);verdict($("#vrss"),nom-rss,nom+rss,mn,mx);
+  const cb=$("#cbars");cb.textContent="";
+  const shares=rows.map(r=>[r[0]||"Part",ss>0?r[2]*r[2]/ss*100:0]).sort((a,b)=>b[1]-a[1]);
+  shares.forEach(([n,p],i)=>{const d=document.createElement("div");d.className="bar"+(i===0&&p>0?" win":"");const s=document.createElement("span");s.textContent=n;const b=document.createElement("i");b.style.width=p.toFixed(1)+"%";const v=document.createElement("b");v.textContent=Math.round(p)+"%";d.append(s,b,v);cb.append(d)});
+  save();
+}
+$("#gmin").addEventListener("input",e=>{st.min=e.target.value;calc()});
+$("#gmax").addEventListener("input",e=>{st.max=e.target.value;calc()});
+$("#add").addEventListener("click",()=>{st.rows.push(["New part",0,0.05,-1]);build();const last=$("#rows").lastElementChild;last.querySelector(".n").focus()});
+$("#reset").addEventListener("click",()=>{st={rows:EX.map(r=>[...r]),min:"0.30",max:""};build()});
+build();
+}
+</script>
+</body>
+</html>

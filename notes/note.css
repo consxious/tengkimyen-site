@@ -1,0 +1,34 @@
+/* shared look of the short notes: interactive model, bars, picture rows */
+header.hero{padding:6px 0 30px}.hero h1{font-size:clamp(32px,8.6vw,50px);margin-bottom:12px}
+.lede{color:var(--ink);font-size:18px;margin-bottom:14px}
+.m{max-width:620px}.m svg{display:block;width:100%;height:auto;background:var(--sheet);border-radius:6px 6px 0 0;font-family:Barlow,system-ui,sans-serif}
+.add{position:relative;height:40px;background:var(--sheet);display:flex;border-radius:0 0 6px 6px}
+.add i{font-style:normal;font-weight:700;font-size:15px;display:grid;place-items:center;background:var(--ink);color:var(--bg);border-right:2px solid var(--sheet);transition:width .4s;overflow:hidden;white-space:nowrap}
+.add i.p{background:var(--pink);color:var(--onacc)}
+.add u{position:absolute;left:var(--at);top:-7px;bottom:-7px;border-left:4px solid var(--ink);outline:1.5px solid var(--bg)}
+.lim{margin:9px 0 0 var(--at);font-size:15px;font-weight:600;line-height:1.2;transform:translateX(-50%);width:max-content}
+.res{margin:10px 0 0;font-size:23px;font-weight:700;line-height:1.2}.res.bad{color:var(--pink)}
+.say{margin:2px 0 12px;font-size:18px;line-height:1.35;min-height:2.7em}
+.wsum{margin:8px 0 0;font-weight:700;font-size:18px;min-height:4.2em;line-height:1.4}figure .prow{color:var(--ink);font-weight:600;gap:10px}
+h3{margin-top:1.3em}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fx.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fx button{min-height:66px;padding:6px 2px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);font-weight:700;font-size:17px;line-height:1.25;cursor:pointer}
+.fx small{display:block;font-size:15px;font-weight:500}
+.fx button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ans h2{font-size:clamp(34px,9vw,54px);line-height:1.03}.ans p{font-size:20px;line-height:1.4}
+.tri{list-style:none;margin:0 0 10px;padding:0}.tri li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0}
+.tri svg{display:block;width:132px;height:104px;background:var(--sheet);border-radius:6px;font-family:Barlow,system-ui,sans-serif}
+.tri b{font-size:22px;line-height:1.2}.tri p{margin:2px 0 0;line-height:1.35}
+figure{padding:10px;margin:14px 0}figure.strip{padding:0;overflow:hidden}
+.o{stroke:light-dark(#14202b,#0a1116);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ta{fill:light-dark(#aeb9c1,#5d6e7b)}.tb{fill:light-dark(#dbe2e7,#7a8a96)}.ar{fill:light-dark(#f4f7f9,#c5d0d8)}
+.wf{fill:light-dark(#8fa3c6,#a9bad3)}.pk{fill:var(--pink)}.k{fill:var(--ink)}
+.lb{font-size:15px;font-weight:600;fill:var(--ink)}.ld{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gh{fill:none;stroke:var(--pink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pbox .hold{width:100%;min-height:64px;margin-top:8px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);font-weight:700;font-size:19px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.pbox .hold.held{background:var(--pink);color:var(--onacc);border-color:var(--pink)}
+.spec{list-style:none;margin:22px 0;padding:14px 16px;border:2px solid var(--ink);border-radius:8px}.spec li{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line,#c3ccd3);line-height:1.35}.spec li b{flex:none;width:64px}.spec .h{border:0;padding-top:0;font-weight:700;font-size:20px}.spec .n{display:block;font-size:14.5px;color:var(--mute)}
+.lede li{margin:4px 0}
+.ptodo{display:flex;align-items:center;gap:12px;min-height:60px;margin:0 0 10px;font-weight:700;font-size:20px;line-height:1.3}
+.ptodo b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--pink);color:var(--onacc);display:grid;place-items:center}
+.pctl .ptwo button{min-height:56px;font-weight:700}.pctl .ptwo .next{background:var(--pink);color:var(--onacc);border-color:var(--pink)}.pctl .ptwo button:disabled{cursor:default}.pctl .ptwo button:disabled:not([aria-pressed=true]){opacity:.45}
+figure .pbox{padding:0 4px 6px}figure .pline{min-height:4.3em}
