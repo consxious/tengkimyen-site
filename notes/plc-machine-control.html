@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Should our machine buy its brain or build its own?</title>
+<meta name="description" content="PLC vs PC-based control vs your own C++ controller, in plain words: the 5 strongest reasons to choose, strongest first.">
+<link rel="canonical" href="https://tengkimyen.com/notes/plc-machine-control.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teng Kim Yen">
+<meta property="og:title" content="Should our machine buy its brain or build its own?">
+<meta property="og:description" content="PLC vs PC-based control vs your own C++ controller, in plain words: the 5 strongest reasons to choose, strongest first.">
+<meta property="og:url" content="https://tengkimyen.com/notes/plc-machine-control.html">
+<meta property="og:image" content="https://tengkimyen.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cutaway drawing of a simple wafer inspection machine">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Should our machine buy its brain or build its own?", "description": "PLC vs PC-based control vs your own C++ controller, in plain words: the 5 strongest reasons to choose, strongest first.", "url": "https://tengkimyen.com/notes/plc-machine-control.html", "mainEntityOfPage": "https://tengkimyen.com/notes/plc-machine-control.html", "image": "https://tengkimyen.com/share.png", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://tengkimyen.com/#person", "name": "Teng Kim Yen", "url": "https://tengkimyen.com/", "jobTitle": "Senior Mechanical Design Engineer", "address": {"@type": "PostalAddress", "addressCountry": "SG"}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="note.css">
+<script>try{const t=localStorage.getItem('notes-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+.fc{max-width:620px;margin:0 auto}.fc svg{display:block;width:100%;height:auto;background:var(--sheet);border-radius:6px;font-family:Barlow,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+.fc .card{cursor:grab}.fc .card:focus{outline:none}.fc .card:focus-visible rect{stroke:var(--pink);stroke-width:4}
+.fc .card.drag{cursor:grabbing}.fc .lit{fill:var(--pink)}.fc .dim{opacity:.35}
+.fc .yn{font-size:15px;font-weight:700;fill:var(--mute)}.fc .yn.on{fill:var(--pink)}
+.fc .bin.on rect{fill:var(--bg);stroke:var(--pink);stroke-width:3}
+.fc .ctl{display:flex;gap:10px;margin-top:10px}.fc .ctl button{flex:1;min-height:52px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);font-weight:700;font-size:17px;cursor:pointer}
+.fc .ctl button.go{background:var(--pink);border-color:var(--pink);color:var(--onacc)}.fc .ctl button[hidden]{display:none}
+.fc .hd{cursor:ew-resize}.fc .hd:focus{outline:none}.fc .hd:focus-visible circle{stroke:var(--pink);stroke-width:4}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Site"><a href="https://tengkimyen.com/notes/index.html">All notes</a><a href="https://tengkimyen.com/">Portfolio</a><button type="button" class="mode" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4A7 7 0 0 0 20 14.5Z"/></svg></button></nav>
+<header class="hero">
+<h1>Should our machine buy its brain or build its own? <span class="sub">PLC vs PC-based control</span></h1>
+<p class="lede"><strong>Some machine makers buy a ready-made brain: a PLC. Others build their own control box and write their own program in C++, a programming language. Both machines work. So which way is right, and when?</strong></p>
+<p><span class="note">Numbers marked "made up" are examples to learn with. S$ = Singapore dollars.</span></p>
+</header>
+
+<section aria-labelledby="d">
+<h2 id="d">What does the brain do?</h2>
+<figure><svg viewBox="0 0 390 262" role="img" aria-label="Side view of an inspection machine. A table carries a wafer along a rail under a fixed camera. A motor and its drive move the table. The brain tells the drive where to go and sets up the camera. The drive fires the camera at each chip.">
+<rect x="10" y="10" width="360" height="200" rx="6" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<rect x="24" y="28" width="78" height="52" rx="4" fill="var(--bg)" stroke="var(--pink)" stroke-width="3"/><text x="63" y="59" font-size="16" font-weight="700" fill="var(--pink)" text-anchor="middle">Brain</text>
+<rect x="196" y="26" width="52" height="30" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M206 56h32l-6 14h-20z" fill="var(--ink)"/><text x="256" y="46" font-size="14" font-weight="700" fill="var(--ink)">Camera</text>
+<path d="M222 74v40" stroke="var(--pink)" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="118" y="118" width="196" height="8" fill="#8fa3c6" stroke="var(--ink)" stroke-width="1.2"/><path d="M134 118v-4M154 118v-4M174 118v-4M194 118v-4M214 118v-4M234 118v-4M254 118v-4M274 118v-4M294 118v-4" stroke="var(--ink)" stroke-width="3"/>
+<rect x="110" y="126" width="212" height="22" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="216" y="142" font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Table</text>
+<rect x="40" y="148" width="300" height="10" fill="var(--line)" stroke="var(--ink)" stroke-width="1.5"/>
+<rect x="16" y="132" width="56" height="34" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="44" y="154" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">Drive</text><path d="M72 136L200 60" fill="none" stroke="var(--pink)" stroke-width="2" stroke-dasharray="2 4"/><text x="96" y="124" font-size="12" font-weight="700" fill="var(--pink)" text-anchor="end">trigger</text>
+<path d="M170 180h92M170 180l8-6M170 180l8 6M262 180l-8-6M262 180l-8 6" stroke="var(--mute)" stroke-width="2" fill="none" stroke-linecap="round"/><text x="216" y="200" font-size="12.5" font-weight="600" fill="var(--mute)" text-anchor="middle">moves under the camera</text>
+<path d="M102 44h94" stroke="var(--pink)" stroke-width="2"/><text x="148" y="38" font-size="12" font-weight="700" fill="var(--pink)" text-anchor="middle">set up</text>
+<path d="M40 80v52" stroke="var(--pink)" stroke-width="2"/><text x="46" y="108" font-size="12" font-weight="700" fill="var(--pink)">move</text>
+<text x="14" y="234" font-size="14" font-weight="600" fill="var(--mute)">Seen from the side. Orange = signals</text>
+<text class="mark" x="382" y="255" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li>This machine photographs chips on a wafer, spot after spot</li>
+<li>The table carries the wafer under the camera without stopping</li>
+<li>The brain tells the motor drive (the box that powers the motor) where to go</li>
+<li>The camera must fire right at each chip. If it fires late, the photo misses</li>
+</ul>
+</section>
+
+<section aria-labelledby="w">
+<h2 id="w">What are the 3 ways to get a brain?</h2>
+<figure><svg viewBox="0 0 390 300" role="img" aria-label="Three ways to get a brain. Buy a PLC: a ready box and tool, you type the steps; least of your own work. Middle path, PC-based control: a ready industrial PC and control software, you add your own code. Build your own: your own box, motion cards and C++ program, kept going by your own team; most of your own work.">
+<rect x="18" y="22" width="88" height="54" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M26 22v-6M38 22v-6M50 22v-6M62 22v-6M74 22v-6M86 22v-6M98 22v-6M26 76v6M38 76v6M50 76v6M62 76v6M74 76v6M86 76v6M98 76v6" stroke="var(--ink)" stroke-width="2"/><text x="62" y="55" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">PLC</text>
+<text x="124" y="34" font-size="15" font-weight="700" fill="var(--ink)">Buy a PLC</text><text x="124" y="53" font-size="12.5" font-weight="600" fill="var(--mute)">Ready box and tool.</text><text x="124" y="69" font-size="12.5" font-weight="600" fill="var(--mute)">You type the steps.</text>
+<rect x="124" y="78" width="44" height="8" fill="var(--pink)"/><text x="176" y="86" font-size="11.5" font-weight="600" fill="var(--mute)">your work</text>
+<path d="M14 100H376" stroke="var(--line)" stroke-width="1"/>
+<rect x="18" y="116" width="88" height="62" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M26 124h72M26 130h72M26 136h72" stroke="var(--ink)" stroke-width="1.5"/><text x="62" y="160" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">Industrial PC</text>
+<text x="124" y="130" font-size="15" font-weight="700" fill="var(--ink)">Middle path</text><text x="124" y="149" font-size="12.5" font-weight="600" fill="var(--mute)">Ready PC and control software.</text><text x="124" y="165" font-size="12.5" font-weight="600" fill="var(--mute)">You add your own code.</text>
+<rect x="124" y="174" width="110" height="8" fill="var(--pink)"/><text x="242" y="182" font-size="11.5" font-weight="600" fill="var(--mute)">your work</text>
+<path d="M14 198H376" stroke="var(--line)" stroke-width="1"/>
+<rect x="18" y="212" width="88" height="62" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect x="28" y="222" width="30" height="42" rx="2" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.5"/><rect x="64" y="222" width="30" height="42" rx="2" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.5"/><text x="62" y="290" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">Own box, C++</text>
+<text x="124" y="226" font-size="15" font-weight="700" fill="var(--ink)">Build your own</text><text x="124" y="245" font-size="12.5" font-weight="600" fill="var(--mute)">Your box, cards and program.</text><text x="124" y="261" font-size="12.5" font-weight="600" fill="var(--mute)">Your team keeps it going.</text>
+<rect x="124" y="270" width="200" height="8" fill="var(--pink)"/><text x="332" y="278" font-size="11.5" font-weight="600" fill="var(--mute)">your work</text>
+<text class="mark" x="382" y="296" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li><strong>Buy a PLC:</strong> a ready-made, tough small computer (programmable logic controller). You type the steps in its maker's tool</li>
+<li><strong>Middle path:</strong> a ready-made industrial PC (a PC built for factories) with ready control software (PC-based control). You add your own code where you need it</li>
+<li><strong>Build your own:</strong> your own box, motion cards (boards that steer the motors) and C++ program. Your own team fixes and updates it for years</li>
+<li>Buying costs more for each machine. Building costs more at the start</li>
+</ul>
+</section>
+
+<section aria-labelledby="s">
+<h2 id="s">Reason 1: can a PLC's moves do the job?</h2>
+<p><span class="note">The strongest reason. If the answer is no, a PLC is out.</span></p>
+<ul class="b">
+<li>3 example machines: a slow checker for big chips, and a fast checker built in small or big numbers</li>
+<li>The brain drives the table. The table carries the wafer under the camera, chip after chip, without stopping</li>
+<li>Chips never sit in a perfect line. A quick first photo finds each one a little off, each by a different amount (made up)</li>
+<li>A PLC moves the table with ready-made moves: a straight line, or stop at each spot</li>
+</ul>
+<h3>Try it: drag the table</h3>
+<div class="fc" id="path"><noscript>This interactive model needs JavaScript. With a PLC's straight-line move, chips that sit a little off land off centre: only 3 of 8 photos are centred. With your own steering code, the table runs one smooth curve through every chip: 8 of 8 are centred.</noscript></div>
+<ul class="b">
+<li><strong>PLC:</strong> a straight line. Chips that sit off the line land off centre</li>
+<li><strong>Your own code</strong> (middle path or build your own): one smooth curve through every chip, at full speed</li>
+<li>A PLC could stop at each chip, fix its place and go again. That works, but it is slower</li>
+<li><strong>Slow checker:</strong> big chips with room to spare. A straight line is enough, so a PLC can do it</li>
+<li>The camera itself is fired by a trigger in the motor drive, at the exact spot, in all 3 ways</li>
+</ul>
+</section>
+
+<section aria-labelledby="m">
+<h2 id="m">Reason 2: how many machines will you build?</h2>
+<p><span class="note">Building costs more at the start, less for each machine.</span></p>
+<ul class="b">
+<li><strong>Buy a PLC:</strong> S$12,000 a machine. No fixed cost (made up)</li>
+<li><strong>Middle path:</strong> S$9,000 a machine, plus a fixed cost of S$600,000: setup and 1 software engineer for 5 years (made up)</li>
+<li><strong>Build your own:</strong> S$7,000 a machine, plus a fixed cost of S$1,300,000: setup and 2 software engineers for 5 years (made up)</li>
+<li>Fixed cost: paid once, however many machines you build</li>
+</ul>
+<h3>Try it: turn the dial</h3>
+<p><span class="note">If a PLC can do the job. Machines = how many you build in 5 years.</span></p>
+<div class="fc" id="dial"><noscript>This interactive model needs JavaScript. Under 200 machines in 5 years, buying a PLC costs least. From 200 to 350, the middle path costs least. Over 350, building your own costs least.</noscript></div>
+</section>
+
+<section aria-labelledby="r3">
+<h2 id="r3">Reason 3: who fixes it at the customer?</h2>
+<figure><svg viewBox="0 0 390 178" role="img" aria-label="Reason 3, repair. PLC: any trained technician can fix it, with parts from a dealer. Your own: only your own team can fix it, so your engineer flies out. Pushes to a PLC, and partly the middle path.">
+<text x="14" y="24" font-size="15" font-weight="700" fill="var(--ink)">Who fixes it at the customer?</text>
+<rect x="14" y="36" width="174" height="104" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="26" y="58" font-size="14" font-weight="700" fill="var(--ink)">PLC</text>
+<rect x="202" y="36" width="174" height="104" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="214" y="58" font-size="14" font-weight="700" fill="var(--ink)">Your own</text>
+<circle cx="110" cy="66" r="5" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M101 86q9-16 18 0" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="134" cy="66" r="5" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M125 86q9-16 18 0" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="158" cy="66" r="5" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M149 86q9-16 18 0" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="300" cy="66" r="5" fill="none" stroke="var(--pink)" stroke-width="2"/><path d="M291 86q9-16 18 0" fill="none" stroke="var(--pink)" stroke-width="2"/><path d="M314 74Q336 42 356 62" fill="none" stroke="var(--pink)" stroke-width="2" stroke-dasharray="3 3"/><path d="M356 74c-5-6-7-9-7-12a7 7 0 0 1 14 0c0 3-2 6-7 12z" fill="var(--pink)"/><text x="356" y="90" font-size="10.5" font-weight="600" fill="var(--mute)" text-anchor="middle">far</text>
+<text x="26" y="110" font-size="12.5" font-weight="600" fill="var(--ink)">Any trained technician</text><text x="26" y="128" font-size="12.5" font-weight="600" fill="var(--ink)">Parts from a dealer</text>
+<text x="214" y="110" font-size="12.5" font-weight="600" fill="var(--ink)">Only your own team</text><text x="214" y="128" font-size="12.5" font-weight="600" fill="var(--ink)">Your engineer flies out</text>
+<text x="14" y="164" font-size="13.5" font-weight="700" fill="var(--pink)">Pushes to: PLC (the middle path partly)</text>
+<text class="mark" x="382" y="172" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li>PLC languages follow one world standard, so technicians everywhere already know them</li>
+<li>The middle path uses the same languages for its steps, so partly the same</li>
+<li>Your own controller can only be fixed by your own team</li>
+<li>Strong when you sell to many factories far away</li>
+</ul>
+</section>
+
+<section aria-labelledby="r4">
+<h2 id="r4">Reason 4: is your control code your edge?</h2>
+<figure><svg viewBox="0 0 390 178" role="img" aria-label="Reason 4, know-how. PLC: every competitor can buy the same PLC and the same ready-made moves. Your own: your code is yours and hard to copy. Pushes to the middle path or your own.">
+<text x="14" y="24" font-size="15" font-weight="700" fill="var(--ink)">Is your control code your edge?</text>
+<rect x="14" y="36" width="174" height="104" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="26" y="58" font-size="14" font-weight="700" fill="var(--ink)">PLC</text>
+<rect x="202" y="36" width="174" height="104" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="214" y="58" font-size="14" font-weight="700" fill="var(--ink)">Your own</text>
+<rect x="104" y="48" width="34" height="24" rx="3" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.5"/><rect x="146" y="48" width="34" height="24" rx="3" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.5"/><text x="121" y="64" font-size="10.5" font-weight="700" fill="var(--ink)" text-anchor="middle">PLC</text><text x="163" y="64" font-size="10.5" font-weight="700" fill="var(--ink)" text-anchor="middle">PLC</text><text x="121" y="86" font-size="10.5" font-weight="600" fill="var(--mute)" text-anchor="middle">you</text><text x="163" y="86" font-size="10.5" font-weight="600" fill="var(--mute)" text-anchor="middle">them</text><rect x="330" y="58" width="24" height="18" rx="2" fill="none" stroke="var(--pink)" stroke-width="2.2"/><path d="M335 58v-6a7 7 0 0 1 14 0v6" fill="none" stroke="var(--pink)" stroke-width="2.2"/>
+<text x="26" y="110" font-size="12.5" font-weight="600" fill="var(--ink)">Competitors buy</text><text x="26" y="128" font-size="12.5" font-weight="600" fill="var(--ink)">the same PLC</text>
+<text x="214" y="110" font-size="12.5" font-weight="600" fill="var(--ink)">Your code is yours</text><text x="214" y="128" font-size="12.5" font-weight="600" fill="var(--ink)">Hard to copy</text>
+<text x="14" y="164" font-size="13.5" font-weight="700" fill="var(--pink)">Pushes to: middle path or your own</text>
+<text class="mark" x="382" y="172" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li>Every competitor can buy the same PLC, with the same ready-made moves</li>
+<li>Your own steering code, like the curve in reason 1, is yours</li>
+<li>Strong when how you control the machine is why customers buy it</li>
+</ul>
+</section>
+
+<section aria-labelledby="r5">
+<h2 id="r5">Reason 5: will the parts still be sold?</h2>
+<figure><svg viewBox="0 0 390 178" role="img" aria-label="Reason 5, parts. PLC: its maker sells the same model for many years. Your own board: when a chip on it stops being made, you redesign the board. Pushes to a PLC or the middle path.">
+<text x="14" y="24" font-size="15" font-weight="700" fill="var(--ink)">Will the parts still be sold?</text>
+<rect x="14" y="36" width="174" height="104" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="26" y="58" font-size="14" font-weight="700" fill="var(--ink)">PLC</text>
+<rect x="202" y="36" width="174" height="104" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="214" y="58" font-size="14" font-weight="700" fill="var(--ink)">Your own</text>
+<rect x="26" y="70" width="150" height="10" rx="2" fill="var(--ink)"/><text x="176" y="94" font-size="10.5" font-weight="600" fill="var(--mute)" text-anchor="end">years</text><rect x="214" y="70" width="70" height="10" rx="2" fill="var(--ink)"/><rect x="284" y="70" width="80" height="10" rx="2" fill="var(--line)"/><path d="M278 62l12 12M290 62l-12 12" stroke="var(--pink)" stroke-width="3" stroke-linecap="round"/>
+<text x="26" y="110" font-size="12.5" font-weight="600" fill="var(--ink)">Same model sold</text><text x="26" y="128" font-size="12.5" font-weight="600" fill="var(--ink)">for many years</text>
+<text x="214" y="110" font-size="12.5" font-weight="600" fill="var(--ink)">A chip stops being made</text><text x="214" y="128" font-size="12.5" font-weight="600" fill="var(--ink)">You redesign the board</text>
+<text x="14" y="164" font-size="13.5" font-weight="700" fill="var(--pink)">Pushes to: PLC or the middle path</text>
+<text class="mark" x="382" y="172" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li>A machine may be sold for 10 years, and repaired for 10 more</li>
+<li>A PLC maker keeps a model on sale for years, then offers a ready swap</li>
+<li>On your own board, each chip has its own end date. When one stops, your team redesigns and retests the board</li>
+<li>Strong when one machine model sells for 10 years or more</li>
+</ul>
+</section>
+
+<section aria-labelledby="c">
+<h2 id="c">Which brain for which machine?</h2>
+<p><span class="note">Reasons 1 and 2 decide first. Reasons 3 to 5 settle close calls.</span></p>
+<p><strong>Buy a PLC until its ready-made moves fall short, or the count makes building pay.</strong></p>
+<figure><svg viewBox="0 0 390 300" role="img" aria-label="Fast checker, 850 machines in 5 years. PLC, straight line: only 3 of 8 photos centred. PLC, stopping at each chip: centred, but too slow. Middle path: works, S$8,250,000. Build your own: works, S$7,250,000, the pick if you can keep the team.">
+<text x="14" y="26" font-size="16" font-weight="700" fill="var(--ink)">Fast checker, 850 machines in 5 years</text>
+<path d="M14 42H376" stroke="var(--line)" stroke-width="1"/>
+<path d="M18 62l12 12M30 62l-12 12" stroke="var(--pink)" stroke-width="3.2" stroke-linecap="round"/><text x="46" y="72" font-size="15" font-weight="700" fill="var(--ink)">PLC, straight line</text><text x="46" y="90" font-size="12.5" font-weight="600" fill="var(--mute)">Only 3 of 8 photos centred</text>
+<path d="M14 104H376" stroke="var(--line)" stroke-width="1"/>
+<path d="M18 124l12 12M30 124l-12 12" stroke="var(--pink)" stroke-width="3.2" stroke-linecap="round"/><text x="46" y="134" font-size="15" font-weight="700" fill="var(--ink)">PLC, stop at each chip</text><text x="46" y="152" font-size="12.5" font-weight="600" fill="var(--mute)">Centred, but too slow for this checker</text>
+<path d="M14 166H376" stroke="var(--line)" stroke-width="1"/>
+<path d="M17 192l5 6 11-13" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="196" font-size="15" font-weight="700" fill="var(--ink)">Middle path</text><text x="46" y="214" font-size="12.5" font-weight="600" fill="var(--mute)">Works. S$8,250,000 over 5 years</text>
+<path d="M14 228H376" stroke="var(--line)" stroke-width="1"/>
+<rect x="6" y="232" width="378" height="50" rx="6" fill="var(--pink)" opacity=".14"/>
+<path d="M17 254l5 6 11-13" fill="none" stroke="var(--pink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="258" font-size="15" font-weight="700" fill="var(--pink)">Build your own</text><text x="46" y="276" font-size="12.5" font-weight="600" fill="var(--mute)">Works. S$7,250,000. The pick, if you keep the team</text>
+<text class="mark" x="382" y="296" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li><strong>Slow, 80:</strong> buy a PLC. S$360,000 less than the middle path</li>
+<li><strong>Fast, 300:</strong> middle path. S$3,300,000, against S$3,400,000 to build. That is close, so get real prices first</li>
+<li><strong>Fast, 850:</strong> build your own. S$1,000,000 less than the middle path</li>
+<li>A PLC can do it when its ready-made moves are enough, like the slow checker's straight line</li>
+<li>Build only if you can keep a team of 2 or more software engineers as long as the machines are sold and repaired. If not, the middle path: it needs 1 engineer, or help from its maker</li>
+<li>If you pay the team for 10 years, building only wins above 575 machines</li>
+<li>Near 200 or 350 machines? Reasons 3 to 5 decide</li>
+</ul>
+</section>
+
+<section aria-labelledby="p">
+<h2 id="p">Did the pick work?</h2>
+<figure><svg viewBox="0 0 390 200" role="img" aria-label="Test of the fast checker on the middle path. 800 photos at full speed. Allowed miss: 50 micrometres. Worst photo: 24 micrometres off. 800 of 800 photos passed.">
+<text x="14" y="26" font-size="15" font-weight="700" fill="var(--ink)">Fast checker, middle path: 800 photos</text>
+<text x="14" y="60" font-size="13.5" font-weight="700" fill="var(--ink)">Allowed</text>
+<rect x="110" y="46" width="250" height="20" fill="var(--pink)" opacity=".22"/><text x="352" y="84" font-size="12.5" font-weight="700" fill="var(--ink)" text-anchor="end">50 µm</text>
+<text x="14" y="114" font-size="13.5" font-weight="700" fill="var(--ink)">Worst photo</text>
+<rect x="110" y="100" width="120" height="20" fill="var(--pink)"/><text x="230" y="138" font-size="12.5" font-weight="700" fill="var(--pink)" text-anchor="end">24 µm off</text>
+<path d="M360 40v90" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M16 170l5 6 11-13" fill="none" stroke="var(--pink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="42" y="176" font-size="15" font-weight="700" fill="var(--pink)">800 of 800 photos passed</text>
+<text class="mark" x="382" y="194" text-anchor="end">tengkimyen.com</text></svg></figure>
+<ul class="b">
+<li><strong>What we built:</strong> the fast checker, 300 machines, on the middle path with its own steering code</li>
+<li><strong>Test:</strong> 800 photos of a test wafer, at full speed</li>
+<li><strong>Measure:</strong> how far each chip sits from the centre of its photo, in µm (a thousandth of a mm)</li>
+<li><strong>Result:</strong> every photo inside the 50 µm allowed. The worst was 24 µm off (made up)</li>
+</ul>
+</section>
+
+<section aria-labelledby="k">
+<h2 id="k">What to remember</h2>
+<p>5 reasons, strongest first.</p>
+<figure class="strip"><svg viewBox="0 0 390 580" role="img" aria-label="Picture strip, titled 5 reasons, strongest first. 1 Moves: can a PLC's ready-made moves do it? No: no PLC. 2 Count: how many machines in 5 years? Under 200 buy, over 350 build. 3 Repair: who fixes it at the customer? Many far-away customers: PLC. 4 Know-how: is your control code your edge? Yes: middle path or your own. 5 Parts: sold for 10 years or more? Yes: PLC or middle path.">
+<rect width="390" height="580" fill="var(--sheet)"/>
+<text x="16" y="40" font-size="22" font-weight="700" fill="var(--ink)">5 reasons, strongest first</text>
+<path d="M16 58H374" stroke="var(--line)" stroke-width="1.5"/>
+<text x="16" y="88" font-size="19" font-weight="700" fill="var(--pink)">1 Moves</text><text x="16" y="110" font-size="14.5" font-weight="700" fill="var(--ink)">Can a PLC&#39;s ready-made moves do it?</text><text x="16" y="130" font-size="13.5" font-weight="600" fill="var(--mute)">No: no PLC</text><path d="M16 140H374" stroke="var(--line)" stroke-width="1.5"/>
+<text x="16" y="164" font-size="19" font-weight="700" fill="var(--pink)">2 Count</text><text x="16" y="186" font-size="14.5" font-weight="700" fill="var(--ink)">How many machines in 5 years?</text><text x="16" y="206" font-size="13.5" font-weight="600" fill="var(--mute)">Under 200: buy. Over 350: build</text><path d="M16 216H374" stroke="var(--line)" stroke-width="1.5"/>
+<text x="16" y="240" font-size="19" font-weight="700" fill="var(--pink)">3 Repair</text><text x="16" y="262" font-size="14.5" font-weight="700" fill="var(--ink)">Who fixes it at the customer?</text><text x="16" y="282" font-size="13.5" font-weight="600" fill="var(--mute)">Many far-away customers: PLC</text><path d="M16 292H374" stroke="var(--line)" stroke-width="1.5"/>
+<text x="16" y="316" font-size="19" font-weight="700" fill="var(--pink)">4 Know-how</text><text x="16" y="338" font-size="14.5" font-weight="700" fill="var(--ink)">Is your control code your edge?</text><text x="16" y="358" font-size="13.5" font-weight="600" fill="var(--mute)">Yes: middle path or your own</text><path d="M16 368H374" stroke="var(--line)" stroke-width="1.5"/>
+<text x="16" y="392" font-size="19" font-weight="700" fill="var(--pink)">5 Parts</text><text x="16" y="414" font-size="14.5" font-weight="700" fill="var(--ink)">Sold for 10 years or more?</text><text x="16" y="434" font-size="13.5" font-weight="600" fill="var(--mute)">Yes: PLC or middle path</text><path d="M16 444H374" stroke="var(--line)" stroke-width="1.5"/>
+<rect x="8" y="458" width="374" height="76" rx="6" fill="var(--pink)" opacity=".14"/>
+<text x="16" y="484" font-size="15" font-weight="700" fill="var(--ink)">Moves and count pick the brain first.</text>
+<text x="16" y="506" font-size="15" font-weight="700" fill="var(--ink)">Repair, know-how and parts settle the rest.</text>
+<text class="mark" x="382" y="574" text-anchor="end">tengkimyen.com</text></svg></figure>
+</section>
+
+<section aria-labelledby="e">
+<h2 id="e">All the numbers in one place</h2>
+<ul class="spec" aria-label="The spec">
+<li class="h">The spec: aim and result</li>
+<li><b>Job</b>Choose a brain for 3 example inspection machines</li>
+<li><b>Goal</b>Each photo lands within its allowed miss, at the least cost over 5 years</li>
+<li><b>Start</b>A plain PLC on every machine</li>
+<li><b>Cause</b>The fast checker's chips sit a little off, so the table must run one smooth curve through all of them. A PLC offers ready-made moves only</li>
+<li><b>Fix</b>Slow, 80: buy a PLC. Fast, 300: middle path. Fast, 850: build your own</li>
+<li><b>Result</b>Fast checker, middle path: 800 of 800 photos inside 50 µm, worst 24 µm</li>
+<li><b>Cost</b>S$960,000, S$3,300,000 and S$7,250,000 over 5 years</li>
+<li class="n">All machine numbers are made-up teaching examples</li>
+</ul>
+<h3>The path</h3>
+<ul class="b">
+<li>A first photo of the wafer finds where each chip really sits. The wafer is turned straight first, but chips are still placed a little off, each by a different amount (made up)</li>
+<li>The 8 chips, in µm off the line (µm: a thousandth of a mm): 0, 60, −40, 90, −70, 30, −100, 80 (made up)</li>
+<li>Fast checker: each photo must land within 50 µm of its chip (made up). On a straight line, only 0, −40 and 30 are within 50: 3 of 8 centred</li>
+<li>Own steering code: one smooth curve through all 8 spots, at full speed: 8 of 8 (in this simple model)</li>
+<li>Slow checker: bigger chips, 500 µm allowed (made up). Even the worst, 100 µm, is inside, so a straight line is enough</li>
+<li>Stop at each chip: move to the chip's real spot, stop, photo, go on. Every chip is centred, but each stop costs time. Too slow for the fast checker (made up)</li>
+<li>A PLC's motion part runs its maker's ready-made moves: straight lines, moves to a point, two motors in step. Some motion PLCs can nudge a move or follow a set curve, but only with the blocks and limits their maker gives. Your own code on the middle path or your own controller has no such limit</li>
+</ul>
+<h3>The camera's timing</h3>
+<ul class="b">
+<li>The table moves 250 mm a second = 250 µm every ms (ms: a thousandth of a second) (made up)</li>
+<li>If the PLC's main program fired the camera, at one round every 4 ms (typical rounds 1 to 20 ms), the photo could land 250 × 4 = 1,000 µm late</li>
+<li>So every way fires photos with a hardware trigger: the drive's or motion card's own position counter fires the camera at the set spot, within tens of nanoseconds (typical). The miss is far under 1 µm</li>
+<li>Real photo accuracy also depends on tuning, sensors and the table settling</li>
+</ul>
+<h3>Money, 5 years</h3>
+<ul class="b">
+<li>Brain parts for each machine: PLC S$12,000, middle path S$9,000, build your own S$7,000 (made up)</li>
+<li>One-time setup of the software: S$0, S$150,000, S$400,000 (made up)</li>
+<li>Software engineers kept full time: 0, 1, 2, at S$90,000 a year each (made up)</li>
+<li>Every way also needs a controls engineer to write the machine's steps and screens. That cost is the same in all 3, so it is left out</li>
+<li>Fixed, middle path: 150,000 + 1 × 90,000 × 5 = S$600,000</li>
+<li>Fixed, build your own: 400,000 + 2 × 90,000 × 5 = S$1,300,000</li>
+<li>Buy = middle path at 600,000 ÷ (12,000 − 9,000) = 200 machines</li>
+<li>Middle path = build at (1,300,000 − 600,000) ÷ (9,000 − 7,000) = 350 machines</li>
+<li>Buy = build at 1,300,000 ÷ (12,000 − 7,000) = 260 machines. The middle path costs less there, so this line never decides</li>
+</ul>
+<h3>The 3 machines</h3>
+<ul class="b">
+<li><strong>Slow checker:</strong> 16 a year × 5 = 80. Buy 80 × 12,000 = 960,000. Middle 600,000 + 80 × 9,000 = 1,320,000. Build 1,300,000 + 80 × 7,000 = 1,860,000. Buy is S$360,000 less</li>
+<li><strong>Fast, few:</strong> 60 a year × 5 = 300. It needs one smooth curve through its chips, so its own steering code: no PLC. Middle 600,000 + 300 × 9,000 = 3,300,000. Build 1,300,000 + 300 × 7,000 = 3,400,000. Middle is S$100,000 less</li>
+<li><strong>Fast, many:</strong> 170 a year × 5 = 850. Middle 600,000 + 850 × 9,000 = 8,250,000. Build 1,300,000 + 850 × 7,000 = 7,250,000. Build is S$1,000,000 less</li>
+</ul>
+<h3>The team</h3>
+<ul class="b">
+<li>Your own brain needs its team as long as the machines are sold and repaired</li>
+<li>Pay the team for 10 years instead of 5. Fixed, middle: 150,000 + 1 × 90,000 × 10 = 1,050,000. Fixed, build: 400,000 + 2 × 90,000 × 10 = 2,200,000</li>
+<li>The lines move: buy = middle at 1,050,000 ÷ 3,000 = 350 machines. Middle = build at (2,200,000 − 1,050,000) ÷ 2,000 = 575 machines</li>
+<li>Fast, 850, with 10 years of team pay: build 2,200,000 + 5,950,000 = 8,150,000. Middle 1,050,000 + 7,650,000 = 8,700,000. Building still wins</li>
+<li>A bought brain comes with its maker's spare parts and help. With your own, that is your team's job</li>
+</ul>
+<h3>Reasons 3, 4 and 5</h3>
+<ul class="b">
+<li><strong>Repair:</strong> PLC languages follow one world standard, IEC 61131-3, such as ladder logic. Trade schools teach them, and popular PLCs have parts and repair shops in many countries (typical)</li>
+<li><strong>Know-how:</strong> the steering code from reason 1 is the kind of code that sets a machine apart. On a PLC you get the same ready-made moves as everyone else</li>
+<li><strong>Parts:</strong> one well-known PLC family was sold for decades. After its maker's active support ended, new units were still sold for a few years, and the family was fully stopped about 10 years later (typical, see sources)</li>
+<li>With your own board, each chip has its own end date. When one stops, your team redesigns and retests the board</li>
+<li>Industrial PCs, used on the middle path, are usually sold unchanged for 3 to 10 years (typical, see the A3 source)</li>
+</ul>
+<h3>Not one of the 5 reasons: safety</h3>
+<ul class="b">
+<li>Door switches and the emergency stop stay on their own safety relay or safety PLC in all 3 ways, about S$1,500 a machine (made up). It costs the same in all 3, so it never changes the pick. A standard PLC must not be the only means of safety (IEC 60204-1)</li>
+</ul>
+<h3>Tests</h3>
+<ul class="b">
+<li>Fast checker, middle path, hardware trigger: 800 photos of a test wafer with printed dots, at full speed. Worst miss 24 µm, inside 50 (made up). The trigger adds under 1 µm; the rest is the table shaking and settling</li>
+</ul>
+<h3>When this is not enough</h3>
+<ul class="b">
+<li>Prices here stay flat for 5 years. Real parts get cheaper, and pay goes up</li>
+<li>Many makers mix: a PLC on simple machines, PC-based or their own on fast ones</li>
+<li>Close calls, like 300 machines, need real quotes before anyone chooses</li>
+</ul>
+<p><span class="note">All prices, speeds and sizes are made-up teaching examples, kept round so you can count them. Typical figures say so, and come from the sources below.</span></p>
+</section>
+
+<section aria-labelledby="r">
+<h2 id="r">The real names</h2>
+<ul class="b">
+<li><strong>PLC (programmable logic controller):</strong> a tough small computer that runs a machine's steps</li>
+<li><strong>Scan cycle and scan time:</strong> the PLC's round (read inputs, run the program, write outputs) and how long one round takes. 4 ms here</li>
+<li><strong>PC-based control, soft PLC:</strong> PLC and motion software running in real time on an industrial PC</li>
+<li><strong>Industrial PC:</strong> a PC built for factories, sold for many years without changes</li>
+<li><strong>Real-time:</strong> the program's rounds always finish on time, every time. On a PC this needs a special real-time system</li>
+<li><strong>Motion card, motion controller:</strong> the part that plans each move and sends it to the drives</li>
+<li><strong>Fieldbus:</strong> the fast cable network between the brain and the drives</li>
+<li><strong>Servo drive, position loop:</strong> the motor drive that measures its place, compares it with the goal and corrects it, thousands of times a second</li>
+<li><strong>Position compare, hardware trigger:</strong> the drive fires an output at a set position, without waiting for the brain</li>
+<li><strong>Fixed cost and cost per unit:</strong> money spent once, against money spent on every machine</li>
+<li><strong>Break-even:</strong> the count where two choices cost the same</li>
+<li><strong>Build or buy:</strong> the engineering name for this whole choice</li>
+<li><strong>IEC 61131-3:</strong> the world standard for PLC programming languages, such as ladder logic and structured text</li>
+<li><strong>Obsolescence:</strong> when a part stops being made</li>
+<li><strong>Field service:</strong> fixing machines at the customer's factory</li>
+<li><strong>Custom control loop, path correction:</strong> your own code that measures and corrects the path while the table moves</li>
+</ul>
+</section>
+
+<section aria-labelledby="f">
+<h2 id="f">Where the facts come from</h2>
+<ul class="b">
+<li><a href="https://library.automationdirect.com/plc-scan-fundamentals/">How the PLC scan works: AutomationDirect</a></li>
+<li><a href="https://instrumentationtools.com/high-speed-inputs-in-plc">Typical scan times: Inst Tools</a></li>
+<li><a href="https://www.controleng.com/beckhoff-automation-use-pc-based-control-not-plcs-heres-why/">PC-based control, a maker's case for it: Control Engineering</a></li>
+<li><a href="https://www.automate.org/motion-control/industry-insights/choosing-the-right-control-scheme/anc">PLC, motion controller or PC, and makers who write their own C or C++: A3</a></li>
+<li><a href="https://forum.digikey.com/t/beyond-specs-soft-requirements-for-selecting-the-right-plc/54096">Choosing a PLC for support, technicians and spare parts: DigiKey</a></li>
+<li><a href="https://control.com/technical-articles/obsolescence-in-control-systems-disaster-or-opportunity/">When control parts stop being made: Control.com</a></li>
+<li><a href="https://www.controldesign.com/control/control-software/article/11326311/iec-61131-3-specifies-syntax-and-semantics-for-a-unified-suite-of-programming-resource">The standard PLC languages, IEC 61131-3: Control Design</a></li>
+<li><a href="https://ethercat.org/en/technology.html">Fieldbus cycle times of 100 µs or less: EtherCAT Technology Group</a></li>
+<li><a href="https://www.machinedesign.com/archive/synchronizing-when-speed-counts">Hardware position triggers, tens of nanoseconds: Machine Design</a></li>
+<li><a href="https://help.aerotech.com/automation1/Content/Parameters/MotionUpdateRate.htm">Servo update rates: Aerotech</a></li>
+<li><a href="https://www.ia.omron.com/support/faq/answer/16/faq02444/index.html">A standard PLC must not be the only safety circuit (IEC 60204-1): Omron</a></li>
+</ul>
+</section>
+
+<a class="next" href="https://tengkimyen.com/notes/systems-engineering.html"><span>Next question</span><b>Every part passed its test. Why are the photos blurry?</b></a>
+<p><a href="https://tengkimyen.com/">See my portfolio</a></p>
+<footer>All numbers and designs here are made-up teaching examples. They do not describe any employer's product. · <a href="https://tengkimyen.com/notes/index.html">More topics</a><p class="own">© 2026 Teng Kim Yen · tengkimyen.com · First published Dec 2026. Free to read and link. Please don't copy or republish without permission.</p></footer>
+</div>
+<script src="notes.js"></script>
+<script>
+{
+const NS="http://www.w3.org/2000/svg",less=matchMedia("(prefers-reduced-motion: reduce)");
+const S=(tag,at={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e};
+const H=(tag,at={},txt)=>{const e=document.createElement(tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e};
+const mark=(svg,w,h)=>svg.append(S("text",{class:"mark",x:w-8,y:h-7,"text-anchor":"end"},"tengkimyen.com"));
+const shell=(host,label,w,h)=>{const todo=H("p",{class:"ptodo",role:"status"}),svg=S("svg",{viewBox:`0 0 ${w} ${h}`,role:"img","aria-label":label}),line=H("p",{class:"pline",role:"status"}),ctl=H("div",{class:"ctl"});host.append(todo,svg,line,ctl);
+  return{svg,ctl,todo(n,t){todo.replaceChildren(...(n?[H("b",{},n)]:[]),H("span",{},t))},say(t){line.textContent=t}}};
+const pt=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+const money=v=>"S$"+String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+
+/* ---------- path: drag the table past the camera ---------- */
+{
+const host=document.getElementById("path");
+const f=shell(host,"Seen from above. A table carries a row of 8 chips under a fixed camera. Each chip sits a little off the line, by a different amount. Drag the table to the left. With a PLC's straight-line move only 3 of 8 photos are centred. Then switch to your own steering code: the table runs one smooth curve through every chip and all 8 are centred.",390,316);
+const svg=f.svg,CAMX=150,CAMY=128,GAP=40,OFF=[0,6,-4,9,-7,3,-10,8],N=8,SMAX=40+GAP*(N-1)+40;
+let s=0,mode=0,phase=0,drag=null,shot=[];
+const off=v=>{if(!mode)return 0;const t=(v-40)/GAP;if(t<=0)return OFF[0];if(t>=N-1)return OFF[N-1];const i=Math.floor(t),r=t-i;return OFF[i]+(OFF[i+1]-OFF[i])*r};
+svg.append(S("text",{x:12,y:24,"font-size":13.5,"font-weight":700,fill:"var(--ink)"},"Seen from above"));
+const modeT=S("text",{x:378,y:24,"font-size":13.5,"font-weight":700,fill:"var(--pink)","text-anchor":"end"});svg.append(modeT);
+const table=S("g");const plate=S("rect",{width:GAP*(N-1)+80,height:96,rx:8,fill:"var(--bg)",stroke:"var(--ink)","stroke-width":2});
+const track=S("path",{fill:"none",stroke:"var(--pink)","stroke-width":2,"stroke-dasharray":"5 4"});table.append(plate,track);
+const chips=[];for(let k=0;k<N;k++){const c=S("rect",{width:16,height:16,rx:2,fill:"#8fa3c6",stroke:"var(--ink)","stroke-width":1.5});table.append(c);chips.push(c)}
+svg.append(table);
+svg.append(S("rect",{x:CAMX-22,y:CAMY-22,width:44,height:44,fill:"none",stroke:"var(--pink)","stroke-width":3}));
+svg.append(S("text",{x:CAMX,y:CAMY-28,"font-size":12.5,"font-weight":700,fill:"var(--pink)","text-anchor":"middle"},"camera sees this square"));
+const grip=S("g");grip.append(S("path",{d:"M300 206h-34M272 200l-6 6 6 6",stroke:"var(--pink)","stroke-width":2.5,fill:"none","stroke-linecap":"round","stroke-linejoin":"round"}),S("text",{x:306,y:211,"font-size":13,"font-weight":700,fill:"var(--pink)"},"drag"));svg.append(grip);
+svg.append(S("text",{x:12,y:236,"font-size":13.5,"font-weight":700,fill:"var(--ink)"},"Photos (orange edge = off centre)"));
+const defs=S("defs");svg.append(defs);const thumbs=[];for(let k=0;k<N;k++){const x=12+k*46,cp=S("clipPath",{id:"pathclip"+k});cp.append(S("rect",{x,y:246,width:40,height:40}));defs.append(cp);const g=S("g",{opacity:.25,"clip-path":`url(#pathclip${k})`});g.append(S("rect",{x,y:246,width:40,height:40,fill:"var(--bg)",stroke:"var(--ink)","stroke-width":1.5}));const c=S("rect",{x:x+13,y:259,width:14,height:14,rx:2,fill:"#8fa3c6",stroke:"var(--ink)","stroke-width":1.2});g.append(c);svg.append(g);thumbs.push({g,c,x})}
+mark(svg,390,316);
+const btn=H("button",{type:"button",class:"go",hidden:""},"Use your own steering code");const again=H("button",{type:"button",class:"go",hidden:""},"Start again");f.ctl.append(btn,again);
+const chipY=k=>CAMY-8-OFF[k];
+const draw=()=>{const o=off(s),tx=CAMX+40-s,ty=o;
+  table.setAttribute("transform",`translate(${tx} ${ty})`);plate.setAttribute("x",-40);plate.setAttribute("y",CAMY-60);
+  chips.forEach((c,k)=>{c.setAttribute("x",GAP*k-8);c.setAttribute("y",chipY(k))});
+  track.setAttribute("d",mode?`M-40 ${CAMY-OFF[0]}`+Array.from({length:N},(_,k)=>`L${GAP*k} ${CAMY-OFF[k]}`).join("")+`L${GAP*(N-1)+40} ${CAMY-OFF[N-1]}`:`M-40 ${CAMY}H${GAP*(N-1)+40}`);
+  grip.setAttribute("opacity",s<20?1:0);
+  modeT.textContent=mode?"Your own steering code":"PLC: straight-line move";
+  for(let k=0;k<N;k++){const at=40+GAP*k;if(s>=at&&shot[k]==null)shot[k]=OFF[k]-off(at)}
+  let good=0;thumbs.forEach((t,k)=>{const d=shot[k];if(d==null){t.g.setAttribute("opacity",.25);t.c.setAttribute("y",259);t.c.setAttribute("stroke","var(--ink)");return}
+    t.g.setAttribute("opacity",1);t.c.setAttribute("y",259-d*40/44);const ok=Math.abs(d)<=5;if(ok)good++;t.c.setAttribute("stroke",ok?"var(--ink)":"var(--pink)");t.c.setAttribute("stroke-width",ok?1.2:2.4)});
+  const taken=shot.filter(v=>v!=null).length;
+  if(phase===2)return;
+  if(s>=SMAX){if(!mode){f.say(`A straight line: only ${good} of 8 photos are centred. The chips that sit off the line land off centre.`);if(phase===0){phase=1;btn.hidden=false;f.todo(2,"Tap \u201cUse your own steering code\u201d, then drag again.")}}
+    else{phase=2;f.todo("\u2713",`Done. ${good} of 8 photos centred.`);f.say("Your code ran one smooth curve through every chip. A PLC\u2019s ready-made moves go in straight lines, or stop at each spot.");again.hidden=false}return}
+  if(!taken)f.say(mode?"Same table. This time your code runs one smooth curve through every chip.":"A first photo found each chip a little off, each by a different amount. The PLC moves the table in a straight line.");
+  else f.say(mode?`${taken} photos taken. The dashed line is the table\u2019s path: a smooth curve through every chip.`:`${taken} photos taken. Watch where each chip sits in its photo.`)};
+const set=v=>{s=Math.max(0,Math.min(SMAX,v));draw()};
+svg.addEventListener("pointerdown",e=>{drag={x:pt(svg,e).x,s};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener("pointermove",e=>{if(drag)set(drag.s+(drag.x-pt(svg,e).x))});
+["pointerup","pointercancel"].forEach(n=>svg.addEventListener(n,()=>drag=null));
+svg.setAttribute("tabindex",0);
+svg.addEventListener("keydown",e=>{const d={ArrowLeft:1,ArrowDown:1,ArrowRight:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();set(s+d*10)}});
+btn.addEventListener("click",()=>{mode=1;btn.hidden=true;s=0;shot=[];f.todo(3,"Drag the table to the left again.");draw()});
+again.addEventListener("click",()=>{mode=0;phase=0;again.hidden=true;btn.hidden=true;s=0;shot=[];f.todo(1,"Drag the table to the left.");draw()});
+f.todo(1,"Drag the table to the left.");draw();
+}
+
+/* ---------- dial: machines in 5 years ---------- */
+{
+const host=document.getElementById("dial");
+const f=shell(host,"A dial sets how many machines you build in 5 years, from 10 to 900. Three bars show the total cost of each brain. The cheapest bar is orange.",390,270);
+const svg=f.svg,CX=104,CY=132,R=54,A0=-135,A1=135,MIN=10,MAX=900;let n=MIN,held=false;
+const ang=v=>A0+(A1-A0)*(v-MIN)/(MAX-MIN),pol=(a,r)=>[CX+r*Math.sin(a*Math.PI/180),CY-r*Math.cos(a*Math.PI/180)];
+const arc=(a,b,r)=>{const[p,q]=pol(a,r),[u,w]=pol(b,r);return`M${p} ${q}A${r} ${r} 0 ${b-a>180?1:0} 1 ${u} ${w}`};
+svg.append(S("path",{d:arc(A0,A1,R+12),fill:"none",stroke:"var(--line)","stroke-width":8,"stroke-linecap":"round"}));
+const fill=S("path",{fill:"none",stroke:"var(--pink)","stroke-width":8,"stroke-linecap":"round"});svg.append(fill);
+[200,350].forEach(v=>{const a=ang(v),[p,q]=pol(a,R+6),[r,s]=pol(a,R+20),[tx,ty]=pol(a,R+30);svg.append(S("path",{d:`M${p} ${q}L${r} ${s}`,stroke:"var(--ink)","stroke-width":2}),S("text",{x:tx,y:ty+4,"font-size":12,"font-weight":700,fill:"var(--ink)","text-anchor":"middle"},v))});
+const knob=S("g",{class:"hd",tabindex:0,role:"slider","aria-label":"Machines in 5 years","aria-valuemin":MIN,"aria-valuemax":MAX});
+knob.append(S("circle",{cx:CX,cy:CY,r:R,fill:"var(--bg)",stroke:"var(--ink)","stroke-width":2.5}));
+const hand=S("path",{stroke:"var(--ink)","stroke-width":5,"stroke-linecap":"round"}),dot=S("circle",{r:11,fill:"var(--pink)",stroke:"var(--bg)","stroke-width":3});
+const big=S("text",{x:CX,y:CY+42,"font-size":20,"font-weight":700,fill:"var(--ink)","text-anchor":"middle"});knob.append(hand,big,dot);svg.append(knob);
+svg.append(S("text",{x:CX,y:236,"font-size":13,"font-weight":700,fill:"var(--ink)","text-anchor":"middle"},"machines in 5 years"));
+const BX=196,BW=180,TOP=10800000,OPT=[{t:"Buy a PLC",c:k=>12000*k},{t:"Middle path",c:k=>600000+9000*k},{t:"Build your own",c:k=>1300000+7000*k}];
+const rows=OPT.map((o,i)=>{const y=40+i*72;svg.append(S("text",{x:BX,y,"font-size":14.5,"font-weight":700,fill:"var(--ink)"},o.t));const r=S("rect",{x:BX,y:y+8,height:20,rx:2});const v=S("text",{x:BX,y:y+46,"font-size":13.5,"font-weight":600,fill:"var(--ink)"});svg.append(r,v);return{r,v}});
+mark(svg,390,270);
+const again=H("button",{type:"button",class:"go",hidden:""},"Start again");f.ctl.append(again);
+const draw=()=>{const a=ang(n),[x,y]=pol(a,R-14);hand.setAttribute("d",`M${CX} ${CY}L${x} ${y}`);const[dx,dy]=pol(a,R+12);dot.setAttribute("cx",dx);dot.setAttribute("cy",dy);
+  fill.setAttribute("d",n>MIN?arc(A0,a,R+12):"");big.textContent=n;knob.setAttribute("aria-valuenow",n);knob.setAttribute("aria-valuetext",n+" machines");
+  const c=OPT.map(o=>o.c(n)),lo=Math.min(...c);
+  rows.forEach((w,i)=>{w.r.setAttribute("width",Math.max(2,BW*c[i]/TOP));const best=c[i]===lo;w.r.setAttribute("fill",best?"var(--pink)":"var(--ink)");w.r.setAttribute("opacity",best?1:.35);w.v.textContent=money(c[i])+(best?"  least":"");w.v.setAttribute("fill",best?"var(--pink)":"var(--ink)")});
+  if(n>=MAX){f.todo("\u2713","Done. Few machines: buy. Many machines: build.");f.say("Over 350 machines, building costs least. Each one saves S$2,000 in parts against the middle path.");again.hidden=false;return}
+  f.todo(1,"Turn the dial up to 900 machines.");
+  f.say(n<200?"Under 200 machines: buying a PLC costs least. No team to pay.":n===200?"At 200: buying and the middle path cost the same.":n<350?"From 200 to 350: the middle path costs least.":n===350?"At 350: the middle path and building cost the same.":"Over 350: building your own costs least.")};
+const set=v=>{n=Math.max(MIN,Math.min(MAX,Math.round(v/10)*10));draw()};
+const fromPt=e=>{const p=pt(svg,e);let a=Math.atan2(p.x-CX,CY-p.y)*180/Math.PI;a=Math.max(A0,Math.min(A1,a));set(MIN+(a-A0)/(A1-A0)*(MAX-MIN))};
+knob.addEventListener("pointerdown",e=>{held=true;knob.setPointerCapture?.(e.pointerId);fromPt(e)});
+knob.addEventListener("pointermove",e=>{if(held)fromPt(e)});["pointerup","pointercancel"].forEach(t=>knob.addEventListener(t,()=>held=false));
+knob.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();set(n+d*10)}});
+again.addEventListener("click",()=>{again.hidden=true;set(MIN)});
+draw();
+}
+
+}
+</script>
+</body>
+</html>
