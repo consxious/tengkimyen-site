@@ -17,7 +17,7 @@ if(machine){
     nos.forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
     const p=P[i],a=$("#pgo");
     $("#pn").textContent=i+1+". "+p[0];$("#pq").textContent=p[1];$("#pt").textContent=p[2];$("#pm").textContent=p[3];
-    a.hidden=!p[4];$("#psoon").hidden=!!p[4];if(p[4])a.href=p[4];
+    a.href=p[4];
   };
   nos.forEach((b,k)=>b.addEventListener("click",()=>pick(k)));
 }
