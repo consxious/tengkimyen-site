@@ -74,3 +74,4 @@ button,input,select{font:inherit;color:inherit}
 .grab::after{content:"";width:46px;height:46px;border-radius:50%;border:3px solid var(--pink);background:color-mix(in srgb,var(--pink) 18%,transparent)}
 .grab.held::after{background:color-mix(in srgb,var(--pink) 45%,transparent)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.rel{margin:12px 0;padding:6px 12px;border-left:4px solid var(--acc);background:var(--sheet);line-height:1.35;font-size:17px}.rel span{color:var(--mute)}.rel a{font-weight:600}

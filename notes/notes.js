@@ -11,14 +11,17 @@ sys.addEventListener("change",paint);paint();
 /* main page: tap a number on the machine */
 const machine=document.querySelector("#machine");
 if(machine){
-  const P=JSON.parse(document.querySelector("#parts").textContent),$=s=>document.querySelector(s),nos=$$(".no",machine);
+  const P=JSON.parse(document.querySelector("#parts").textContent),$=s=>document.querySelector(s),nos=$$(".no",machine);let cur=0;
   const pick=i=>{
     $$("[data-part]",machine).forEach(e=>e.classList.toggle("on",+e.dataset.part===i+1));
     nos.forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
     const p=P[i],a=$("#pgo");
     $("#pn").textContent=i+1+". "+p[0];$("#pq").textContent=p[1];$("#pt").textContent=p[2];$("#pm").textContent=p[3];
-    a.href=p[4];
+    a.href=p[4];cur=i;
+    $$("[data-s]").forEach(s=>s.toggleAttribute("hidden",+s.dataset.s!==i+1));
+    $(".card1").style.setProperty("--nx",nos[i].style.left);
   };
+  $("#nx").addEventListener("click",()=>pick((cur+1)%P.length));$("#pv").addEventListener("click",()=>pick((cur+P.length-1)%P.length));
   nos.forEach((b,k)=>b.addEventListener("click",()=>pick(k)));
 }
 }
